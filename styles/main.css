@@ -673,9 +673,16 @@ html[lang="en"] .hero h1 {
   justify-content: space-between;
   gap: 10px;
 }
-.course-meta {
-  font-size: var(--t-xs);
-  color: var(--c-muted);
+.course-partner {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: var(--c-surface);
+  border: 1px solid var(--c-line);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--c-ink-2);
 }
 .course-card h2 {
   font-size: clamp(1.22rem, 0.96rem + 0.65vw, 1.5rem);

@@ -11,8 +11,8 @@
   <meta property="og:type" content="website">
   <meta property="og:image" content="../assets/missionhub-logo-web.png">
   <link rel="icon" href="../assets/favicon.png" type="image/png">
-  <link rel="stylesheet" href="../styles/tokens.css">
-  <link rel="stylesheet" href="../styles/main.css">
+  <link rel="stylesheet" href="../styles/tokens.css?v=20261204a">
+  <link rel="stylesheet" href="../styles/main.css?v=20261204a">
 </head>
 <body id="top" data-page="courses">
   <a class="skip-link" href="#main" data-i18n="skip">跳转到正文</a>
@@ -69,7 +69,7 @@
           <article class="course-card">
             <div class="course-head">
               <span class="meeting-pill is-live">QEMU</span>
-              <span class="course-meta" data-i18n="courses.c1Meta">格维开源社区 × 华科开放原子俱乐部</span>
+              <span class="course-partner" data-i18n="courses.c1Meta">格维开源社区</span>
             </div>
             <h2 data-i18n="courses.c1Title">QEMU 训练营 2026</h2>
             <p data-i18n="courses.c1Desc">以 RISC-V 为目标架构，按导学、基础、专业与项目四阶段系统讲解 QEMU 启动流程、QOM、MemoryRegion、CPU/SoC/GPGPU 与 Rust 硬件建模。</p>
@@ -88,8 +88,27 @@
 
           <article class="course-card">
             <div class="course-head">
+              <span class="meeting-pill is-live" data-i18n="courses.c5Tag">开源通识</span>
+              <span class="course-partner" data-i18n="courses.c5Meta">华科开放原子开源俱乐部</span>
+            </div>
+            <h2 data-i18n="courses.c5Title">开源软件通识</h2>
+            <p data-i18n="courses.c5Desc">从 Git 与 Linux 开源协作文化切入，系统梳理现代开源软件的演进脉络、协作范式与开源社区参与基础，适合高校开发者与开源初学者入门。</p>
+            <div class="course-links">
+              <a class="btn btn-primary" href="https://www.bilibili.com/video/BV1fDkCzLEeu/" target="_blank" rel="noopener noreferrer">
+                <span data-i18n="courses.watchVideo">观看视频</span>
+                <span class="btn-arrow" aria-hidden="true">↗</span>
+              </a>
+              <a class="btn btn-outline" href="https://hust.openatom.club/" target="_blank" rel="noopener noreferrer">
+                <span data-i18n="courses.clubSite">俱乐部主页</span>
+                <span class="btn-arrow" aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </article>
+
+          <article class="course-card">
+            <div class="course-head">
               <span class="meeting-pill is-live">Zephyr</span>
-              <span class="course-meta" data-i18n="courses.c2Meta">绝对是泽文啦</span>
+              <span class="course-partner" data-i18n="courses.c2Meta">MissionHub 开源社区</span>
             </div>
             <h2 data-i18n="courses.c2Title">Zephyr RTOS：AI Agent 原生开发教程</h2>
             <p data-i18n="courses.c2Desc">从 Kconfig、CMake、Devicetree、设备模型与驱动接口入手，并专章讲解 Zephyr 社区 AI 贡献准则、Assisted-by 披露与人工审查策略。</p>
@@ -109,7 +128,7 @@
           <article class="course-card">
             <div class="course-head">
               <span class="meeting-pill is-live">Humanize</span>
-              <span class="course-meta" data-i18n="courses.c3Meta">绝对是泽文啦</span>
+              <span class="course-partner" data-i18n="courses.c3Meta">Humanfia 社区</span>
             </div>
             <h2 data-i18n="courses.c3Title">Humanize Agent 工作流实践</h2>
             <p data-i18n="courses.c3Desc">系统介绍 Humanize Agent 工作流架构、双 Agent 轮流协作的 Flame-Chase 流程，以及使用 @flow 编写、执行并测试第一个工作流的完整实践。</p>
@@ -129,7 +148,7 @@
           <article class="course-card">
             <div class="course-head">
               <span class="meeting-pill is-live">DeepSeek Harness</span>
-              <span class="course-meta" data-i18n="courses.c4Meta">开源 Agent 运行时生态</span>
+              <span class="course-partner" data-i18n="courses.c4Meta">DSH Go 社区</span>
             </div>
             <h2 data-i18n="courses.c4Title">DeepSeek Harness 原理与插件实战</h2>
             <p data-i18n="courses.c4Desc">围绕 DeepSeek Harness「一切皆插件」的开源 Agent 运行时设计，结合源码与 dsh-TUI、DSH Go 等社区项目深入理解循环调度、工具管线与插件扩展。</p>
@@ -138,8 +157,8 @@
                 <span data-i18n="courses.upstreamRepo">上游源码</span>
                 <span class="btn-arrow" aria-hidden="true">↗</span>
               </a>
-              <a class="btn btn-outline" href="https://space.bilibili.com/483048140" target="_blank" rel="noopener noreferrer">
-                <span data-i18n="courses.biliSpace">B 站主页</span>
+              <a class="btn btn-outline" href="https://go.dshtui.com/" target="_blank" rel="noopener noreferrer">
+                <span>DSH Go</span>
                 <span class="btn-arrow" aria-hidden="true">↗</span>
               </a>
               <a class="text-link" href="https://dshtui.com/" target="_blank" rel="noopener noreferrer">dsh-TUI ↗</a>
@@ -250,6 +269,6 @@
     </div>
   </footer>
 
-  <script type="module" src="../scripts/main.mjs"></script>
+  <script type="module" src="../scripts/main.mjs?v=20261204a"></script>
 </body>
 </html>
