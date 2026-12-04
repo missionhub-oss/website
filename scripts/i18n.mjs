@@ -239,7 +239,6 @@ export const COPY = {
   'courses.clubSite': { zh: '俱乐部 ↗', en: 'Club ↗' },
   'courses.zhDocs': { zh: '中文文档 ↗', en: 'ZH Docs ↗' },
   'courses.officialDocs': { zh: '官方文档 ↗', en: 'Docs ↗' },
-  'courses.upstreamRepo': { zh: '上游源码 ↗', en: 'Upstream ↗' },
   'courses.courseRepo': { zh: '配套源码 ↗', en: 'Repo ↗' },
   'courses.c1Meta': { zh: '格维开源社区', en: 'GTOC' },
   'courses.c1Title': { zh: 'QEMU 训练营 2026', en: 'QEMU Camp 2026' },
