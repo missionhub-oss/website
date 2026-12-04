@@ -56,6 +56,24 @@ export const META = {
       langAria: '切换为简体中文',
     },
   },
+  courses: {
+    zh: {
+      title: '社区课程｜MissionHub 开源社区',
+      description: 'MissionHub 开源社区公开课程与技术分享，涵盖 QEMU、Zephyr、Humanize 与 DeepSeek Harness 等系统与 Agent 工程实践。',
+      menuOpen: '打开导航菜单',
+      menuClose: '关闭导航菜单',
+      langLabel: 'EN',
+      langAria: 'Switch to English',
+    },
+    en: {
+      title: 'Community Courses | MissionHub Open Source Community',
+      description: 'Open community courses and technical talk replays covering QEMU, Zephyr, Humanize and DeepSeek Harness.',
+      menuOpen: 'Open navigation menu',
+      menuClose: 'Close navigation menu',
+      langLabel: '中文',
+      langAria: '切换为简体中文',
+    },
+  },
 };
 
 export const COPY = {
@@ -63,9 +81,9 @@ export const COPY = {
   'nav.homeAria': { zh: 'MissionHub 开源社区首页', en: 'MissionHub Open Source Community home' },
   'nav.aria': { zh: '主导航', en: 'Main navigation' },
   'nav.home': { zh: '首页', en: 'Home' },
-  'nav.meetings': { zh: '社区会议', en: 'Meetings' },
+  'nav.meetings': { zh: '会议', en: 'Meetings' },
+  'nav.courses': { zh: '课程', en: 'Courses' },
   'nav.mascot': { zh: '吉祥物', en: 'Mascot' },
-  'nav.partners': { zh: '合作伙伴', en: 'Partners' },
   'nav.join': { zh: '加入社群', en: 'Join' },
   'nav.mfcp': { zh: '开源人才培养', en: 'MFCP Program' },
 
@@ -166,6 +184,7 @@ export const COPY = {
   'footer.col3': { zh: '联系', en: 'Connect' },
   'footer.org': { zh: 'GitHub 组织', en: 'GitHub Org' },
   'footer.meetings': { zh: '社区会议', en: 'Meetings' },
+  'footer.courses': { zh: '社区课程', en: 'Courses' },
   'footer.mascot': { zh: '官方吉祥物', en: 'Mascot' },
   'footer.website': { zh: '官网源码', en: 'Website' },
   'footer.feishu': { zh: '飞书交流群', en: 'Feishu Group' },
@@ -211,6 +230,76 @@ export const COPY = {
   'meetings.g3d': {
     zh: '如需重点讨论特定补丁、板卡移植或故障排查，欢迎提前在飞书社群留言以便安排讨论顺序。',
     en: 'Share patch links, board ports or debugging topics in the Feishu group ahead of the call.',
+  },
+
+  'courses.title1': { zh: '社区公开课程', en: 'Open Community Courses' },
+  'courses.title2': { zh: '从系统底层到 Agent 工程实践', en: 'From Systems Foundations to Agent Engineering' },
+  'courses.lead': {
+    zh: '汇集来自 MFCP 与合作社区的开源系列课程，覆盖 QEMU、Zephyr、Humanize 与 DeepSeek Harness，免费开放学习。',
+    en: 'Curated open-source courses from MFCP and partner communities covering QEMU, Zephyr, Humanize and DeepSeek Harness.',
+  },
+  'courses.watchVideo': { zh: '观看视频', en: 'Watch Videos' },
+  'courses.readDocs': { zh: '官方讲义', en: 'Tutorials' },
+  'courses.zhDocs': { zh: '中文文档', en: 'ZH Docs' },
+  'courses.officialDocs': { zh: '官方文档', en: 'Official Docs' },
+  'courses.upstreamRepo': { zh: '上游源码', en: 'Upstream Repo' },
+  'courses.biliSpace': { zh: 'B 站主页', en: 'Bilibili Channel' },
+  'courses.syllabus': { zh: '课程目录 ↗', en: 'Syllabus ↗' },
+  'courses.c1Meta': { zh: '格维开源社区 × 华科开放原子俱乐部', en: 'GTOC × HUST OpenAtom Club' },
+  'courses.c1Title': { zh: 'QEMU 训练营 2026', en: 'QEMU Camp 2026' },
+  'courses.c1Desc': {
+    zh: '以 RISC-V 为目标架构，按导学、基础、专业与项目四阶段系统讲解 QEMU 启动流程、QOM、MemoryRegion、CPU/SoC/GPGPU 与 Rust 硬件建模。',
+    en: 'Four-stage RISC-V QEMU curriculum covering boot flows, QOM, MemoryRegion, CPU/SoC/GPGPU and Rust device modeling.',
+  },
+  'courses.c2Meta': { zh: '绝对是泽文啦', en: 'Zevorn' },
+  'courses.c2Title': { zh: 'Zephyr RTOS：AI Agent 原生开发教程', en: 'Zephyr RTOS: AI Agent Native Development' },
+  'courses.c2Desc': {
+    zh: '从 Kconfig、CMake、Devicetree、设备模型与驱动接口入手，并专章讲解 Zephyr 社区 AI 贡献准则、Assisted-by 披露与人工审查策略。',
+    en: 'Covers Kconfig, CMake, Devicetree, device model and drivers, plus Zephyr AI contribution rules, Assisted-by attribution and review workflows.',
+  },
+  'courses.c3Meta': { zh: '绝对是泽文啦', en: 'Zevorn' },
+  'courses.c3Title': { zh: 'Humanize Agent 工作流实践', en: 'Humanize Agent Flow Practice' },
+  'courses.c3Desc': {
+    zh: '系统介绍 Humanize Agent 工作流架构、双 Agent 轮流协作的 Flame-Chase 流程，以及使用 @flow 编写、执行并测试第一个工作流的完整实践。',
+    en: 'Introduces Humanize agent flow architecture, the Flame-Chase dual-agent loop, and writing and testing your first @flow.',
+  },
+  'courses.c4Meta': { zh: '开源 Agent 运行时生态', en: 'Open Agent Runtime Ecosystem' },
+  'courses.c4Title': { zh: 'DeepSeek Harness 原理与插件实战', en: 'DeepSeek Harness Architecture & Plugins' },
+  'courses.c4Desc': {
+    zh: '围绕 DeepSeek Harness「一切皆插件」的开源 Agent 运行时设计，结合源码与 dsh-TUI、DSH Go 等社区项目深入理解循环调度、工具管线与插件扩展。',
+    en: 'Explores DeepSeek Harness plugin-first agent runtime architecture, tool pipelines and community tools including dsh-TUI and DSH Go.',
+  },
+  'courses.replaysTitle': { zh: '开源实践专题分享回放', en: 'Open-Source Practice Talk Replays' },
+  'courses.watchReplay': { zh: 'B 站回放 ↗', en: 'Watch on Bilibili ↗' },
+  'courses.r1Title': { zh: 'Zephyr ivshmem-flat 驱动开发实践', en: 'Developing the Zephyr ivshmem-flat Driver' },
+  'courses.r1Desc': {
+    zh: '刘楷 · 无 PCI 总线 ARM Cortex-M 目标上的驱动设计与双机验证。',
+    en: 'Kai Liu · Driver design and dual-machine validation on PCI-less ARM Cortex-M targets.',
+  },
+  'courses.r2Title': { zh: 'Humanize：从单次任务走向复杂工程协作', en: 'Humanize: From Single Tasks to Complex Engineering' },
+  'courses.r2Desc': {
+    zh: '张子健 · Agent Flow 运行时、Flow 科学实验与并发协作基础设施。',
+    en: 'Zijian Zhang · Agent Flow runtime, flow science experiments and concurrent infrastructure.',
+  },
+  'courses.r3Title': { zh: 'QEMU RISC-V 性能优化经验分享', en: 'QEMU RISC-V Performance Optimization' },
+  'courses.r3Desc': {
+    zh: '陈武星 · 基于 openRuyi 构建负载的 perf 热点采集与 TCG 调优。',
+    en: 'Wuxing Chen · Perf profiling and TCG tuning on openRuyi RISC-V build workloads.',
+  },
+  'courses.r4Title': { zh: 'RustSBI 开源安全固件速报（2026）', en: 'RustSBI 2026 Security Firmware Report' },
+  'courses.r4Desc': {
+    zh: '蒋周奇（洛佳）· RISC-V M 态安全固件与多操作系统兼容进展。',
+    en: 'Zhouqi Jiang (Luojia) · RISC-V M-mode security firmware and multi-OS support updates.',
+  },
+  'courses.r5Title': { zh: 'Linux 开源贡献流程分享', en: 'Linux Upstream Contribution Workflow' },
+  'courses.r5Desc': {
+    zh: '陈磊（Chen Miao）· 从 GSoC 到 Linux、QEMU 与 LLVM 上游邮件列表实战。',
+    en: 'Lei Chen (Chen Miao) · From GSoC to Linux, QEMU and LLVM mailing-list reviews.',
+  },
+  'courses.r6Title': { zh: 'Zephyr 开源贡献流程介绍', en: 'Zephyr Upstream Contribution Workflow' },
+  'courses.r6Desc': {
+    zh: '李洪全、泽文 · 从环境搭建、QEMU 运行到上游 PR 评审合入完整拆解。',
+    en: 'Hongquan Li & Zevorn · End-to-end guide from setup and QEMU runs to upstream PR merges.',
   },
 
   'pet.aria': { zh: '互动吉祥物 MissionHub 娘', en: 'Interactive Mascot MissionHub-chan' },

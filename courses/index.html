@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#F6F6F4">
+  <title>社区课程｜MissionHub 开源社区</title>
+  <meta name="description" content="MissionHub 开源社区公开课程与技术分享，涵盖 QEMU、Zephyr、Humanize 与 DeepSeek Harness 等系统与 Agent 工程实践。">
+  <meta property="og:title" content="社区课程｜MissionHub 开源社区">
+  <meta property="og:description" content="精选 QEMU、Zephyr、Humanize 与 DeepSeek Harness 社区公开课程与开源实践分享回放。">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="../assets/missionhub-logo-web.png">
+  <link rel="icon" href="../assets/favicon.png" type="image/png">
+  <link rel="stylesheet" href="../styles/tokens.css">
+  <link rel="stylesheet" href="../styles/main.css">
+</head>
+<body id="top" data-page="courses">
+  <a class="skip-link" href="#main" data-i18n="skip">跳转到正文</a>
+
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="../" aria-label="MissionHub 开源社区首页" data-i18n-aria-label="nav.homeAria">
+        <img class="brand-logo" src="../assets/missionhub-logo-web.png" width="44" height="44" alt="MissionHub Logo">
+        <span class="brand-name">Mission<span>Hub</span></span>
+      </a>
+
+      <nav class="main-nav" id="main-nav" aria-label="主导航" data-i18n-aria-label="nav.aria">
+        <a href="../" data-i18n="nav.home">首页</a>
+        <a href="../meetings/" data-i18n="nav.meetings">会议</a>
+        <a href="./" aria-current="page" data-i18n="nav.courses">课程</a>
+        <a href="../mascot/" data-i18n="nav.mascot">吉祥物</a>
+        <a href="../#join" data-i18n="nav.join">加入社群</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="icon-btn" href="https://github.com/missionhub-oss" target="_blank" rel="noopener noreferrer" aria-label="MissionHub GitHub">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 2C6.48 2 2 6.58 2 12.26c0 4.54 2.87 8.39 6.84 9.75.5.09.68-.22.68-.49 0-.24-.01-.88-.01-1.72-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.49-1.11-1.49-.91-.64.07-.63.07-.63 1 .07 1.53 1.06 1.53 1.06.89 1.57 2.34 1.12 2.91.85.09-.66.35-1.12.63-1.38-2.22-.26-4.56-1.14-4.56-5.08 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.3.1-2.71 0 0 .84-.28 2.75 1.05A9.35 9.35 0 0 1 12 6.84c.85 0 1.71.12 2.51.35 1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.64 1.03 2.76 0 3.95-2.34 4.82-4.57 5.07.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.82 0 .27.18.59.69.49A10.27 10.27 0 0 0 22 12.26C22 6.58 17.52 2 12 2Z"/>
+          </svg>
+        </a>
+        <button type="button" class="lang-toggle" id="lang-toggle" aria-label="Switch to English">EN</button>
+        <a class="header-cta" href="https://missionhub-oss.github.io/mfcp/" target="_blank" rel="noopener noreferrer">
+          <span data-i18n="nav.mfcp">开源人才培养</span>
+          <span class="header-cta-arrow" aria-hidden="true">↗</span>
+        </a>
+        <button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="main-nav" aria-label="打开导航菜单">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <path class="i-open" d="M4 7h16M4 12h16M4 17h16"/>
+            <path class="i-close" d="M6 6l12 12M18 6L6 18" hidden/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Courses Hero & 4 Flagship Courses -->
+    <section class="courses-hero" aria-labelledby="courses-page-title">
+      <div class="shell">
+        <div class="courses-intro">
+          <h1 id="courses-page-title">
+            <span data-i18n="courses.title1">社区公开课程</span>
+            <span class="accent" data-i18n="courses.title2">从系统底层到 Agent 工程实践</span>
+          </h1>
+          <p class="courses-lead" data-i18n="courses.lead">汇集来自 MFCP 与合作社区的开源系列课程，覆盖 QEMU、Zephyr、Humanize 与 DeepSeek Harness，免费开放学习。</p>
+        </div>
+
+        <div class="course-grid">
+          <article class="course-card">
+            <div class="course-head">
+              <span class="meeting-pill is-live">QEMU</span>
+              <span class="course-meta" data-i18n="courses.c1Meta">格维开源社区 × 华科开放原子俱乐部</span>
+            </div>
+            <h2 data-i18n="courses.c1Title">QEMU 训练营 2026</h2>
+            <p data-i18n="courses.c1Desc">以 RISC-V 为目标架构，按导学、基础、专业与项目四阶段系统讲解 QEMU 启动流程、QOM、MemoryRegion、CPU/SoC/GPGPU 与 Rust 硬件建模。</p>
+            <div class="course-links">
+              <a class="btn btn-primary" href="https://space.bilibili.com/483048140/lists/6542936?type=season" target="_blank" rel="noopener noreferrer">
+                <span data-i18n="courses.watchVideo">观看视频</span>
+                <span class="btn-arrow" aria-hidden="true">↗</span>
+              </a>
+              <a class="btn btn-outline" href="https://qemu.gevico.online/tutorial/2026/" target="_blank" rel="noopener noreferrer">
+                <span data-i18n="courses.readDocs">官方讲义</span>
+                <span class="btn-arrow" aria-hidden="true">↗</span>
+              </a>
+              <a class="text-link" href="https://github.com/missionhub-oss/mfcp/blob/main/projects/qemu/learning-courses.md" target="_blank" rel="noopener noreferrer" data-i18n="courses.syllabus">课程目录 ↗</a>
+            </div>
+          </article>
+
+          <article class="course-card">
+            <div class="course-head">
+              <span class="meeting-pill is-live">Zephyr</span>
+              <span class="course-meta" data-i18n="courses.c2Meta">绝对是泽文啦</span>
+            </div>
+            <h2 data-i18n="courses.c2Title">Zephyr RTOS：AI Agent 原生开发教程</h2>
+            <p data-i18n="courses.c2Desc">从 Kconfig、CMake、Devicetree、设备模型与驱动接口入手，并专章讲解 Zephyr 社区 AI 贡献准则、Assisted-by 披露与人工审查策略。</p>
+            <div class="course-links">
+              <a class="btn btn-primary" href="https://www.bilibili.com/video/BV1khpe6bErD/" target="_blank" rel="noopener noreferrer">
+                <span data-i18n="courses.watchVideo">观看视频</span>
+                <span class="btn-arrow" aria-hidden="true">↗</span>
+              </a>
+              <a class="btn btn-outline" href="https://processmission.github.io/zephyr/" target="_blank" rel="noopener noreferrer">
+                <span data-i18n="courses.zhDocs">中文文档</span>
+                <span class="btn-arrow" aria-hidden="true">↗</span>
+              </a>
+              <a class="text-link" href="https://github.com/missionhub-oss/mfcp/blob/main/projects/zephyr/learning-courses.md" target="_blank" rel="noopener noreferrer" data-i18n="courses.syllabus">课程目录 ↗</a>
+            </div>
+          </article>
+
+          <article class="course-card">
+            <div class="course-head">
+              <span class="meeting-pill is-live">Humanize</span>
+              <span class="course-meta" data-i18n="courses.c3Meta">绝对是泽文啦</span>
+            </div>
+            <h2 data-i18n="courses.c3Title">Humanize Agent 工作流实践</h2>
+            <p data-i18n="courses.c3Desc">系统介绍 Humanize Agent 工作流架构、双 Agent 轮流协作的 Flame-Chase 流程，以及使用 @flow 编写、执行并测试第一个工作流的完整实践。</p>
+            <div class="course-links">
+              <a class="btn btn-primary" href="https://www.bilibili.com/video/BV18on96xELo/" target="_blank" rel="noopener noreferrer">
+                <span data-i18n="courses.watchVideo">观看视频</span>
+                <span class="btn-arrow" aria-hidden="true">↗</span>
+              </a>
+              <a class="btn btn-outline" href="https://docs.humanfia.ai/humanize/" target="_blank" rel="noopener noreferrer">
+                <span data-i18n="courses.officialDocs">官方文档</span>
+                <span class="btn-arrow" aria-hidden="true">↗</span>
+              </a>
+              <a class="text-link" href="https://github.com/missionhub-oss/mfcp/blob/main/projects/humanize/learning-courses.md" target="_blank" rel="noopener noreferrer" data-i18n="courses.syllabus">课程目录 ↗</a>
+            </div>
+          </article>
+
+          <article class="course-card">
+            <div class="course-head">
+              <span class="meeting-pill is-live">DeepSeek Harness</span>
+              <span class="course-meta" data-i18n="courses.c4Meta">开源 Agent 运行时生态</span>
+            </div>
+            <h2 data-i18n="courses.c4Title">DeepSeek Harness 原理与插件实战</h2>
+            <p data-i18n="courses.c4Desc">围绕 DeepSeek Harness「一切皆插件」的开源 Agent 运行时设计，结合源码与 dsh-TUI、DSH Go 等社区项目深入理解循环调度、工具管线与插件扩展。</p>
+            <div class="course-links">
+              <a class="btn btn-primary" href="https://github.com/deepseek-ai/deepseek-harness" target="_blank" rel="noopener noreferrer">
+                <span data-i18n="courses.upstreamRepo">上游源码</span>
+                <span class="btn-arrow" aria-hidden="true">↗</span>
+              </a>
+              <a class="btn btn-outline" href="https://space.bilibili.com/483048140" target="_blank" rel="noopener noreferrer">
+                <span data-i18n="courses.biliSpace">B 站主页</span>
+                <span class="btn-arrow" aria-hidden="true">↗</span>
+              </a>
+              <a class="text-link" href="https://dshtui.com/" target="_blank" rel="noopener noreferrer">dsh-TUI ↗</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Obsidian Dark Band — MFCP Weekly Sharing Replays -->
+    <section class="section band-dark" id="replays" aria-labelledby="replays-title">
+      <div class="shell">
+        <div class="section-head-simple">
+          <h2 class="section-title highlight-title one-line" id="replays-title"><span data-i18n="courses.replaysTitle">开源实践专题分享回放</span></h2>
+        </div>
+
+        <div class="guide-grid reveal">
+          <a class="guide-card" href="https://www.bilibili.com/video/BV1Pj17zsEk4/" target="_blank" rel="noopener noreferrer">
+            <span class="replay-tag">Zephyr · 2026-11-26</span>
+            <h3 data-i18n="courses.r1Title">Zephyr ivshmem-flat 驱动开发实践</h3>
+            <p data-i18n="courses.r1Desc">刘楷 · 无 PCI 总线 ARM Cortex-M 目标上的驱动设计与双机验证。</p>
+            <span class="guide-link" data-i18n="courses.watchReplay">B 站回放 ↗</span>
+          </a>
+
+          <a class="guide-card" href="https://www.bilibili.com/video/BV1eyWB6FEkn/" target="_blank" rel="noopener noreferrer">
+            <span class="replay-tag">Humanize · 2026-11-13</span>
+            <h3 data-i18n="courses.r2Title">Humanize：从单次任务走向复杂工程协作</h3>
+            <p data-i18n="courses.r2Desc">张子健 · Agent Flow 运行时、Flow 科学实验与并发协作基础设施。</p>
+            <span class="guide-link" data-i18n="courses.watchReplay">B 站回放 ↗</span>
+          </a>
+
+          <a class="guide-card" href="https://www.bilibili.com/video/BV1224z6tE4s/" target="_blank" rel="noopener noreferrer">
+            <span class="replay-tag">QEMU · 2026-11-06</span>
+            <h3 data-i18n="courses.r3Title">QEMU RISC-V 性能优化经验分享</h3>
+            <p data-i18n="courses.r3Desc">陈武星 · 基于 openRuyi 构建负载的 perf 热点采集与 TCG 调优。</p>
+            <span class="guide-link" data-i18n="courses.watchReplay">B 站回放 ↗</span>
+          </a>
+
+          <a class="guide-card" href="https://www.bilibili.com/video/BV1X1ysz9EkE/" target="_blank" rel="noopener noreferrer">
+            <span class="replay-tag">RustSBI · 2026-11-20</span>
+            <h3 data-i18n="courses.r4Title">RustSBI 开源安全固件速报（2026）</h3>
+            <p data-i18n="courses.r4Desc">蒋周奇（洛佳）· RISC-V M 态安全固件与多操作系统兼容进展。</p>
+            <span class="guide-link" data-i18n="courses.watchReplay">B 站回放 ↗</span>
+          </a>
+
+          <a class="guide-card" href="https://www.bilibili.com/video/BV15Zxi68Ecg/" target="_blank" rel="noopener noreferrer">
+            <span class="replay-tag">Linux · 2026-10-30</span>
+            <h3 data-i18n="courses.r5Title">Linux 开源贡献流程分享</h3>
+            <p data-i18n="courses.r5Desc">陈磊（Chen Miao）· 从 GSoC 到 Linux、QEMU 与 LLVM 上游邮件列表实战。</p>
+            <span class="guide-link" data-i18n="courses.watchReplay">B 站回放 ↗</span>
+          </a>
+
+          <a class="guide-card" href="https://www.bilibili.com/video/BV1kmn865EBQ/" target="_blank" rel="noopener noreferrer">
+            <span class="replay-tag">Zephyr · 2026-10-23</span>
+            <h3 data-i18n="courses.r6Title">Zephyr 开源贡献流程介绍</h3>
+            <p data-i18n="courses.r6Desc">李洪全、泽文 · 从环境搭建、QEMU 运行到上游 PR 评审合入完整拆解。</p>
+            <span class="guide-link" data-i18n="courses.watchReplay">B 站回放 ↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell">
+      <div class="footer-top">
+        <div>
+          <a class="footer-brand" href="../" aria-label="MissionHub 开源社区首页" data-i18n-aria-label="nav.homeAria">
+            <img src="../assets/missionhub-logo-web.png" width="52" height="52" alt="MissionHub">
+            <span class="footer-brand-name">MissionHub</span>
+          </a>
+          <p class="footer-tagline" data-i18n="footer.tagline">聚焦 Linux、Yocto 与 Zephyr，共建关键任务开源底座。</p>
+        </div>
+
+        <div class="footer-cols">
+          <div class="footer-col">
+            <h4 data-i18n="footer.col1">社区</h4>
+            <ul>
+              <li><a href="https://github.com/missionhub-oss" target="_blank" rel="noopener noreferrer" data-i18n="footer.org">GitHub 组织</a></li>
+              <li><a href="../meetings/" data-i18n="footer.meetings">社区会议</a></li>
+              <li><a href="./" data-i18n="footer.courses">社区课程</a></li>
+              <li><a href="../mascot/" data-i18n="footer.mascot">官方吉祥物</a></li>
+              <li><a href="https://github.com/missionhub-oss/website" target="_blank" rel="noopener noreferrer" data-i18n="footer.website">官网源码</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4 data-i18n="footer.col2">方向</h4>
+            <ul>
+              <li><a href="https://www.kernel.org/" target="_blank" rel="noopener noreferrer">Linux</a></li>
+              <li><a href="https://www.yoctoproject.org/" target="_blank" rel="noopener noreferrer">Yocto Project</a></li>
+              <li><a href="https://zephyrproject.org/" target="_blank" rel="noopener noreferrer">Zephyr</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4 data-i18n="footer.col3">联系</h4>
+            <ul>
+              <li><a href="https://applink.feishu.cn/client/chat/chatter/add_by_link?link_token=d5cqd95c-407b-4c87-8bb0-fd7293fa0193" target="_blank" rel="noopener noreferrer" data-i18n="footer.feishu">飞书交流群</a></li>
+              <li><a href="https://dsthright.github.io/ProcessMission.webdemo.github.io/" target="_blank" rel="noopener noreferrer" data-i18n="footer.pm">进程使命</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span data-i18n="footer.copy">© 2026 MissionHub 开源社区 · Process Mission</span>
+        <a href="https://github.com/missionhub-oss" target="_blank" rel="noopener noreferrer">github.com/missionhub-oss ↗</a>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="../scripts/main.mjs"></script>
+</body>
+</html>
