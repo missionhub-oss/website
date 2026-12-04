@@ -53,6 +53,7 @@ function applyLanguage(next) {
   }
 
   syncMenuLabel();
+  syncMeetingTime();
   try {
     localStorage.setItem('missionhub.lang', currentLang);
   } catch {
@@ -234,6 +235,64 @@ document.querySelectorAll('[data-sticker-trigger]').forEach(btn => {
 lightboxClose?.addEventListener('click', () => lightbox?.close());
 lightbox?.addEventListener('click', event => {
   if (event.target === lightbox) lightbox.close();
+});
+
+/* ---------- Weekly Meeting Next Occurrence & .ics Download ---------- */
+const meetingTimeEl = document.getElementById('meeting-next-time');
+const meetingIcsBtn = document.getElementById('meeting-ics-btn');
+
+function getNextZephyrFriday() {
+  // Base recurrence: 2026-12-04 14:00 - 15:00 GMT+8, every Friday
+  const firstEndUtc = Date.UTC(2026, 11, 4, 7, 0, 0); // 15:00 GMT+8
+  const weekMs = 7 * 24 * 60 * 60 * 1000;
+  const now = Date.now();
+  const weeks = now <= firstEndUtc ? 0 : Math.ceil((now - firstEndUtc) / weekMs);
+  const startUtc = Date.UTC(2026, 11, 4, 6, 0, 0) + weeks * weekMs; // 14:00 GMT+8
+  return new Date(startUtc + 8 * 60 * 60 * 1000); // shifted so UTC getters read GMT+8 date
+}
+
+function syncMeetingTime() {
+  if (!meetingTimeEl) return;
+  const dt = getNextZephyrFriday();
+  const y = dt.getUTCFullYear();
+  const m = dt.getUTCMonth();
+  const d = dt.getUTCDate();
+  if (currentLang === 'en') {
+    const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    meetingTimeEl.textContent = `Fri, ${months[m]} ${d}, ${y} · 14:00 - 15:00 (GMT+8)`;
+  } else {
+    meetingTimeEl.textContent = `${y}年${m + 1}月${d}日（周五） 14:00 - 15:00 (GMT+8)`;
+  }
+}
+
+meetingIcsBtn?.addEventListener('click', () => {
+  const ics = [
+    'BEGIN:VCALENDAR',
+    'VERSION:2.0',
+    'PRODID:-//MissionHub Open Source Community//Community Meetings//EN',
+    'CALSCALE:GREGORIAN',
+    'BEGIN:VEVENT',
+    'UID:zephyr-upstream-meetup@missionhub-oss.github.io',
+    'DTSTAMP:20261204T060000Z',
+    'DTSTART;TZID=Asia/Shanghai:20261204T140000',
+    'DTEND;TZID=Asia/Shanghai:20261204T150000',
+    'RRULE:FREQ=WEEKLY;BYDAY=FR',
+    'SUMMARY:Zephyr Upstream Meetup | MissionHub 开源社区',
+    'DESCRIPTION:每周五 14:00 - 15:00 (GMT+8)\\n组织者：刘超(泽文)\\n加入飞书日程：https://www.feishu.cn/calendar/share?token=b772aad8c9d56fc79c076a0f2da9300a',
+    'URL:https://www.feishu.cn/calendar/share?token=b772aad8c9d56fc79c076a0f2da9300a',
+    'END:VEVENT',
+    'END:VCALENDAR',
+    '',
+  ].join('\r\n');
+  const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = 'missionhub-zephyr-upstream-meetup.ics';
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  window.setTimeout(() => URL.revokeObjectURL(url), 1000);
 });
 
 /* ---------- Initialize ---------- */

@@ -38,6 +38,24 @@ export const META = {
       langAria: '切换为简体中文',
     },
   },
+  meetings: {
+    zh: {
+      title: '社区会议｜MissionHub 开源社区',
+      description: 'MissionHub 开源社区公开例会日程，包含每周五 Zephyr Upstream Meetup 飞书日程与参会指引。',
+      menuOpen: '打开导航菜单',
+      menuClose: '关闭导航菜单',
+      langLabel: 'EN',
+      langAria: 'Switch to English',
+    },
+    en: {
+      title: 'Community Meetings | MissionHub Open Source Community',
+      description: 'Open weekly community meetings at MissionHub, including the Friday Zephyr Upstream Meetup on Feishu Calendar.',
+      menuOpen: 'Open navigation menu',
+      menuClose: 'Close navigation menu',
+      langLabel: '中文',
+      langAria: '切换为简体中文',
+    },
+  },
 };
 
 export const COPY = {
@@ -45,6 +63,7 @@ export const COPY = {
   'nav.homeAria': { zh: 'MissionHub 开源社区首页', en: 'MissionHub Open Source Community home' },
   'nav.aria': { zh: '主导航', en: 'Main navigation' },
   'nav.home': { zh: '首页', en: 'Home' },
+  'nav.meetings': { zh: '社区会议', en: 'Meetings' },
   'nav.mascot': { zh: '吉祥物', en: 'Mascot' },
   'nav.partners': { zh: '合作伙伴', en: 'Partners' },
   'nav.join': { zh: '加入社群', en: 'Join' },
@@ -146,11 +165,50 @@ export const COPY = {
   'footer.col2': { zh: '方向', en: 'Tracks' },
   'footer.col3': { zh: '联系', en: 'Connect' },
   'footer.org': { zh: 'GitHub 组织', en: 'GitHub Org' },
+  'footer.meetings': { zh: '社区会议', en: 'Meetings' },
   'footer.mascot': { zh: '官方吉祥物', en: 'Mascot' },
   'footer.website': { zh: '官网源码', en: 'Website' },
   'footer.feishu': { zh: '飞书交流群', en: 'Feishu Group' },
   'footer.pm': { zh: '进程使命', en: 'Process Mission' },
   'footer.copy': { zh: '© 2026 MissionHub 开源社区 · Process Mission', en: '© 2026 MissionHub Open Source Community · Process Mission' },
+
+  'meetings.title1': { zh: '社区开放会议', en: 'Open Community Meetings' },
+  'meetings.title2': { zh: '一起推进上游开源协作', en: 'Collaborating Upstream Together' },
+  'meetings.lead': {
+    zh: '面向 Linux、Yocto 与 Zephyr 开发者定期开放，同步上游进展、交流驱动与系统问题、共同评审补丁。',
+    en: 'Regular open meetings for Linux, Yocto and Zephyr contributors to sync upstream progress, discuss engineering issues and review patches.',
+  },
+  'meetings.ctaCalendar': { zh: '加入飞书日程', en: 'Join Feishu Calendar' },
+  'meetings.ctaGroup': { zh: '加入飞书交流群', en: 'Join Feishu Group' },
+  'meetings.ctaIcs': { zh: '下载 .ics 日历', en: 'Download .ics' },
+  'meetings.badgeWeekly': { zh: '每周例会', en: 'Weekly Meetup' },
+  'meetings.metaTime': { zh: '会议时间', en: 'Time' },
+  'meetings.metaRepeat': { zh: '重复规则', en: 'Recurrence' },
+  'meetings.metaHost': { zh: '组织者', en: 'Organizer' },
+  'meetings.metaFormat': { zh: '参会方式', en: 'Location' },
+  'meetings.zephyrTime': {
+    zh: '2026年12月4日（周五） 14:00 - 15:00 (GMT+8)',
+    en: 'Fri, Dec 4, 2026 · 14:00 - 15:00 (GMT+8)',
+  },
+  'meetings.zephyrRepeat': { zh: '每周五重复', en: 'Repeats every Friday' },
+  'meetings.zephyrHost': { zh: '刘超（泽文）', en: 'Chao Liu (Zevorn)' },
+  'meetings.zephyrFormat': { zh: '飞书日程 · 线上公开会议', en: 'Feishu Calendar · Public Online' },
+  'meetings.guideTitle': { zh: '开放交流、聚焦上游真实工程问题', en: 'Open discussions focused on upstream engineering' },
+  'meetings.g1t': { zh: '聚焦上游议题', en: 'Upstream Focus' },
+  'meetings.g1d': {
+    zh: '围绕 Zephyr 上游 PR 评审、硬件板卡适配、驱动调试与设备树问题开展务实交流。',
+    en: 'Practical discussions on Zephyr upstream PR reviews, board bring-up, drivers and DeviceTree.',
+  },
+  'meetings.g2t': { zh: '无需提前报名', en: 'Open to Everyone' },
+  'meetings.g2d': {
+    zh: '通过飞书日程即可直接订阅每周例会提醒，欢迎所有开源开发者随时旁听或分享演示。',
+    en: 'Subscribe via Feishu Calendar for weekly reminders—drop in anytime to listen or demo.',
+  },
+  'meetings.g3t': { zh: '提前同步议题', en: 'Propose Topics' },
+  'meetings.g3d': {
+    zh: '如需重点讨论特定补丁、板卡移植或故障排查，欢迎提前在飞书社群留言以便安排讨论顺序。',
+    en: 'Share patch links, board ports or debugging topics in the Feishu group ahead of the call.',
+  },
 
   'pet.aria': { zh: '互动吉祥物 MissionHub 娘', en: 'Interactive Mascot MissionHub-chan' },
 };
