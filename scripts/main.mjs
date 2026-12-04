@@ -277,7 +277,7 @@ meetingIcsBtn?.addEventListener('click', () => {
     'DTSTART;TZID=Asia/Shanghai:20261204T140000',
     'DTEND;TZID=Asia/Shanghai:20261204T150000',
     'RRULE:FREQ=WEEKLY;BYDAY=FR',
-    'SUMMARY:Zephyr Upstream Meetup | MissionHub 开源社区',
+    'SUMMARY:Zephyr Upstream Meetup',
     'DESCRIPTION:每周五 14:00 - 15:00 (GMT+8)\\n组织者：刘超(泽文)\\n加入飞书日程：https://www.feishu.cn/calendar/share?token=b772aad8c9d56fc79c076a0f2da9300a',
     'URL:https://www.feishu.cn/calendar/share?token=b772aad8c9d56fc79c076a0f2da9300a',
     'END:VEVENT',
