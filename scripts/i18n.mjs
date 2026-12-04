@@ -180,12 +180,14 @@ export const COPY = {
   },
   'meetings.ctaCalendar': { zh: '加入飞书日程', en: 'Join Feishu Calendar' },
   'meetings.ctaGroup': { zh: '加入飞书交流群', en: 'Join Feishu Group' },
+  'meetings.ctaNotes': { zh: '周会纪要', en: 'Meeting Notes' },
   'meetings.ctaIcs': { zh: '下载 .ics 日历', en: 'Download .ics' },
   'meetings.badgeWeekly': { zh: '每周例会', en: 'Weekly Meetup' },
   'meetings.metaTime': { zh: '会议时间', en: 'Time' },
   'meetings.metaRepeat': { zh: '重复规则', en: 'Recurrence' },
   'meetings.metaHost': { zh: '组织者', en: 'Organizer' },
   'meetings.metaFormat': { zh: '参会方式', en: 'Location' },
+  'meetings.metaNotes': { zh: '周会纪要', en: 'Notes' },
   'meetings.zephyrTime': {
     zh: '2026年12月4日（周五） 14:00 - 15:00 (GMT+8)',
     en: 'Fri, Dec 4, 2026 · 14:00 - 15:00 (GMT+8)',
@@ -193,6 +195,7 @@ export const COPY = {
   'meetings.zephyrRepeat': { zh: '每周五重复', en: 'Repeats every Friday' },
   'meetings.zephyrHost': { zh: '刘超（泽文）', en: 'Chao Liu (Zevorn)' },
   'meetings.zephyrFormat': { zh: '飞书日程 · 线上公开会议', en: 'Feishu Calendar · Public Online' },
+  'meetings.zephyrNotes': { zh: '查看飞书周会纪要 ↗', en: 'View Feishu Meeting Notes ↗' },
   'meetings.guideTitle': { zh: '开放交流、聚焦上游真实工程问题', en: 'Open discussions focused on upstream engineering' },
   'meetings.g1t': { zh: '聚焦上游议题', en: 'Upstream Focus' },
   'meetings.g1d': {
