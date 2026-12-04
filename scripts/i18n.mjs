@@ -244,6 +244,7 @@ export const COPY = {
   'courses.zhDocs': { zh: '中文文档', en: 'ZH Docs' },
   'courses.officialDocs': { zh: '官方文档', en: 'Official Docs' },
   'courses.upstreamRepo': { zh: '上游源码', en: 'Upstream Repo' },
+  'courses.courseRepo': { zh: '配套源码', en: 'Course Repo' },
   'courses.syllabus': { zh: '课程目录 ↗', en: 'Syllabus ↗' },
   'courses.c1Meta': { zh: '格维开源社区', en: 'GTOC' },
   'courses.c1Title': { zh: 'QEMU 训练营 2026', en: 'QEMU Camp 2026' },
@@ -275,6 +276,12 @@ export const COPY = {
   'courses.c5Desc': {
     zh: '从 Git 与 Linux 开源协作文化切入，系统梳理现代开源软件的演进脉络、协作范式与开源社区参与基础，适合高校开发者与开源初学者入门。',
     en: 'Explores Git and Linux collaboration culture, the evolution of open-source software, and practical foundations for joining open-source communities.',
+  },
+  'courses.c6Meta': { zh: '社区成员 · 王子鑫', en: 'Community · Zixin Wang' },
+  'courses.c6Title': { zh: 'C++ 函数式编程教程', en: 'C++ Functional Programming Tutorial' },
+  'courses.c6Desc': {
+    zh: '由社区成员王子鑫制作，借助 Manim 动画直观拆解现代 C++ 函数式编程核心思想、不可变数据、高阶函数与组合实践，并配套开源代码示例。',
+    en: 'Created by community member Zixin Wang using Manim animations to explain modern C++ functional programming with open-source code examples.',
   },
   'courses.replaysTitle': { zh: '开源实践专题分享回放', en: 'Open-Source Practice Talk Replays' },
   'courses.watchReplay': { zh: 'B 站回放 ↗', en: 'Watch on Bilibili ↗' },
