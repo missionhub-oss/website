@@ -270,6 +270,8 @@ export const COPY = {
   'courses.c5Title': { zh: '开源软件通识', en: 'Open Source Fundamentals' },
   'courses.c6Meta': { zh: '社区成员 · 王子鑫', en: 'Community · Zixin Wang' },
   'courses.c6Title': { zh: 'C++ 函数式编程教程', en: 'C++ Functional Programming' },
+  'courses.c7Meta': { zh: '社区成员 · 盒马', en: 'Community · Hema' },
+  'courses.c7Title': { zh: '最后一次入门 Rust', en: 'The Last Intro to Rust' },
   'courses.replaysTitle': { zh: '开源实践专题分享回放', en: 'Open-Source Practice Talk Replays' },
   'courses.watchReplay': { zh: 'B 站回放 ↗', en: 'Watch on Bilibili ↗' },
   'courses.r1Title': { zh: 'Zephyr ivshmem-flat 驱动开发实践', en: 'Developing the Zephyr ivshmem-flat Driver' },
