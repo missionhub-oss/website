@@ -616,6 +616,38 @@ html[lang="en"] .hero h1 {
   padding: 0 20px;
 }
 
+.meeting-replays {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+  border-bottom: 1px solid var(--c-line);
+}
+.meeting-replays > li {
+  display: grid;
+  grid-template-columns: 7rem 1fr auto;
+  gap: 12px 20px;
+  align-items: baseline;
+  padding: 18px 0;
+  border-top: 1px solid var(--c-line);
+}
+.meeting-replays time, .replay-pages { font-variant-numeric: tabular-nums; }
+.meeting-replays time { color: var(--c-muted); }
+.meeting-replays h3 { margin: 0; font-size: var(--t-lg); }
+.replay-links, .replay-pages {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+.replay-links a, .meeting-replays h3 a:hover { color: var(--c-red); }
+.replay-links a:hover, .meeting-replays h3 a:hover { text-decoration: underline; }
+.replay-pages { justify-content: center; margin-top: 28px; }
+.replay-pages button:disabled { opacity: .45; cursor: default; }
+.meeting-replays > li[hidden], .replay-pages[hidden] { display: none; }
+@media (max-width: 760px) {
+  .meeting-replays > li { grid-template-columns: 1fr; gap: 6px; }
+}
+
 /* ---------- Dedicated Courses Page (/courses/) ---------- */
 .courses-hero {
   background: var(--c-bg);

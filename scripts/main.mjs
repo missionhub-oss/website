@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: Copyright (c) 2026 MissionHub Open Source Community
 // SPDX-License-Identifier: MIT
 
-import { COPY, META } from './i18n.mjs?v=20261204c';
+import { COPY, META } from './i18n.mjs?v=20261206';
 import { initHeroField } from './hero-field.mjs?v=20261204a';
 import { initMascotPet } from './mascot-buddy.mjs?v=20261204a';
 
@@ -296,6 +296,30 @@ meetingIcsBtn?.addEventListener('click', () => {
 });
 
 /* ---------- Initialize ---------- */
+const replayPages = document.getElementById('replay-pages');
+if (replayPages) {
+  const talks = [...document.querySelectorAll('#mfcp-replays > li')];
+  const pageSize = 6;
+  const pages = Math.ceil(talks.length / pageSize);
+  const previous = document.getElementById('replay-prev');
+  const next = document.getElementById('replay-next');
+  const status = document.getElementById('replay-page');
+  let page = 0;
+  function showPage(index) {
+    page = index;
+    talks.forEach((talk, i) => { talk.hidden = Math.floor(i / pageSize) !== page; });
+    previous.disabled = page === 0;
+    next.disabled = page + 1 >= pages;
+    status.textContent = `${page + 1} / ${pages}`;
+  }
+  if (pages > 1) {
+    previous.addEventListener('click', () => showPage(page - 1));
+    next.addEventListener('click', () => showPage(page + 1));
+    showPage(0);
+    replayPages.hidden = false;
+  }
+}
+
 const heroCanvas = document.getElementById('hero-field');
 if (heroCanvas) {
   resizeHeroField = initHeroField(heroCanvas);
