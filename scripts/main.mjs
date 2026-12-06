@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: Copyright (c) 2026 MissionHub Open Source Community
 // SPDX-License-Identifier: MIT
 
-import { COPY, META } from './i18n.mjs?v=20261206';
+import { COPY, META } from './i18n.mjs?v=20261206b';
 import { initHeroField } from './hero-field.mjs?v=20261204a';
 import { initMascotPet } from './mascot-buddy.mjs?v=20261204a';
 
