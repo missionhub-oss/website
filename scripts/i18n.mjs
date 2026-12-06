@@ -41,7 +41,7 @@ export const META = {
   meetings: {
     zh: {
       title: '社区会议｜MissionHub 开源社区',
-      description: 'MissionHub 开源社区公开例会日程，包含每周五 Zephyr Upstream Meetup 飞书日程与参会指引。',
+      description: 'Zephyr 上游周会日程与 MFCP 开源实践分享会回放、博客和幻灯片。',
       menuOpen: '打开导航菜单',
       menuClose: '关闭导航菜单',
       langLabel: 'EN',
@@ -49,7 +49,7 @@ export const META = {
     },
     en: {
       title: 'Community Meetings | MissionHub Open Source Community',
-      description: 'Open weekly community meetings at MissionHub, including the Friday Zephyr Upstream Meetup on Feishu Calendar.',
+      description: 'Find the weekly Zephyr Upstream Meetup schedule and MFCP talk recordings, blog posts and slides.',
       menuOpen: 'Open navigation menu',
       menuClose: 'Close navigation menu',
       langLabel: '中文',
@@ -192,6 +192,23 @@ export const COPY = {
   'footer.copy': { zh: '© 2026 MissionHub 开源社区 · Process Mission', en: '© 2026 MissionHub Open Source Community · Process Mission' },
 
   'meetings.title1': { zh: '社区开放会议', en: 'Open Community Meetings' },
+  'replays.title': { zh: 'MFCP 开源实践分享会', en: 'MFCP open source practice talks' },
+  'replays.schedule': { zh: '每周五 20:00（北京时间）在线交流。', en: 'Online on Fridays at 20:00 (UTC+8).' },
+  'replays.group': { zh: '加入分享会交流群', en: 'Join the discussion group' },
+  'replays.collection': { zh: 'B 站回放合集', en: 'Bilibili collection' },
+  'replays.video': { zh: '回放', en: 'Replay' },
+  'replays.blog': { zh: '博客', en: 'Blog' },
+  'replays.slides': { zh: '幻灯片', en: 'Slides' },
+  'replays.prev': { zh: '上一页', en: 'Previous' },
+  'replays.next': { zh: '下一页', en: 'Next' },
+  'replays.rk3588': { zh: 'Zephyr Pinctrl 驱动与 QEMU Pinmux 建模', en: 'Zephyr Pinctrl driver and QEMU Pinmux modeling' },
+  'replays.ivshmem': { zh: 'Zephyr ivshmem-flat 驱动开发实践', en: 'Developing the Zephyr ivshmem-flat driver' },
+  'replays.rustsbi': { zh: 'RustSBI 开源安全固件速报（2026）', en: 'RustSBI 2026 open-source security firmware progress report' },
+  'replays.humanize': { zh: 'Humanize：让 AI Agent 从单次任务走向复杂工程协作', en: 'Humanize: from single tasks to complex engineering collaboration' },
+  'replays.qemu': { zh: 'QEMU RISC-V 性能优化经验分享', en: 'QEMU RISC-V performance optimization' },
+  'replays.intro': { zh: 'MFCP 开源人才培养计划介绍', en: 'Introducing the MFCP open source contributor program' },
+  'replays.linux': { zh: 'Linux 开源贡献流程分享', en: 'Linux contribution workflow' },
+  'replays.zephyr': { zh: 'Zephyr 开源贡献流程介绍', en: 'Zephyr contribution workflow' },
   'meetings.title2': { zh: '一起推进上游开源协作', en: 'Collaborating Upstream Together' },
   'meetings.lead': {
     zh: '面向 Linux、Yocto 与 Zephyr 开发者定期开放，同步上游进展、交流驱动与系统问题、共同评审补丁。',
