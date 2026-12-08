@@ -1104,6 +1104,7 @@ html[lang="en"] .hero h1 {
 .partner-dsh-tui img { width: 96px; image-rendering: pixelated; }
 .partner-asterinas img { width: 152px; max-width: 100%; }
 .partner-sipeed img { width: 160px; max-width: 100%; }
+.partner-whulug img { width: 76px; filter: brightness(1.18) drop-shadow(0 0 8px rgba(255, 255, 255, 0.14)); }
 
 /* ---------- Join Community (Warm Paper Finale) ---------- */
 .join-grid {

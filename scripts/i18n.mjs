@@ -74,6 +74,24 @@ export const META = {
       langAria: '切换为简体中文',
     },
   },
+  news: {
+    zh: {
+      title: '社区新闻｜MissionHub 开源社区',
+      description: '记录 MissionHub 开源社区与 MFCP 计划的社区活动、高校讲座与生态伙伴动态。',
+      menuOpen: '打开导航菜单',
+      menuClose: '关闭导航菜单',
+      langLabel: 'EN',
+      langAria: 'Switch to English',
+    },
+    en: {
+      title: 'Community News | MissionHub Open Source Community',
+      description: 'Community gatherings, university lectures and ecosystem partner updates from MissionHub and MFCP.',
+      menuOpen: 'Open navigation menu',
+      menuClose: 'Close navigation menu',
+      langLabel: '中文',
+      langAria: '切换为简体中文',
+    },
+  },
 };
 
 export const COPY = {
@@ -83,6 +101,7 @@ export const COPY = {
   'nav.home': { zh: '首页', en: 'Home' },
   'nav.meetings': { zh: '会议', en: 'Meetings' },
   'nav.courses': { zh: '课程', en: 'Courses' },
+  'nav.news': { zh: '新闻', en: 'News' },
   'nav.mascot': { zh: '吉祥物', en: 'Mascot' },
   'nav.join': { zh: '加入社群', en: 'Join' },
   'nav.mfcp': { zh: '开源人才培养', en: 'MFCP Program' },
@@ -163,6 +182,7 @@ export const COPY = {
   'partners.spacemit': { zh: '进迭时空', en: 'SpacemiT' },
   'partners.asterinas': { zh: '星绽', en: 'Asterinas' },
   'partners.sipeed': { zh: '矽速科技', en: 'Sipeed' },
+  'partners.whulug': { zh: '武汉大学珞珈极客协会', en: 'WHULUG' },
 
   'join.title': { zh: '加入 MissionHub，一起参与开源共建', en: 'Join MissionHub and build in the open' },
   'join.body': {
@@ -189,6 +209,7 @@ export const COPY = {
   'footer.org': { zh: 'GitHub 组织', en: 'GitHub Org' },
   'footer.meetings': { zh: '社区会议', en: 'Meetings' },
   'footer.courses': { zh: '社区课程', en: 'Courses' },
+  'footer.news': { zh: '社区新闻', en: 'News' },
   'footer.mascot': { zh: '官方吉祥物', en: 'Mascot' },
   'footer.website': { zh: '官网源码', en: 'Website' },
   'footer.feishu': { zh: '飞书总群', en: 'Feishu Main Group' },
@@ -278,6 +299,22 @@ export const COPY = {
   'courses.c6Meta': { zh: '社区成员 · 王子鑫', en: 'Community · Zixin Wang' },
   'courses.c6Title': { zh: 'C++ 函数式编程教程', en: 'C++ Functional Programming' },
   'courses.c7Meta': { zh: '社区成员 · 盒马', en: 'Community · Hema' },
+
+  'news.title': { zh: '社区新闻', en: 'Community News' },
+  'news.description': {
+    zh: '记录 MissionHub 开源社区与 MFCP 计划的社区活动、高校讲座与生态伙伴动态。',
+    en: 'Community gatherings, university lectures and ecosystem partner updates from MissionHub and MFCP.',
+  },
+  'news.category.community': { zh: '社区活动', en: 'Community' },
+  'news.category.partner': { zh: '合作伙伴', en: 'Partners' },
+  'news.more': { zh: '更多新闻', en: 'More news' },
+  'news.read': { zh: '阅读全文', en: 'Read article' },
+  'news.home': { zh: '首页', en: 'Home' },
+  'news.breadcrumb': { zh: '当前位置', en: 'Current location' },
+  'news.joined': { zh: '加入时间（北京时间）', en: 'Joined (UTC+8)' },
+  'news.eventDate': { zh: '活动日期', en: 'Event date' },
+  'news.published': { zh: '发布日期', en: 'Published' },
+  'news.back': { zh: '返回新闻列表', en: 'Back to news' },
   'courses.c7Title': { zh: '最后一次入门 Rust', en: 'The Last Intro to Rust' },
   'courses.replaysTitle': { zh: '开源实践专题分享回放', en: 'Open-Source Practice Talk Replays' },
   'courses.watchReplay': { zh: 'B 站回放 ↗', en: 'Watch on Bilibili ↗' },
