@@ -1,8 +1,10 @@
 MissionHub Open Source Community Website
 Copyright (c) 2026 MissionHub Open Source Community
 
-This repository includes official mascot assets under `assets/mascot/`
-from `missionhub-oss/mascot`, distributed under the Apache License 2.0:
+The official mascot assets under `assets/mascot/` and the shared runtime
+`scripts/missionhub-pet.mjs` come from `missionhub-oss/mascot`.
+Copyright 2026 MissionHub Open Source Community (Process Mission).
+They are distributed under Apache License 2.0 (see LICENSE-APACHE).
 https://github.com/missionhub-oss/mascot
 
 Partner marks under `assets/partners/` and shared MFCP community assets

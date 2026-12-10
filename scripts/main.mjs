@@ -3,7 +3,7 @@
 
 import { COPY, META } from './i18n.mjs?v=20261210';
 import { initHeroField } from './hero-field.mjs?v=20261204a';
-import { initMascotPet } from './mascot-buddy.mjs?v=20261204a';
+import { initMascotPet } from './mascot-buddy.mjs?v=20261210a';
 
 const root = document.documentElement;
 root.classList.add('js');
@@ -54,6 +54,7 @@ function applyLanguage(next) {
 
   syncMenuLabel();
   syncMeetingTime();
+  mascotPet?.setAriaLabel(COPY['pet.aria'][currentLang]);
   try {
     localStorage.setItem('missionhub.lang', currentLang);
   } catch {
@@ -330,8 +331,5 @@ try {
 } catch {
   savedLang = 'zh';
 }
-const petEl = document.getElementById('mascot-pet');
-if (petEl) {
-  initMascotPet(petEl);
-}
+const mascotPet = initMascotPet(document.getElementById('mascot-pet'));
 applyLanguage(savedLang);
