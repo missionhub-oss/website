@@ -1353,118 +1353,28 @@ html[lang="en"] .hero h1 {
   inset: 0;
   z-index: 45;
   pointer-events: none;
-  overflow: hidden;
-  user-select: none;
-  -webkit-user-select: none;
 }
-.mascot-pet.is-dragging {
+.mascot-pet:has(> .mh-pet-layer.is-dragging) {
   z-index: 80;
 }
 
-.pet-shadow {
-  position: absolute;
-  left: 0;
-  bottom: 45px;
-  width: 132px;
-  height: 16px;
-  border-radius: 50%;
-  background: radial-gradient(ellipse at center, rgba(17, 17, 17, 0.42) 0%, rgba(17, 17, 17, 0.12) 55%, transparent 74%);
-  transform-origin: center center;
-  will-change: transform, opacity;
-  pointer-events: none;
-}
-
-.pet-mover {
-  position: absolute;
-  left: 0;
-  bottom: 50px;
-  width: 132px;
-  height: 132px;
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
-  will-change: transform;
-  pointer-events: none;
-}
-
-.pet-body {
-  pointer-events: auto;
-  position: relative;
-  width: 132px;
-  height: 132px;
-  padding: 0;
-  border: 0;
-  background: transparent;
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
-  cursor: grab;
-  touch-action: none;
-  transform-origin: center bottom;
-  will-change: transform;
-}
-.pet-body:focus-visible {
-  outline-offset: 6px;
-  border-radius: 16px;
-}
-.mascot-pet.is-dragging .pet-body {
-  cursor: grabbing;
-}
-
-.pet-canvas {
-  display: block;
-  width: 132px;
-  height: 132px;
-  pointer-events: none;
-  filter: drop-shadow(0 6px 12px rgba(17, 17, 17, 0.22));
+.mascot-pet .mh-pet-canvas {
   transition: filter var(--dur-fast) var(--ease-out);
 }
-.pet-body:hover .pet-canvas {
+.mascot-pet .mh-pet-body:hover .mh-pet-canvas {
   filter: drop-shadow(0 10px 18px rgba(195, 0, 3, 0.24));
 }
 
-.pet-fx {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  overflow: visible;
-  z-index: 3;
-}
-.pet-fx-item {
-  position: absolute;
-  font-size: 16px;
-  font-weight: 700;
+.mascot-pet .mh-pet-spark {
+  --mh-pet-particle-shadow: 0 2px 6px rgba(255, 255, 255, 0.92);
   color: var(--c-red);
-  text-shadow: 0 2px 6px rgba(255, 255, 255, 0.92);
-  pointer-events: none;
-  animation: pet-spark-fly 780ms var(--ease-out) forwards;
 }
-.pet-fx-item:nth-child(even) { color: var(--c-ember); }
-.pet-fx-item:nth-child(3n) { color: #D98A1A; }
+.mascot-pet .mh-pet-spark:nth-child(even) { color: var(--c-ember); }
+.mascot-pet .mh-pet-spark:nth-child(3n) { color: #D98A1A; }
 
-.pet-fx-zzz {
-  position: absolute;
+.mascot-pet .mh-pet-zzz {
+  --mh-pet-particle-shadow: 0 1px 4px rgba(255, 255, 255, 0.9);
   font-family: var(--f-mono);
-  font-size: 14px;
-  font-weight: 700;
-  color: var(--c-ink-2);
-  text-shadow: 0 1px 4px rgba(255, 255, 255, 0.9);
-  pointer-events: none;
-  animation: pet-zzz-float 1550ms ease-out forwards;
-}
-
-@keyframes pet-spark-fly {
-  0% { opacity: 0; transform: translate(-50%, -50%) scale(0.45); }
-  22% { opacity: 1; transform: translate(-50%, -50%) scale(1.15); }
-  100% {
-    opacity: 0;
-    transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) rotate(var(--rot)) scale(0.82);
-  }
-}
-@keyframes pet-zzz-float {
-  0% { opacity: 0; transform: translate(-50%, 0) scale(0.75); }
-  25% { opacity: 0.9; }
-  100% { opacity: 0; transform: translate(calc(-50% + 16px), -42px) scale(1.15); }
 }
 
 /* ---------- Scroll Reveal ---------- */
@@ -1541,10 +1451,7 @@ html[lang="en"] .hero h1 {
   .partner-grid { --partner-gap: 12px; row-gap: 20px; }
   .partner-logo { height: 68px; }
   .meeting-meta > div { grid-template-columns: minmax(0, 1fr); gap: 2px; }
-  .pet-shadow { bottom: 14px; width: 100px; height: 12px; }
-  .pet-mover, .pet-body { width: 100px; height: 100px; }
-  .pet-mover { bottom: 18px; }
-  .pet-canvas { width: 100px; height: 100px; }
+  .mascot-pet .mh-pet-shadow { translate: 0 -1px; }
 }
 
 @media (max-width: 560px) {
