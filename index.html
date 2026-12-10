@@ -12,7 +12,7 @@
   <meta property="og:image" content="./assets/missionhub-logo-web.png">
   <link rel="icon" href="./assets/favicon.png" type="image/png">
   <link rel="stylesheet" href="./styles/tokens.css?v=20261204c">
-  <link rel="stylesheet" href="./styles/main.css?v=20261208">
+  <link rel="stylesheet" href="./styles/main.css?v=20261210">
 </head>
 <body id="top" data-page="home">
   <a class="skip-link" href="#main" data-i18n="skip">跳转到正文</a>
@@ -205,7 +205,7 @@
       </div>
     </section>
 
-    <!-- Warm Paper Finale: Join MissionHub & Feishu Group -->
+    <!-- Warm Paper Finale: Join MissionHub & Feishu Groups -->
     <section class="section band-paper" id="join" aria-labelledby="join-title">
       <div class="shell join-grid">
         <div class="join-copy reveal">
@@ -231,14 +231,36 @@
         </div>
 
         <aside class="community-card reveal">
-          <img src="./assets/mfcp-feishu-group.png" alt="MissionHub 飞书总群二维码" data-i18n-alt="join.qrAlt" width="204" height="204" loading="lazy">
-          <h3>
-            <a href="https://applink.feishu.cn/client/chat/chatter/add_by_link?link_token=d5cqd95c-407b-4c87-8bb0-fd7293fa0193" target="_blank" rel="noopener noreferrer">
-              <span data-i18n="join.cardTitle">飞书总群</span>
-              <span aria-hidden="true">↗</span>
-            </a>
-          </h3>
-          <p data-i18n="join.cardBody">点击链接或使用飞书扫码加入总群。</p>
+          <div class="community-qr-grid">
+            <article class="community-qr-item">
+              <a class="community-qr-frame community-qr-frame--compact" href="https://applink.feishu.cn/client/chat/chatter/add_by_link?link_token=d5cqd95c-407b-4c87-8bb0-fd7293fa0193" target="_blank" rel="noopener noreferrer" aria-label="加入 MissionHub 开源社区飞书总群" data-i18n-aria-label="join.communityQrAria">
+                <img src="./assets/mfcp-feishu-group.png" alt="MissionHub 开源社区飞书总群二维码" data-i18n-alt="join.qrAlt" width="176" height="176" loading="lazy">
+              </a>
+              <h3>
+                <a href="https://applink.feishu.cn/client/chat/chatter/add_by_link?link_token=d5cqd95c-407b-4c87-8bb0-fd7293fa0193" target="_blank" rel="noopener noreferrer">
+                  <span class="community-qr-name" data-i18n="join.cardTitle">MissionHub 开源社区</span>
+                  <span class="community-qr-group"><span data-i18n="join.groupLabel">飞书总群</span><span class="community-qr-arrow" aria-hidden="true">↗</span></span>
+                </a>
+              </h3>
+              <p data-i18n="join.communityDesc">社区交流与上游协作</p>
+            </article>
+
+            <article class="community-qr-item">
+              <a class="community-qr-frame" href="https://applink.feishu.cn/client/chat/chatter/add_by_link?link_token=527me045-a711-4288-adf2-c3d677f04e4f" target="_blank" rel="noopener noreferrer" aria-label="加入 MFCP 开源人才培养计划飞书总群" data-i18n-aria-label="join.mfcpQrAria">
+                <img src="./assets/mfcp-program-feishu-group.png" alt="MFCP 开源人才培养计划飞书总群二维码" data-i18n-alt="join.mfcpQrAlt" width="176" height="176" loading="lazy">
+              </a>
+              <h3>
+                <a href="https://applink.feishu.cn/client/chat/chatter/add_by_link?link_token=527me045-a711-4288-adf2-c3d677f04e4f" target="_blank" rel="noopener noreferrer">
+                  <span class="community-qr-name" data-i18n="join.mfcpTitle">MFCP 开源人才培养计划</span>
+                  <span class="community-qr-group"><span data-i18n="join.groupLabel">飞书总群</span><span class="community-qr-arrow" aria-hidden="true">↗</span></span>
+                </a>
+              </h3>
+              <p data-i18n="join.mfcpDesc">开源人才培养与任务实践</p>
+            </article>
+          </div>
+
+          <p class="community-hint" data-i18n="join.cardBody">点击群名或使用飞书扫码加入对应总群。</p>
+
           <div class="community-qq">
             <span class="community-qq-label" data-i18n="join.qqTitle">QQ 区域交流群</span>
             <div class="community-qq-links">
@@ -314,6 +336,6 @@
     </div>
   </div>
 
-  <script type="module" src="./scripts/main.mjs?v=20261208"></script>
+  <script type="module" src="./scripts/main.mjs?v=20261210"></script>
 </body>
 </html>
