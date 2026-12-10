@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: Copyright (c) 2026 MissionHub Open Source Community
 // SPDX-License-Identifier: MIT
 
-import { COPY, META } from './i18n.mjs?v=20261210';
+import { COPY, META } from './i18n.mjs?v=20261210c';
 import { initHeroField } from './hero-field.mjs?v=20261204a';
 import { initMascotPet } from './mascot-buddy.mjs?v=20261210a';
 
@@ -54,6 +54,8 @@ function applyLanguage(next) {
 
   syncMenuLabel();
   syncMeetingTime();
+  syncWeeklyCalendar();
+  syncDigestBoard();
   mascotPet?.setAriaLabel(COPY['pet.aria'][currentLang]);
   try {
     localStorage.setItem('missionhub.lang', currentLang);
@@ -241,6 +243,7 @@ lightbox?.addEventListener('click', event => {
 /* ---------- Weekly Meeting Next Occurrence & .ics Download ---------- */
 const meetingTimeEl = document.getElementById('meeting-next-time');
 const meetingIcsBtn = document.getElementById('meeting-ics-btn');
+const archwgIcsBtn = document.getElementById('archwg-ics-btn');
 
 function getNextZephyrFriday() {
   // Base recurrence: 2026-12-04 14:00 - 15:00 GMT+8, every Friday
@@ -266,6 +269,25 @@ function syncMeetingTime() {
   }
 }
 
+function syncWeeklyCalendar() {
+  const board = document.getElementById('weekly-cal-board');
+  if (!board) return;
+  // Highlight current weekday (Mon=0 .. Sun=6) in GMT+8 without displaying calendar dates
+  const nowCst = new Date(Date.now() + 8 * 60 * 60 * 1000);
+  const todayMon0 = (nowCst.getUTCDay() + 6) % 7;
+
+  board.querySelectorAll('[data-cal-day]').forEach(col => {
+    const idx = Number(col.dataset.calDay);
+    const isToday = idx === todayMon0;
+    col.classList.toggle('is-today', isToday);
+    const todayEl = col.querySelector('[data-cal-today]');
+    if (todayEl) {
+      todayEl.hidden = !isToday;
+      todayEl.textContent = currentLang === 'en' ? 'Today' : '今天';
+    }
+  });
+}
+
 meetingIcsBtn?.addEventListener('click', () => {
   const ics = [
     'BEGIN:VCALENDAR',
@@ -278,7 +300,7 @@ meetingIcsBtn?.addEventListener('click', () => {
     'DTSTART;TZID=Asia/Shanghai:20261204T140000',
     'DTEND;TZID=Asia/Shanghai:20261204T150000',
     'RRULE:FREQ=WEEKLY;BYDAY=FR',
-    'SUMMARY:Zephyr Upstream Meetup',
+    'SUMMARY:社区 Zephyr 周会',
     'DESCRIPTION:每周五 14:00 - 15:00 (GMT+8)\\n组织者：刘超(泽文)\\n加入飞书日程：https://www.feishu.cn/calendar/share?token=b772aad8c9d56fc79c076a0f2da9300a\\n周会纪要：https://ocnqrcelbh67.feishu.cn/wiki/EXiNwN9jOidcNJk5TOycjX5unIh',
     'URL:https://www.feishu.cn/calendar/share?token=b772aad8c9d56fc79c076a0f2da9300a',
     'END:VEVENT',
@@ -294,6 +316,123 @@ meetingIcsBtn?.addEventListener('click', () => {
   link.click();
   link.remove();
   window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+});
+
+archwgIcsBtn?.addEventListener('click', () => {
+  const ics = [
+    'BEGIN:VCALENDAR',
+    'VERSION:2.0',
+    'PRODID:-//MissionHub Open Source Community//Zephyr Architecture WG//EN',
+    'CALSCALE:GREGORIAN',
+    'BEGIN:VEVENT',
+    'UID:zephyr-arch-wg-tue@lists.zephyrproject.org',
+    'DTSTAMP:20261210T100000Z',
+    'DTSTART:20261215T160000Z',
+    'DTEND:20261215T170000Z',
+    'RRULE:FREQ=WEEKLY;BYDAY=TU',
+    'SUMMARY:Zephyr Architecture Working Group (Tuesday Call)',
+    'DESCRIPTION:Zephyr Architecture WG weekly Tuesday call (UTC 15:00-16:00 DST / 16:00-17:00 Winter)\\nLFX Zoom: https://zoom-lfx.platform.linuxfoundation.org/meeting/94658931419?password=b060b3b0-84f2-496b-9f6a-8acd9eeab5d8\\nOfficial Calendar: https://lists.zephyrproject.org/g/devel/calendar',
+    'URL:https://zoom-lfx.platform.linuxfoundation.org/meeting/94658931419?password=b060b3b0-84f2-496b-9f6a-8acd9eeab5d8',
+    'END:VEVENT',
+    'BEGIN:VEVENT',
+    'UID:zephyr-arch-wg-thu@lists.zephyrproject.org',
+    'DTSTAMP:20261210T100000Z',
+    'DTSTART:20261217T130000Z',
+    'DTEND:20261217T140000Z',
+    'RRULE:FREQ=WEEKLY;BYDAY=TH',
+    'SUMMARY:Zephyr Architecture Working Group (Thursday Call)',
+    'DESCRIPTION:Zephyr Architecture WG weekly Thursday call (UTC 12:00-13:00 DST / 13:00-14:00 Winter)\\nLFX Zoom: https://zoom-lfx.platform.linuxfoundation.org/meeting/94694009417?password=884f2544-edf3-45f2-b151-a8e3066156ae\\nOfficial Calendar: https://lists.zephyrproject.org/g/devel/calendar',
+    'URL:https://zoom-lfx.platform.linuxfoundation.org/meeting/94694009417?password=884f2544-edf3-45f2-b151-a8e3066156ae',
+    'END:VEVENT',
+    'END:VCALENDAR',
+    '',
+  ].join('\r\n');
+  const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = 'zephyr-architecture-wg-meetings.ics';
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+});
+
+/* ---------- Arch WG Minutes Tabs, Search & 5/Page Internal Pagination ---------- */
+const digestTabs = [...document.querySelectorAll('[data-digest-tab]')];
+const digestPanels = [...document.querySelectorAll('[data-digest-panel]')];
+const digestSearch = document.getElementById('digest-search');
+const digestEmpty = document.getElementById('digest-empty');
+const digestPager = document.getElementById('digest-pager');
+const digestCount = document.getElementById('digest-count');
+const digestPageEl = document.getElementById('digest-page');
+const digestPrev = document.getElementById('digest-prev');
+const digestNext = document.getElementById('digest-next');
+
+let digestActiveTab = 'zh';
+let digestPage = 0;
+const DIGEST_PAGE_SIZE = 5;
+
+function syncDigestBoard() {
+  if (!digestPanels.length) return;
+  if (digestSearch) {
+    digestSearch.placeholder = currentLang === 'en' ? 'Search date, topic or PR #...' : '搜索日期、议题或 PR 编号...';
+  }
+  const query = (digestSearch?.value || '').trim().toLowerCase();
+  const activePanel = digestPanels.find(p => p.dataset.digestPanel === digestActiveTab) || digestPanels[0];
+  digestPanels.forEach(p => { p.hidden = p !== activePanel; });
+
+  const items = [...activePanel.querySelectorAll('.digest-rows > li')];
+  const matched = items.filter(li => {
+    if (!query) return true;
+    const hay = `${li.dataset.search || ''} ${li.textContent || ''}`.toLowerCase();
+    return hay.includes(query);
+  });
+
+  const totalPages = Math.max(1, Math.ceil(matched.length / DIGEST_PAGE_SIZE));
+  if (digestPage >= totalPages) digestPage = totalPages - 1;
+  if (digestPage < 0) digestPage = 0;
+
+  const start = digestPage * DIGEST_PAGE_SIZE;
+  const pageSet = new Set(matched.slice(start, start + DIGEST_PAGE_SIZE));
+  items.forEach(li => { li.hidden = !pageSet.has(li); });
+
+  if (digestEmpty) digestEmpty.hidden = matched.length > 0;
+  if (digestPager) {
+    digestPager.hidden = matched.length === 0;
+    if (digestCount) {
+      digestCount.textContent = currentLang === 'en' ? `${matched.length} entries` : `共 ${matched.length} 篇`;
+    }
+    if (digestPageEl) digestPageEl.textContent = `${digestPage + 1} / ${totalPages}`;
+    if (digestPrev) digestPrev.disabled = digestPage === 0;
+    if (digestNext) digestNext.disabled = digestPage + 1 >= totalPages;
+  }
+}
+
+digestTabs.forEach(tab => {
+  tab.addEventListener('click', () => {
+    digestActiveTab = tab.dataset.digestTab || 'zh';
+    digestPage = 0;
+    digestTabs.forEach(btn => {
+      const active = btn === tab;
+      btn.classList.toggle('is-active', active);
+      btn.setAttribute('aria-selected', String(active));
+    });
+    syncDigestBoard();
+  });
+});
+
+digestSearch?.addEventListener('input', () => {
+  digestPage = 0;
+  syncDigestBoard();
+});
+digestPrev?.addEventListener('click', () => {
+  digestPage -= 1;
+  syncDigestBoard();
+});
+digestNext?.addEventListener('click', () => {
+  digestPage += 1;
+  syncDigestBoard();
 });
 
 /* ---------- Initialize ---------- */
