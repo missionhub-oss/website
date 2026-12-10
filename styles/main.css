@@ -2054,7 +2054,7 @@ html[lang="en"] .hero h1 {
 
 .community-card {
   justify-self: end;
-  width: min(560px, 100%);
+  width: min(520px, 100%);
   padding: 0;
   background: transparent;
   border: 0;
@@ -2065,14 +2065,14 @@ html[lang="en"] .hero h1 {
 .community-qr-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 24px;
-  align-items: stretch;
+  gap: 28px;
+  align-items: start;
 }
 .community-qr-item {
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: 4px 6px;
+  padding: 0;
   background: transparent;
   border: 0;
   border-radius: 0;
@@ -2081,16 +2081,21 @@ html[lang="en"] .hero h1 {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: min(176px, 100%);
+  width: min(184px, 100%);
   aspect-ratio: 1;
   padding: 6px;
-  margin-bottom: 12px;
+  margin-bottom: 14px;
   background: #FFFFFF;
   border: 1px solid rgba(20, 20, 20, 0.08);
-  border-radius: var(--radius);
+  border-radius: 14px;
+  transition: border-color var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out);
 }
 .community-qr-frame--compact {
-  padding: 6px;
+  padding: 11px;
+}
+.community-qr-frame:hover {
+  border-color: rgba(195, 0, 3, 0.45);
+  transform: translateY(-2px);
 }
 .community-qr-frame img {
   width: 100%;
@@ -2101,63 +2106,54 @@ html[lang="en"] .hero h1 {
 .community-qr-item h3 {
   font-size: 0.96rem;
   line-height: 1.4;
-  font-weight: 600;
-  margin-bottom: 6px;
+  font-weight: 700;
+  margin: 0 0 4px;
 }
 .community-qr-item h3 a {
   display: inline-flex;
-  flex-direction: column;
   align-items: center;
-  gap: 2px;
+  gap: 4px;
   color: var(--c-ink);
   transition: color var(--dur-fast) var(--ease-out);
 }
 .community-qr-name {
-  display: block;
   white-space: nowrap;
 }
-.community-qr-group {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  font-size: 0.92rem;
-  font-weight: 600;
-  border-bottom: 1px solid rgba(20, 20, 20, 0.25);
-  padding-bottom: 1px;
-  transition: color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out);
-}
-.community-qr-item h3 a:hover,
-.community-qr-item h3 a:hover .community-qr-group {
+.community-qr-item h3 a:hover {
   color: var(--c-red);
-  border-color: var(--c-red);
 }
 .community-qr-arrow {
   display: inline-block;
-  font-size: 0.9em;
+  font-size: 0.88em;
+  color: var(--c-muted);
+  transition: color var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out);
+}
+.community-qr-item h3 a:hover .community-qr-arrow {
+  color: var(--c-red);
+  transform: translate(1px, -1px);
 }
 .community-qr-item p {
-  font-size: 0.83rem;
+  margin: 0;
+  font-size: 0.84rem;
   line-height: 1.5;
-  color: #54534E;
-  margin-top: auto;
-}
-.community-hint {
-  margin-top: 14px;
-  font-size: var(--t-xs);
-  color: #54534E;
+  color: #5C5B55;
 }
 .community-qq {
-  margin-top: 16px;
-  padding-top: 16px;
+  margin-top: 24px;
+  padding-top: 20px;
   border-top: 1px solid rgba(20, 20, 20, 0.12);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px 14px;
 }
 .community-qq-label {
-  display: block;
+  margin: 0;
   font-size: 0.82rem;
   font-weight: 600;
-  letter-spacing: 0.03em;
-  color: #54534E;
-  margin-bottom: 10px;
+  letter-spacing: 0.02em;
+  color: #5C5B55;
 }
 .community-qq-links {
   display: flex;
