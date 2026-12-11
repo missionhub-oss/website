@@ -58,9 +58,9 @@
     <div class="meetings-subnav-wrap">
       <nav class="shell meetings-subnav" aria-label="会议分区导航" data-i18n-aria-label="meetings.subnavAria">
         <a href="./" aria-current="page"><span class="subnav-dot" aria-hidden="true"></span><span data-i18n="meetings.tabAll">全部会议</span></a>
+        <a href="./mfcp/"><span class="subnav-dot" aria-hidden="true"></span><span data-i18n="meetings.tabMfcp">MFCP 会议</span></a>
         <a href="./zephyr/"><span class="subnav-dot" aria-hidden="true"></span><span data-i18n="meetings.tabZephyr">Zephyr 会议</span></a>
         <a href="./linux/"><span class="subnav-dot" aria-hidden="true"></span><span data-i18n="meetings.tabLinux">Linux 会议</span></a>
-        <a href="./mfcp/"><span class="subnav-dot" aria-hidden="true"></span><span data-i18n="meetings.tabMfcp">MFCP 会议</span></a>
       </nav>
     </div>
 
@@ -77,17 +77,35 @@
         <div class="meeting-tracks-grid">
           <article class="meeting-track-card is-featured">
             <div class="meeting-badges">
-              <span class="meeting-pill is-live"><i></i><span data-i18n="meetings.trackZephyrBadge">上游双周会 + 社区周会</span></span>
+              <span class="meeting-pill is-live"><i></i><span data-i18n="meetings.trackMfcpBadge">周四分享 + 周五答疑</span></span>
+              <span class="meeting-pill">MFCP</span>
+            </div>
+            <h2 data-i18n="meetings.trackMfcpTitle">MFCP 会议</h2>
+            <p data-i18n="meetings.trackMfcpDesc">包含每周四晚 MFCP Meetup 开源实践分享会（含回放与博客归档），以及每周五下午面向全方向的 MFCP 进展答疑周会。</p>
+            <ul class="meeting-track-points">
+              <li data-i18n="meetings.trackMfcpP1">MFCP Meetup 开源实践分享与回放归档</li>
+              <li data-i18n="meetings.trackMfcpP2">MFCP 进展答疑周会与导师集中答疑</li>
+            </ul>
+            <div class="meeting-track-foot">
+              <a class="btn btn-primary" href="./mfcp/">
+                <span data-i18n="meetings.enterPage">进入专页 ↗</span>
+              </a>
+            </div>
+          </article>
+
+          <article class="meeting-track-card">
+            <div class="meeting-badges">
+              <span class="meeting-pill is-live"><i></i><span data-i18n="meetings.trackZephyrBadge">每周两期上游例会</span></span>
               <span class="meeting-pill">Zephyr</span>
             </div>
             <h2 data-i18n="meetings.trackZephyrTitle">Zephyr 会议</h2>
-            <p data-i18n="meetings.trackZephyrDesc">汇总 Zephyr Architecture WG 每周两期上游会议链接、日历订阅与中文整理，以及 MissionHub 社区每周五 Zephyr 上游周会。</p>
+            <p data-i18n="meetings.trackZephyrDesc">汇总 Zephyr Architecture WG 每周二、周四官方例会链接、日历订阅与中英文会议整理，紧跟上游核心架构与子系统评审。</p>
             <ul class="meeting-track-points">
-              <li data-i18n="meetings.trackZephyrP2">每周五 14:00 - 15:00 社区 Zephyr 周会</li>
-              <li data-i18n="meetings.trackZephyrP1">Zephyr Arch WG 链接与每周两期中英文纪要</li>
+              <li data-i18n="meetings.trackZephyrP1">Zephyr Arch WG 官方例会链接与日历订阅</li>
+              <li data-i18n="meetings.trackZephyrP2">每周两期中英文会议纪要整理与检索</li>
             </ul>
             <div class="meeting-track-foot">
-              <a class="btn btn-primary" href="./zephyr/">
+              <a class="btn btn-outline" href="./zephyr/">
                 <span data-i18n="meetings.enterPage">进入专页 ↗</span>
               </a>
             </div>
@@ -110,24 +128,6 @@
               </a>
             </div>
           </article>
-
-          <article class="meeting-track-card">
-            <div class="meeting-badges">
-              <span class="meeting-pill is-live"><i></i><span data-i18n="meetings.trackMfcpBadge">每周四 20:00 - 21:00</span></span>
-              <span class="meeting-pill">MFCP</span>
-            </div>
-            <h2 data-i18n="meetings.trackMfcpTitle">MFCP 会议</h2>
-            <p data-i18n="meetings.trackMfcpDesc">MFCP 开源人才培养计划每周开源实践分享会与任务答疑，沉淀完整 B 站回放、技术博客与原始幻灯片归档。</p>
-            <ul class="meeting-track-points">
-              <li data-i18n="meetings.trackMfcpP1">每周四 20:00 - 21:00 在线技术分享与导师集中答疑</li>
-              <li data-i18n="meetings.trackMfcpP2">8+ 期开源实践回放、博客与幻灯片完整归档</li>
-            </ul>
-            <div class="meeting-track-foot">
-              <a class="btn btn-outline" href="./mfcp/">
-                <span data-i18n="meetings.enterPage">进入专页 ↗</span>
-              </a>
-            </div>
-          </article>
         </div>
       </div>
     </section>
@@ -142,8 +142,8 @@
           </div>
           <div class="weekly-cal-legend">
             <span><i class="cal-dot is-zephyr-up" aria-hidden="true"></i><em style="font-style:normal" data-i18n="meetings.calLegZephyrUp">Zephyr 上游 Arch WG</em></span>
-            <span><i class="cal-dot is-zephyr-mh" aria-hidden="true"></i><em style="font-style:normal" data-i18n="meetings.calLegZephyrMh">社区 Zephyr 周会</em></span>
             <span><i class="cal-dot is-mfcp" aria-hidden="true"></i><em style="font-style:normal" data-i18n="meetings.calLegMfcp">MFCP Meetup</em></span>
+            <span><i class="cal-dot is-zephyr-mh" aria-hidden="true"></i><em style="font-style:normal" data-i18n="meetings.calLegZephyrMh">MFCP 进展答疑周会</em></span>
           </div>
         </div>
 
@@ -222,10 +222,10 @@
             <div class="cal-cell cal-row-afternoon" data-cal-day="2"></div>
             <div class="cal-cell cal-row-afternoon" data-cal-day="3"></div>
             <div class="cal-cell cal-row-afternoon" data-cal-day="4">
-              <a class="cal-event is-zephyr-mh" href="./zephyr/#community-meetup">
+              <a class="cal-event is-zephyr-mh" href="./mfcp/#office-hours">
                 <span class="cal-event-time" data-i18n="meetings.calFriTime1">14:00–15:00</span>
-                <span class="cal-event-title" data-i18n="meetings.calFriTitle1">社区 Zephyr 周会</span>
-                <span class="cal-event-sub" data-i18n="meetings.calFriSub1">MissionHub 周会 · 飞书公开</span>
+                <span class="cal-event-title" data-i18n="meetings.calFriTitle1">MFCP 进展答疑周会</span>
+                <span class="cal-event-sub" data-i18n="meetings.calFriSub1">全方向任务进展与导师答疑 · 飞书公开</span>
               </a>
             </div>
             <div class="cal-cell cal-row-afternoon is-weekend" data-cal-day="5"></div>
@@ -246,10 +246,10 @@
             </div>
             <div class="cal-cell cal-row-evening" data-cal-day="2"></div>
             <div class="cal-cell cal-row-evening" data-cal-day="3">
-              <a class="cal-event is-mfcp" href="./mfcp/">
+              <a class="cal-event is-mfcp" href="./mfcp/#meetup">
                 <span class="cal-event-time" data-i18n="meetings.calThuTime1">20:00–21:00</span>
                 <span class="cal-event-title" data-i18n="meetings.calThuTitle1">MFCP Meetup</span>
-                <span class="cal-event-sub" data-i18n="meetings.calThuSub1">开源实践分享会 + 导师答疑</span>
+                <span class="cal-event-sub" data-i18n="meetings.calThuSub1">开源实践分享会 · 专题分享与回放</span>
               </a>
               <a class="cal-event is-zephyr-up" href="./zephyr/#arch-wg">
                 <span class="cal-event-time" data-i18n="meetings.calThuTime2">夏 20:00–21:00
@@ -329,7 +329,6 @@
               <li><a href="https://qm.qq.com/cgi-bin/qm/qr?k=DpS5erdc25CDHmeMSxemwEwOamfLgsrz&jump_from=webapi&authKey=arTIey5FWXOjObYDrJ8FkuXv52/ayr9y1vBY9cgYJDSACAUcsMVzrU2rVgBEz0X8" target="_blank" rel="noopener noreferrer" data-i18n="footer.qqCentral">QQ 华中群</a></li>
               <li><a href="https://qm.qq.com/cgi-bin/qm/qr?k=p383JbGseaJN-qWQGw4dKzHKdX5qCqI0&jump_from=webapi&authKey=NeNfolNH6fvygzs5mfVKJO/a0HYEXeFpgHVaaf8QXzhfIfEnRNvSEk+EeZdsCcvk" target="_blank" rel="noopener noreferrer" data-i18n="footer.qqSouth">QQ 华南群</a></li>
               <li><a href="https://qm.qq.com/cgi-bin/qm/qr?k=mg_2JkSrmyY6ln25R0dKMd-_ajJeOsoQ&jump_from=webapi&authKey=wqyDrb7cP/vRTHkRsJuTyilaxbNNqZU6O71IJaFs8H4dpgr6nJj9vsHyTNV6hGmW" target="_blank" rel="noopener noreferrer" data-i18n="footer.qqNorth">QQ 华北群</a></li>
-              <li><a href="https://dsthright.github.io/ProcessMission.webdemo.github.io/" target="_blank" rel="noopener noreferrer" data-i18n="footer.pm">进程使命</a></li>
             </ul>
           </div>
         </div>

@@ -242,30 +242,41 @@ lightbox?.addEventListener('click', event => {
 
 /* ---------- Weekly Meeting Next Occurrence & .ics Download ---------- */
 const meetingTimeEl = document.getElementById('meeting-next-time');
+const meetupTimeEl = document.getElementById('meetup-next-time');
 const meetingIcsBtn = document.getElementById('meeting-ics-btn');
+const meetupIcsBtn = document.getElementById('meetup-ics-btn');
 const archwgIcsBtn = document.getElementById('archwg-ics-btn');
 
-function getNextZephyrFriday() {
-  // Base recurrence: 2026-12-04 14:00 - 15:00 GMT+8, every Friday
-  const firstEndUtc = Date.UTC(2026, 11, 4, 7, 0, 0); // 15:00 GMT+8
+function getNextWeeklySlot(baseYear, baseMonth0, baseDay, startHourUtc, endHourUtc) {
+  const firstEndUtc = Date.UTC(baseYear, baseMonth0, baseDay, endHourUtc, 0, 0);
   const weekMs = 7 * 24 * 60 * 60 * 1000;
   const now = Date.now();
   const weeks = now <= firstEndUtc ? 0 : Math.ceil((now - firstEndUtc) / weekMs);
-  const startUtc = Date.UTC(2026, 11, 4, 6, 0, 0) + weeks * weekMs; // 14:00 GMT+8
+  const startUtc = Date.UTC(baseYear, baseMonth0, baseDay, startHourUtc, 0, 0) + weeks * weekMs;
   return new Date(startUtc + 8 * 60 * 60 * 1000); // shifted so UTC getters read GMT+8 date
 }
 
 function syncMeetingTime() {
-  if (!meetingTimeEl) return;
-  const dt = getNextZephyrFriday();
-  const y = dt.getUTCFullYear();
-  const m = dt.getUTCMonth();
-  const d = dt.getUTCDate();
-  if (currentLang === 'en') {
-    const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-    meetingTimeEl.textContent = `Fri, ${months[m]} ${d}, ${y} · 14:00 - 15:00 (GMT+8)`;
-  } else {
-    meetingTimeEl.textContent = `${y}年${m + 1}月${d}日（周五） 14:00 - 15:00 (GMT+8)`;
+  const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  if (meetingTimeEl) {
+    // Fridays 14:00 - 15:00 GMT+8 (06:00 - 07:00 UTC)
+    const dt = getNextWeeklySlot(2026, 11, 4, 6, 7);
+    const y = dt.getUTCFullYear();
+    const m = dt.getUTCMonth();
+    const d = dt.getUTCDate();
+    meetingTimeEl.textContent = currentLang === 'en'
+      ? `Fri, ${months[m]} ${d}, ${y} · 14:00 - 15:00 (GMT+8)`
+      : `${y}年${m + 1}月${d}日（周五） 14:00 - 15:00 (GMT+8)`;
+  }
+  if (meetupTimeEl) {
+    // Thursdays 20:00 - 21:00 GMT+8 (12:00 - 13:00 UTC)
+    const dt = getNextWeeklySlot(2026, 11, 3, 12, 13);
+    const y = dt.getUTCFullYear();
+    const m = dt.getUTCMonth();
+    const d = dt.getUTCDate();
+    meetupTimeEl.textContent = currentLang === 'en'
+      ? `Thu, ${months[m]} ${d}, ${y} · 20:00 - 21:00 (GMT+8)`
+      : `${y}年${m + 1}月${d}日（周四） 20:00 - 21:00 (GMT+8)`;
   }
 }
 
@@ -300,8 +311,8 @@ meetingIcsBtn?.addEventListener('click', () => {
     'DTSTART;TZID=Asia/Shanghai:20261204T140000',
     'DTEND;TZID=Asia/Shanghai:20261204T150000',
     'RRULE:FREQ=WEEKLY;BYDAY=FR',
-    'SUMMARY:社区 Zephyr 周会',
-    'DESCRIPTION:每周五 14:00 - 15:00 (GMT+8)\\n组织者：刘超(泽文)\\n加入飞书日程：https://www.feishu.cn/calendar/share?token=b772aad8c9d56fc79c076a0f2da9300a\\n周会纪要：https://ocnqrcelbh67.feishu.cn/wiki/EXiNwN9jOidcNJk5TOycjX5unIh',
+    'SUMMARY:MFCP 进展答疑周会',
+    'DESCRIPTION:每周五 14:00 - 15:00 (GMT+8)\\n覆盖 MFCP 全方向任务进展同步、上游 PR 评审与导师答疑\\n组织者：刘超(泽文)\\n加入飞书日程：https://www.feishu.cn/calendar/share?token=b772aad8c9d56fc79c076a0f2da9300a\\n周会纪要：https://ocnqrcelbh67.feishu.cn/wiki/EXiNwN9jOidcNJk5TOycjX5unIh',
     'URL:https://www.feishu.cn/calendar/share?token=b772aad8c9d56fc79c076a0f2da9300a',
     'END:VEVENT',
     'END:VCALENDAR',
@@ -311,7 +322,37 @@ meetingIcsBtn?.addEventListener('click', () => {
   const url = URL.createObjectURL(blob);
   const link = document.createElement('a');
   link.href = url;
-  link.download = 'missionhub-zephyr-upstream-meetup.ics';
+  link.download = 'mfcp-weekly-office-hours.ics';
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+});
+
+meetupIcsBtn?.addEventListener('click', () => {
+  const ics = [
+    'BEGIN:VCALENDAR',
+    'VERSION:2.0',
+    'PRODID:-//MissionHub Open Source Community//MFCP Meetup//EN',
+    'CALSCALE:GREGORIAN',
+    'BEGIN:VEVENT',
+    'UID:mfcp-meetup@missionhub-oss.github.io',
+    'DTSTAMP:20261203T120000Z',
+    'DTSTART;TZID=Asia/Shanghai:20261203T200000',
+    'DTEND;TZID=Asia/Shanghai:20261203T210000',
+    'RRULE:FREQ=WEEKLY;BYDAY=TH',
+    'SUMMARY:MFCP Meetup · 开源实践分享会',
+    'DESCRIPTION:每周四 20:00 - 21:00 (GMT+8)\\n真实开源项目实战复盘、底层架构剖析与上游贡献经验分享\\n分享会交流群：https://applink.feishu.cn/client/chat/chatter/add_by_link?link_token=527me045-a711-4288-adf2-c3d677f04e4f\\nB站回放合集：https://www.bilibili.com/video/BV145xN6bEje/',
+    'URL:https://missionhub-oss.github.io/website/meetings/mfcp/#meetup',
+    'END:VEVENT',
+    'END:VCALENDAR',
+    '',
+  ].join('\r\n');
+  const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = 'mfcp-meetup.ics';
   document.body.appendChild(link);
   link.click();
   link.remove();
