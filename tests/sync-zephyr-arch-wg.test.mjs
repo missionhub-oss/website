@@ -10,9 +10,11 @@ import { fileURLToPath } from 'node:url';
 import { loadZephyrDigests } from '../scripts/lib/zephyr-digests.mjs';
 import {
   extractGitHubRefs,
+  formatZoomTranscript,
   getSessionMeta,
   normalizeInlineMarkdown,
   parseArchWgMinutes,
+  parseWebVtt,
   renderDigestMarkdownFile,
   verifyDigests,
 } from '../scripts/sync-zephyr-arch-wg.mjs';
@@ -83,13 +85,54 @@ test('getSessionMeta calculates Tuesday and Thursday winter/summer slots accurat
 
 test('normalizeInlineMarkdown wraps @handles in backticks and strips unsafe URL schemes', () => {
   const rendered = normalizeInlineMarkdown(
-    '由 @carlescufi 介绍 `clock_control_on()`。@jfischer-no 补充，详见 [PR #123](https://github.com/zephyrproject-rtos/zephyr/pull/123) 及 [bad](javascript:alert(1))。',
+    '由 @carlescufi 介绍 `clock_control_on()`。@jfischer-no（维护者）补充，详见 [PR #123](https://github.com/zephyrproject-rtos/zephyr/pull/123) 及 [bad](javascript:alert(1))。',
   );
   assert.match(rendered, /`@carlescufi`/);
-  assert.match(rendered, /。`@jfischer-no`/);
+  assert.match(rendered, /。`@jfischer-no`（维护者）/);
   assert.match(rendered, /`clock_control_on\(\)`/);
   assert.match(rendered, /\[PR #123\]\(https:\/\/github\.com\/zephyrproject-rtos\/zephyr\/pull\/123\)/);
   assert.doesNotMatch(rendered, /javascript:/);
+});
+
+test('parseWebVtt parses speaker-attributed WebVTT captions', () => {
+  const vtt = [
+    'WEBVTT',
+    '',
+    '1',
+    '00:09:00.050 --> 00:09:01.910',
+    'Carles Cufi: Hi, everyone.',
+    '',
+    '2',
+    '00:09:02.060 --> 00:09:05.000',
+    'Henrik Brix Andersen: Ready for the vote.',
+  ].join('\n');
+
+  const parsed = parseWebVtt(vtt);
+  assert.equal(parsed.length, 2);
+  assert.equal(parsed[0].username, 'Carles Cufi');
+  assert.equal(parsed[0].text, 'Hi, everyone.');
+  assert.equal(parsed[1].ts, '00:09:02.060');
+});
+
+test('formatZoomTranscript merges consecutive turns and includes Zoom chat', () => {
+  const formatted = formatZoomTranscript({
+    topic: 'Zephyr: Architecture WG Thursday Meeting',
+    startTime: 'Dec 10, 2026 12:51 PM',
+    durationSec: 3600,
+    utterances: [
+      { ts: '00:09:00.050', username: 'Carles Cufi', text: 'Hi everyone.' },
+      { ts: '00:09:05.000', username: 'Carles Cufi', text: 'Let us start the vote.' },
+      { ts: '00:09:20.000', username: 'Henrik Brix Andersen', text: 'What is the timeline?' },
+    ],
+    chatMessages: [
+      { time: '00:18:02', sender: 'Henrik Brix Andersen', content: 'Discord thread link' },
+    ],
+  });
+
+  assert.match(formatted, /录屏标题：Zephyr: Architecture WG Thursday Meeting/);
+  assert.match(formatted, /会议室聊天记录（Zoom Chat）/);
+  assert.match(formatted, /\[00:09:00\] Carles Cufi: Hi everyone\. Let us start the vote\./);
+  assert.match(formatted, /\[00:09:20\] Henrik Brix Andersen: What is the timeline\?/);
 });
 
 test('extractGitHubRefs deduplicates explicit and bare PR/issue numbers', () => {

@@ -37,7 +37,7 @@ npm run sync:zephyr  # 同步 Zephyr Arch WG 会议纪要（输出 Markdown）
   - `scripts/check.mjs`：校验源码树无手写 HTML、JS 模块语法、Markdown front matter 与内部资源链接
   - `scripts/preview.mjs`：构建并在 `/website/` 路径下提供本地预览服务
   - `scripts/lib/news.mjs`、`scripts/lib/zephyr-digests.mjs`：新闻与会议纪要 Markdown 解析与校验模块
-  - `scripts/sync-zephyr-arch-wg.mjs`：抓取上游 Google Docs 纪要并生成 `meetings/zephyr/YYYY-MM-DD.md`
+  - `scripts/sync-zephyr-arch-wg.mjs`：优先解析 Zoom 录屏语音转写与聊天记录（并交叉参考官方 Google Docs 纪要与 GitHub PR 元数据），生成 `meetings/zephyr/YYYY-MM-DD.md`
 - `tests/`：构建流水线与同步脚本测试（`tests/build-site.test.mjs`、`tests/sync-zephyr-arch-wg.test.mjs`）
 - `.github/workflows/`：
   - `ci.yml`：Pull Request 与主干分支自动执行测试、校验与构建
@@ -55,7 +55,7 @@ npm run sync:zephyr  # 同步 Zephyr Arch WG 会议纪要（输出 Markdown）
 
 ## Zephyr Arch WG 会议纪要自动同步
 
-`.github/workflows/sync-zephyr-arch-wg.yml` 每周五北京时间 10:17（UTC 02:17）自动运行，也支持在 GitHub Actions 中手动触发（可指定 `dates`、`lookback_days`、`max_meetings`、`force` 与 `dry_run`）。
+`.github/workflows/sync-zephyr-arch-wg.yml` 每周五北京时间 10:17（UTC 02:17）自动运行，也支持在 GitHub Actions 中手动触发（可指定 `dates`、`lookback_days`、`max_meetings`、`force` 与 `dry_run`）。每次同步会优先读取 Zoom 云端录屏的公开语音转写（Transcript）与会议室聊天记录（Chat），结合官方 Google Docs 纪要与 GitHub PR 信息生成 `meetings/zephyr/YYYY-MM-DD.md`，并自动提交包含核心结论摘要（TL;DR）的 Pull Request。
 
 启用前需在仓库 **Settings -> Secrets and variables -> Actions** 完成配置：
 
