@@ -4,9 +4,10 @@
 
 ## 原子化补丁原则
 
-- 每个提交只做一件独立且完整的改动（例如：样式调整、文案更新、资源新增、脚本逻辑或工作流配置分别提交）。
+- 每个提交只做一件独立且完整的改动（例如：模板调整、样式更新、新闻或会议 Markdown 新增、构建脚本或工作流配置分别提交）。
 - 避免将无关重构、格式化与功能修改混入同一提交。
-- 每个提交都应保持站点可正常访问，不引入损坏的相对路径或脚本语法错误。
+- 仓库只维护源码（`site/`、`news/*.md`、`meetings/zephyr/*.md`、`scripts/`、`assets/`），不提交构建产物 `dist/` 或手工生成的 HTML 文件。
+- 每个提交都应通过 `npm test && npm run check`，不引入损坏的相对路径或脚本语法错误。
 
 ## 提交信息格式
 
@@ -24,10 +25,11 @@ Signed-off-by: Your Name <your.email@example.com>
 
 - 格式固定为 `<module>: <subject>`，冒号后保留一个半角空格。
 - 常用模块名：
-  - `pages`：`index.html`、`mascot/index.html` 等页面结构变更
-  - `styles`：`styles/tokens.css`、`styles/main.css` 等样式与布局变更
-  - `scripts`：`scripts/` 下的交互逻辑与多语言词典变更
-  - `assets`：`assets/` 下的图标、伙伴徽标与吉祥物资源变更
+  - `site`：`site/templates/`、`site/styles/`、`site/scripts/`、`site/data/` 下的前端模板、样式、交互与数据变更
+  - `news`：`news/*.md` 社区新闻变更
+  - `meetings`：`meetings/zephyr/*.md` 会议纪要与会议内容变更
+  - `scripts`：`scripts/` 与 `tests/` 下的构建、校验与同步工具变更
+  - `assets`：`assets/` 下的图标、伙伴徽标、新闻配图与吉祥物资源变更
   - `docs`：`README.md`、`CONTRIBUTE.md`、`NOTICE` 等文档变更
   - `ci`：`.github/workflows/` 下的自动化与部署配置变更
 - `<subject>` 使用简洁祈使句概括改动内容，首字母小写，末尾不加句号，整行不超过 72 个字符。
@@ -56,23 +58,24 @@ Signed-off-by: Your Name <your.email@example.com>
 ### 完整示例
 
 ```text
-pages: add Sipeed to ecosystem partner wall
+news: add Sipeed partner announcement
 
-Sync the latest partner list from MFCP by adding Sipeed with its
-official SVG logo and bilingual labels, balancing the desktop grid
-into four full rows of five partners.
+Add Markdown announcement for Sipeed joining MFCP along with its SVG
+logo asset and verify full static site generation.
 
 Signed-off-by: Chao Liu <chao.liu@processmission.com>
 ```
 
 ## 提交前检查
 
-1. 校验 ES 模块语法无错误：
+1. 安装依赖并运行测试与全站校验：
    ```bash
-   node --check scripts/i18n.mjs scripts/hero-field.mjs scripts/mascot-buddy.mjs scripts/main.mjs
+   npm ci
+   npm test
+   npm run check
    ```
-2. 在项目根目录启动静态服务并检查 `/` 与 `/mascot/` 页面加载、中英文切换及移动端响应式排版：
+2. 启动本地预览并检查首页、会议、课程、新闻与吉祥物页面的加载、中英文切换及响应式排版：
    ```bash
-   python3 -m http.server 8080
+   npm run preview
    ```
-3. 确认所有相对路径资源在子路径部署（如 GitHub Pages）下均可正常加载。
+3. 确认所有相对路径资源在 `/website/` 子路径下均可正常加载。
