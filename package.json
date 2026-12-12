@@ -1,0 +1,28 @@
+{
+  "name": "missionhub-website",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "check": "node scripts/check.mjs",
+    "preview": "node scripts/preview.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "sync:zephyr": "node scripts/sync-zephyr-arch-wg.mjs"
+  },
+  "dependencies": {
+    "escape-html": "^1.0.3",
+    "gray-matter": "^4.0.3",
+    "image-size": "^2.1.0",
+    "js-yaml": "^4.1.0",
+    "marked": "^17.0.0",
+    "nunjucks": "^3.2.4",
+    "sanitize-html": "^2.18.2",
+    "zod": "^4.0.0"
+  },
+  "devDependencies": {
+    "cheerio": "^1.2.0"
+  }
+}

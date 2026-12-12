@@ -1,0 +1,138 @@
+{% extends "base.njk" %}
+{% block content %}
+    <!-- Full-viewport Hero: Dot-sea wave canvas + kinetic MissionHub emblem stage -->
+    <section class="hero" aria-labelledby="hero-title">
+      <canvas class="hero-field" id="hero-field" aria-hidden="true"></canvas>
+
+      <div class="shell hero-grid">
+        <div class="hero-copy">
+          <h1 id="hero-title">
+            <span data-i18n="hero.title1">汇聚开源力量，共建</span>
+            <span class="accent" data-i18n="hero.title2">关键任务系统软件底座</span>
+          </h1>
+          <p class="hero-lead" data-i18n="hero.lead">MissionHub 聚焦 Linux、Yocto Project 与 Zephyr 三大上游开源方向，构建面向关键任务领域的 Physical AI 混合关键性操作系统开源社区。</p>
+
+          <div class="btn-row">
+            <a class="btn btn-primary" href="{{ links.communityFeishu }}" target="_blank" rel="noopener noreferrer">
+              <span data-i18n="hero.ctaPrimary">加入开源社群</span>
+              <span class="btn-arrow" aria-hidden="true">↗</span>
+            </a>
+            <a class="btn btn-outline" href="{{ links.githubOrg }}" target="_blank" rel="noopener noreferrer">
+              <span data-i18n="hero.ctaSecondary">访问 GitHub</span>
+              <span class="btn-arrow" aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="hub-stage" aria-hidden="true">
+          <svg class="hub-dial" viewBox="0 0 480 480">
+            <line class="hub-axis" x1="20" y1="240" x2="460" y2="240"/>
+            <line class="hub-axis" x1="240" y1="20" x2="240" y2="460"/>
+            <circle class="hub-ring-outer" cx="240" cy="240" r="206"/>
+            <g class="hub-ring-orbit">
+              <circle cx="240" cy="240" r="176" fill="none"/>
+              <circle class="hub-orbit-dot" cx="240" cy="64" r="4.5"/>
+            </g>
+            <g class="hub-ring-inner">
+              <circle cx="240" cy="240" r="134" fill="none" stroke-dasharray="14 10"/>
+              <circle cx="374" cy="240" r="2.6" fill="#141414" opacity="0.6"/>
+            </g>
+            <path class="hub-tick" d="M240 26v12M240 442v12M26 240h12M442 240h12"/>
+          </svg>
+
+          <div class="hub-logo-wrap">
+            <img src="{{ root }}assets/missionhub-logo-web.png" width="640" height="640" alt="MissionHub 官方标识">
+          </div>
+        </div>
+      </div>
+
+      <div class="shell hero-foot" aria-hidden="true">
+        <div class="hero-foot-inner">
+          <span><i></i>MISSIONHUB</span>
+          <span>LINUX · YOCTO · ZEPHYR</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Obsidian Dark Band — Ecosystem Partners -->
+    <section class="section band-dark" id="partners" aria-labelledby="partners-title">
+      <div class="shell">
+        <div class="section-head-simple">
+          <h2 class="section-title highlight-title one-line" id="partners-title"><span data-i18n="partners.title">携手开源社区、高校俱乐部与芯片伙伴共建</span></h2>
+        </div>
+
+        <div class="partner-grid reveal">
+          {% for partner in partners %}
+          <a class="partner-link partner-{{ partner.slug }}" href="{{ partner.href }}" target="_blank" rel="noopener noreferrer">
+            <span class="partner-logo"><img src="{{ root }}{{ partner.logo }}" alt="" width="{{ partner.width }}" height="{{ partner.height }}" loading="lazy"></span>
+            <span class="partner-name" data-i18n="{{ partner.i18n }}">{{ partner.name }}</span>
+          </a>
+          {% endfor %}
+        </div>
+      </div>
+    </section>
+
+    <!-- Warm Paper Finale: Join MissionHub & Feishu Groups -->
+    <section class="section band-paper" id="join" aria-labelledby="join-title">
+      <div class="shell join-grid">
+        <div class="join-copy reveal">
+          <h2 id="join-title" data-i18n="join.title">加入 MissionHub，一起参与开源共建</h2>
+          <p data-i18n="join.body">围绕 Linux、Yocto Project 与 Zephyr 交流工程实践，参与社区讨论与上游协作。</p>
+
+          <div class="btn-row">
+            <a class="btn btn-primary" href="{{ links.githubOrg }}" target="_blank" rel="noopener noreferrer">
+              <span data-i18n="join.btnOrg">访问 GitHub</span>
+              <span class="btn-arrow" aria-hidden="true">↗</span>
+            </a>
+            <a class="btn btn-outline" href="{{ links.communityFeishu }}" target="_blank" rel="noopener noreferrer">
+              <span data-i18n="join.btnFeishu">加入飞书总群</span>
+              <span class="btn-arrow" aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </div>
+
+        <aside class="community-card reveal">
+          <div class="community-qr-grid">
+            <article class="community-qr-item">
+              <a class="community-qr-frame community-qr-frame--compact" href="{{ links.communityFeishu }}" target="_blank" rel="noopener noreferrer" aria-label="加入 MissionHub 开源社区飞书总群" data-i18n-aria-label="join.communityQrAria">
+                <img src="{{ root }}assets/mfcp-feishu-group.png" alt="MissionHub 开源社区飞书总群二维码" data-i18n-alt="join.qrAlt" width="184" height="184" loading="lazy">
+              </a>
+              <h3>
+                <a href="{{ links.communityFeishu }}" target="_blank" rel="noopener noreferrer">
+                  <span class="community-qr-name" data-i18n="join.cardTitle">MissionHub 开源社区</span>
+                  <span class="community-qr-arrow" aria-hidden="true">↗</span>
+                </a>
+              </h3>
+              <p data-i18n="join.communityDesc">社区飞书总群</p>
+            </article>
+
+            <article class="community-qr-item">
+              <a class="community-qr-frame" href="{{ links.mfcpFeishu }}" target="_blank" rel="noopener noreferrer" aria-label="加入 MFCP 开源人才培养计划飞书总群" data-i18n-aria-label="join.mfcpQrAria">
+                <img src="{{ root }}assets/mfcp-program-feishu-group.png" alt="MFCP 开源人才培养计划飞书总群二维码" data-i18n-alt="join.mfcpQrAlt" width="184" height="184" loading="lazy">
+              </a>
+              <h3>
+                <a href="{{ links.mfcpFeishu }}" target="_blank" rel="noopener noreferrer">
+                  <span class="community-qr-name" data-i18n="join.mfcpTitle">MFCP 开源人才培养计划</span>
+                  <span class="community-qr-arrow" aria-hidden="true">↗</span>
+                </a>
+              </h3>
+              <p data-i18n="join.mfcpDesc">人才培养计划飞书总群</p>
+            </article>
+          </div>
+
+          <div class="community-qq">
+            <span class="community-qq-label" data-i18n="join.qqTitle">QQ 区域交流群</span>
+            <div class="community-qq-links">
+              <a class="community-qq-link" href="{{ links.qqCentral }}" target="_blank" rel="noopener noreferrer"><span data-i18n="join.qqCentral">华中群</span><span aria-hidden="true">↗</span></a>
+              <a class="community-qq-link" href="{{ links.qqSouth }}" target="_blank" rel="noopener noreferrer"><span data-i18n="join.qqSouth">华南群</span><span aria-hidden="true">↗</span></a>
+              <a class="community-qq-link" href="{{ links.qqNorth }}" target="_blank" rel="noopener noreferrer"><span data-i18n="join.qqNorth">华北群</span><span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+{% endblock %}
+{% block afterFooter %}
+  <!-- Interactive MissionHub-chan Desktop Pet -->
+  <div class="mascot-pet" id="mascot-pet"></div>
+{% endblock %}

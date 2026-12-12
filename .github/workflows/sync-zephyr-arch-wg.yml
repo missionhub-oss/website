@@ -2,8 +2,8 @@ name: Sync Zephyr Arch WG Digests
 
 on:
   schedule:
-    # Every Friday at 02:00 UTC (10:00 Beijing time, UTC+8) after Tuesday & Thursday sessions
-    - cron: '0 2 * * 5'
+    # Every Friday at 02:17 UTC (10:17 Beijing time, UTC+8) after Tuesday & Thursday sessions
+    - cron: '17 2 * * 5'
   workflow_dispatch:
     inputs:
       dates:
@@ -22,7 +22,7 @@ on:
         type: string
         default: '4'
       force:
-        description: 'Regenerate digests even if the date directory already exists'
+        description: 'Regenerate digests even if meetings/zephyr/YYYY-MM-DD.md already exists'
         required: false
         type: boolean
         default: false
@@ -55,12 +55,16 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: '22'
+          cache: 'npm'
 
-      - name: Verify sync script and existing digests
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Verify existing digests and build pipeline
         run: |
-          node --check .github/scripts/sync-zephyr-arch-wg.mjs
-          node --test .github/scripts/sync-zephyr-arch-wg.test.mjs
-          node .github/scripts/sync-zephyr-arch-wg.mjs --verify
+          npm test
+          npm run check
+          node scripts/sync-zephyr-arch-wg.mjs --verify
 
       - name: Check LLM API credentials
         id: creds
@@ -93,11 +97,12 @@ jobs:
           INPUT_MAX_MEETINGS: ${{ inputs.max_meetings || '4' }}
           INPUT_FORCE: ${{ inputs.force || false }}
           INPUT_DRY_RUN: ${{ inputs.dry_run || false }}
+          SUMMARY_FILE: ${{ runner.temp }}/arch-wg-summary.md
         run: |
           args=(
             --lookback-days "$INPUT_LOOKBACK"
             --max-meetings "$INPUT_MAX_MEETINGS"
-            --summary-output /tmp/arch-wg-summary.md
+            --summary-output "$SUMMARY_FILE"
           )
           if [ -n "$INPUT_DATES" ]; then
             args+=(--dates "$INPUT_DATES")
@@ -108,19 +113,23 @@ jobs:
           if [ "$INPUT_DRY_RUN" = "true" ]; then
             args+=(--dry-run)
           fi
-          node .github/scripts/sync-zephyr-arch-wg.mjs "${args[@]}"
+          node scripts/sync-zephyr-arch-wg.mjs "${args[@]}"
 
-      - name: Validate generated pages and site scripts
+      - name: Validate generated Markdown digests and full site build
         if: steps.creds.outputs.ready == 'true' && inputs.dry_run != true
         run: |
-          node --check scripts/i18n.mjs scripts/hero-field.mjs scripts/mascot-buddy.mjs scripts/main.mjs
-          node .github/scripts/sync-zephyr-arch-wg.mjs --verify
+          node scripts/sync-zephyr-arch-wg.mjs --verify
+          npm test
+          npm run check
+          npm run build
 
       - name: Publish job summary
         if: always()
+        env:
+          SUMMARY_FILE: ${{ runner.temp }}/arch-wg-summary.md
         run: |
-          if [ -f /tmp/arch-wg-summary.md ]; then
-            cat /tmp/arch-wg-summary.md >> "$GITHUB_STEP_SUMMARY"
+          if [ -f "$SUMMARY_FILE" ]; then
+            cat "$SUMMARY_FILE" >> "$GITHUB_STEP_SUMMARY"
           fi
 
       - name: Open or update pull request
@@ -128,6 +137,7 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+          SUMMARY_FILE: ${{ runner.temp }}/arch-wg-summary.md
         run: |
           if [ -z "$(git status --porcelain meetings/zephyr)" ]; then
             echo "No changes in meetings/zephyr; skipping PR."
@@ -141,14 +151,14 @@ jobs:
           git add meetings/zephyr
 
           DATES_CHANGED="$(git status --porcelain meetings/zephyr | awk '{print $2}' | grep -oE '[0-9]{4}-[0-9]{2}-[0-9]{2}' | sort -u | tr '\n' ' ' | sed 's/ $//')"
-          COMMIT_SUBJECT="pages: sync Zephyr Arch WG digests (${DATES_CHANGED})"
+          COMMIT_SUBJECT="meetings: sync Zephyr Arch WG digests (${DATES_CHANGED})"
           if [ "${#COMMIT_SUBJECT}" -gt 72 ]; then
-            COMMIT_SUBJECT="pages: sync weekly Zephyr Arch WG meeting digests"
+            COMMIT_SUBJECT="meetings: sync weekly Zephyr Arch WG digests"
           fi
 
           git commit -m "$COMMIT_SUBJECT" -m "Fetch recent Zephyr Architecture Working Group minutes from the
-          official Google Docs archive, render bilingual digest pages, and
-          update the Zephyr meetings index.
+          official Google Docs archive and update Markdown digest entries under
+          meetings/zephyr/.
 
           Synced dates: ${DATES_CHANGED}
 
@@ -159,14 +169,14 @@ jobs:
           PR_BODY="$(cat <<'EOF'
           ## Summary
 
-          Automated weekly sync of Zephyr Architecture Working Group meeting digests (Tuesday & Thursday sessions).
+          Automated weekly sync of Zephyr Architecture Working Group meeting digests (Markdown sources under `meetings/zephyr/*.md`).
 
           EOF
           )"
-          if [ -f /tmp/arch-wg-summary.md ]; then
-            PR_BODY="${PR_BODY}"$'\n'"$(cat /tmp/arch-wg-summary.md)"
+          if [ -f "$SUMMARY_FILE" ]; then
+            PR_BODY="${PR_BODY}"$'\n'"$(cat "$SUMMARY_FILE")"
           fi
-          PR_BODY="${PR_BODY}"$'\n\n'"### Verification"$'\n'"- \`node .github/scripts/sync-zephyr-arch-wg.mjs --verify\` passed."$'\n'"- \`node --check scripts/*.mjs\` passed."
+          PR_BODY="${PR_BODY}"$'\n\n'"### Verification"$'\n'"- \`node scripts/sync-zephyr-arch-wg.mjs --verify\` passed."$'\n'"- \`npm test && npm run check && npm run build\` passed."
 
           EXISTING_PR="$(gh pr list --head "$BRANCH" --base "$DEFAULT_BRANCH" --state open --json number --jq '.[0].number // empty')"
           if [ -n "$EXISTING_PR" ]; then

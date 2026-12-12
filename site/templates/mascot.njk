@@ -1,0 +1,115 @@
+{% extends "base.njk" %}
+{% block content %}
+    <!-- Mascot Hero -->
+    <section class="mascot-hero" aria-labelledby="mascot-page-title">
+      <div class="shell mascot-hero-grid">
+        <div class="mascot-copy">
+          <h1 id="mascot-page-title">
+            <span data-i18n="mascot.pageTitle1">认识 MissionHub 娘</span>
+            <span class="accent" data-i18n="mascot.pageTitle2">提竹剑破局的开源伙伴</span>
+          </h1>
+          <p class="mascot-lead" data-i18n="mascot.body">脱胎于社区「上 M 下 H」标识与剑道少女形象，以 Apache License 2.0 开放参考图及覆盖 Linux、Yocto、Zephyr 与工程协作的 1:1 表情包，欢迎使用与二次创作。</p>
+
+          <div class="palette-row" aria-label="MissionHub 娘官方色板">
+            <span class="swatch" style="--sw:#E00818"><i></i>#E00818</span>
+            <span class="swatch" style="--sw:#483038"><i></i>#483038</span>
+            <span class="swatch" style="--sw:#282828"><i></i>#282828</span>
+            <span class="swatch" style="--sw:#F0A868"><i></i>#F0A868</span>
+            <span class="swatch" style="--sw:#F8C030"><i></i>#F8C030</span>
+          </div>
+
+          <div class="btn-row">
+            <a class="btn btn-primary" href="https://github.com/missionhub-oss/mascot" target="_blank" rel="noopener noreferrer">
+              <span data-i18n="mascot.ctaRepo">访问 Mascot 仓库</span>
+              <span class="btn-arrow" aria-hidden="true">↗</span>
+            </a>
+            <a class="btn btn-outline" href="https://github.com/missionhub-oss/mascot/blob/main/docs/ip-guide.md" target="_blank" rel="noopener noreferrer">
+              <span data-i18n="mascot.ctaGuide">IP 设定与规范</span>
+              <span class="btn-arrow" aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </div>
+
+        <figure class="mascot-ref-card">
+          <img src="{{ root }}assets/mascot/missionhub-chan-reference.png" width="1122" height="1402" alt="MissionHub 娘正式形象与 Q 版形象官方参考图" data-i18n-alt="mascot.refAlt">
+        </figure>
+      </div>
+    </section>
+
+    <!-- Warm Stone Band — Animated & Static Sticker Gallery -->
+    <section class="section band-stone" id="stickers" aria-labelledby="stickers-title">
+      <div class="shell">
+        <div class="section-head-simple">
+          <h2 class="section-title highlight-title one-line" id="stickers-title"><span data-i18n="mascot.galleryTitle">1:1 静态与动态开发者表情包</span></h2>
+        </div>
+
+        <div class="sticker-anim-grid reveal">
+          {% for sticker in mascotAnimStickers %}
+          <button type="button" class="sticker-card sticker-anim-card" data-sticker-trigger data-sticker-file="{{ sticker.file }}">
+            <img src="{{ root }}{{ sticker.src }}" width="{{ sticker.width }}" height="{{ sticker.height }}" loading="lazy" alt="{{ sticker.label }}">
+            <span data-i18n="{{ sticker.i18n }}">{{ sticker.label }}</span>
+          </button>
+          {% endfor %}
+        </div>
+
+        <div class="gallery-toolbar">
+          <div class="filter-bar" role="group" aria-label="表情包分类筛选" data-i18n-aria-label="mascot.filterAria">
+            <button type="button" class="filter-btn is-active" data-sticker-filter="all" aria-pressed="true" data-i18n="mascot.filterAll">全部</button>
+            <button type="button" class="filter-btn" data-sticker-filter="linux" aria-pressed="false">Linux</button>
+            <button type="button" class="filter-btn" data-sticker-filter="zephyr" aria-pressed="false">Zephyr</button>
+            <button type="button" class="filter-btn" data-sticker-filter="yocto" aria-pressed="false">Yocto</button>
+            <button type="button" class="filter-btn" data-sticker-filter="dev" aria-pressed="false" data-i18n="mascot.filterDev">工程协作</button>
+          </div>
+        </div>
+
+        <div class="sticker-static-grid reveal">
+          {% for sticker in mascotStaticStickers %}
+          <button type="button" class="sticker-card" data-sticker-cat="{{ sticker.cat }}" data-sticker-trigger data-sticker-file="{{ sticker.file }}">
+            <img src="{{ root }}{{ sticker.src }}" width="320" height="320" loading="lazy" alt="{{ sticker.label }}">
+            <span data-i18n="{{ sticker.i18n }}">{{ sticker.label }}</span>
+          </button>
+          {% endfor %}
+        </div>
+      </div>
+    </section>
+
+    <!-- Dark Obsidian Band — Open Creation & Apache-2.0 Guidelines -->
+    <section class="section band-dark" id="guidelines" aria-labelledby="guidelines-title">
+      <div class="shell">
+        <div class="section-head-simple">
+          <h2 class="section-title highlight-title one-line" id="guidelines-title"><span data-i18n="mascot.guideTitle">以 Apache License 2.0 开放分发与二次创作</span></h2>
+        </div>
+
+        <div class="guide-grid reveal">
+          <a class="guide-card" href="https://github.com/missionhub-oss/mascot/blob/main/docs/usage-guidelines.md" target="_blank" rel="noopener noreferrer">
+            <h3 data-i18n="mascot.g1t">Apache License 2.0</h3>
+            <p data-i18n="mascot.g1d">允许自由使用、修改与再分发，保留版权与 NOTICE 声明即可。</p>
+            <span class="guide-link" data-i18n="mascot.g1a">使用规范 ↗</span>
+          </a>
+          <a class="guide-card" href="https://github.com/missionhub-oss/mascot/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer">
+            <h3 data-i18n="mascot.g2t">1:1 表情包规范</h3>
+            <p data-i18n="mascot.g2d">静态图 PNG，动态图 GIF / APNG / WebP，统一正方形画幅与 DCO 签署。</p>
+            <span class="guide-link" data-i18n="mascot.g2a">贡献准则 ↗</span>
+          </a>
+          <a class="guide-card" href="https://github.com/missionhub-oss/mascot/tree/main/characters/missionhub-chan/community" target="_blank" rel="noopener noreferrer">
+            <h3 data-i18n="mascot.g3t">社区二创投稿</h3>
+            <p data-i18n="mascot.g3d">欢迎通过 Pull Request 提交全新表情、同人插画或周边设计。</p>
+            <span class="guide-link" data-i18n="mascot.g3a">二创目录 ↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+{% endblock %}
+{% block afterFooter %}
+  <!-- Mascot Sticker Zoom Dialog -->
+  <dialog class="lightbox-dialog" id="sticker-lightbox" aria-labelledby="lightbox-title">
+    <div class="lightbox-head">
+      <strong id="lightbox-title">MissionHub-chan</strong>
+      <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Close">×</button>
+    </div>
+    <div class="lightbox-body">
+      <img id="lightbox-img" alt="">
+      <p id="lightbox-caption"></p>
+    </div>
+  </dialog>
+{% endblock %}

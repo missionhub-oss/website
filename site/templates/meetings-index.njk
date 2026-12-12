@@ -1,0 +1,223 @@
+{% extends "base.njk" %}
+
+{% block content %}
+{% include "partials/meetings-subnav.njk" %}
+
+    <section class="meetings-hub-hero" aria-labelledby="meetings-page-title">
+      <div class="shell">
+        <div class="meetings-hub-intro">
+          <h1 id="meetings-page-title">
+            <span data-i18n="meetings.title1">社区开放会议</span>
+            <span class="accent" data-i18n="meetings.title2">一起推进上游开源协作</span>
+          </h1>
+        </div>
+
+        <div class="meeting-tracks-grid">
+          <article class="meeting-track-card is-featured">
+            <div class="meeting-badges">
+              <span class="meeting-pill is-live"><i></i><span data-i18n="meetings.trackMfcpBadge">周四分享 + 周五答疑</span></span>
+              <span class="meeting-pill">MFCP</span>
+            </div>
+            <h2 data-i18n="meetings.trackMfcpTitle">MFCP 会议</h2>
+            <p data-i18n="meetings.trackMfcpDesc">包含每周四晚 MFCP Meetup 开源实践分享会（含回放与博客归档），以及每周五下午面向全方向的 MFCP 进展答疑周会。</p>
+            <ul class="meeting-track-points">
+              <li data-i18n="meetings.trackMfcpP1">MFCP Meetup 开源实践分享与回放归档</li>
+              <li data-i18n="meetings.trackMfcpP2">MFCP 进展答疑周会与导师集中答疑</li>
+            </ul>
+            <div class="meeting-track-foot">
+              <a class="btn btn-primary" href="./mfcp/">
+                <span data-i18n="meetings.enterPage">进入专页 ↗</span>
+              </a>
+            </div>
+          </article>
+
+          <article class="meeting-track-card">
+            <div class="meeting-badges">
+              <span class="meeting-pill is-live"><i></i><span data-i18n="meetings.trackZephyrBadge">每周两期上游例会</span></span>
+              <span class="meeting-pill">Zephyr</span>
+            </div>
+            <h2 data-i18n="meetings.trackZephyrTitle">Zephyr 会议</h2>
+            <p data-i18n="meetings.trackZephyrDesc">汇总 Zephyr Architecture WG 每周二、周四官方例会链接、日历订阅与中英文会议整理，紧跟上游核心架构与子系统评审。</p>
+            <ul class="meeting-track-points">
+              <li data-i18n="meetings.trackZephyrP1">Zephyr Arch WG 官方例会链接与日历订阅</li>
+              <li data-i18n="meetings.trackZephyrP2">每周两期中英文会议纪要整理与检索</li>
+            </ul>
+            <div class="meeting-track-foot">
+              <a class="btn btn-outline" href="./zephyr/">
+                <span data-i18n="meetings.enterPage">进入专页 ↗</span>
+              </a>
+            </div>
+          </article>
+
+          <article class="meeting-track-card">
+            <div class="meeting-badges">
+              <span class="meeting-pill"><span data-i18n="meetings.trackLinuxBadge">上游交流与补丁评审</span></span>
+              <span class="meeting-pill">Linux</span>
+            </div>
+            <h2 data-i18n="meetings.trackLinuxTitle">Linux 会议</h2>
+            <p data-i18n="meetings.trackLinuxDesc">面向 Linux 内核驱动开发、子系统维护与邮件列表补丁评审，提供社区交流入口、上游日程与贡献流程回放。</p>
+            <ul class="meeting-track-points">
+              <li data-i18n="meetings.trackLinuxP1">MissionHub Linux 上游技术交流与议题征集</li>
+              <li data-i18n="meetings.trackLinuxP2">kernel.org / lore 邮件列表与贡献流程回放</li>
+            </ul>
+            <div class="meeting-track-foot">
+              <a class="btn btn-outline" href="./linux/">
+                <span data-i18n="meetings.enterPage">进入专页 ↗</span>
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section band-stone" id="schedule" aria-labelledby="weekly-schedule-title">
+      <div class="shell">
+        <div class="weekly-cal-bar">
+          <div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px;">
+            <h2 id="weekly-schedule-title" class="section-title" data-i18n="meetings.weeklyTitle">每周会议日历</h2>
+            <span class="meeting-pill" data-i18n="meetings.calTz">北京时间 (GMT+8)</span>
+          </div>
+          <div class="weekly-cal-legend">
+            <span><i class="cal-dot is-zephyr-up" aria-hidden="true"></i><em style="font-style:normal" data-i18n="meetings.calLegZephyrUp">Zephyr 上游 Arch WG</em></span>
+            <span><i class="cal-dot is-mfcp" aria-hidden="true"></i><em style="font-style:normal" data-i18n="meetings.calLegMfcp">MFCP Meetup</em></span>
+            <span><i class="cal-dot is-zephyr-mh" aria-hidden="true"></i><em style="font-style:normal" data-i18n="meetings.calLegZephyrMh">MFCP 进展答疑周会</em></span>
+          </div>
+        </div>
+
+        <div class="weekly-cal-scroll">
+          <div class="weekly-cal-grid" id="weekly-cal-board" role="region" aria-labelledby="weekly-schedule-title">
+            <div class="cal-corner" data-i18n="meetings.calPeriod">时段</div>
+            <div class="cal-day-head" data-cal-day="0">
+              <span class="weekly-cal-dow" data-i18n="meetings.calMon">周一</span>
+              <span class="weekly-cal-today" data-cal-today hidden>今天</span>
+            </div>
+            <div class="cal-day-head" data-cal-day="1">
+              <span class="weekly-cal-dow" data-i18n="meetings.calTue">周二</span>
+              <span class="weekly-cal-today" data-cal-today hidden>今天</span>
+            </div>
+            <div class="cal-day-head" data-cal-day="2">
+              <span class="weekly-cal-dow" data-i18n="meetings.calWed">周三</span>
+              <span class="weekly-cal-today" data-cal-today hidden>今天</span>
+            </div>
+            <div class="cal-day-head" data-cal-day="3">
+              <span class="weekly-cal-dow" data-i18n="meetings.calThu">周四</span>
+              <span class="weekly-cal-today" data-cal-today hidden>今天</span>
+            </div>
+            <div class="cal-day-head" data-cal-day="4">
+              <span class="weekly-cal-dow" data-i18n="meetings.calFri">周五</span>
+              <span class="weekly-cal-today" data-cal-today hidden>今天</span>
+            </div>
+            <div class="cal-day-head is-weekend" data-cal-day="5">
+              <span class="weekly-cal-dow" data-i18n="meetings.calSat">周六</span>
+              <span class="weekly-cal-today" data-cal-today hidden>今天</span>
+            </div>
+            <div class="cal-day-head is-weekend" data-cal-day="6">
+              <span class="weekly-cal-dow" data-i18n="meetings.calSun">周日</span>
+              <span class="weekly-cal-today" data-cal-today hidden>今天</span>
+            </div>
+
+            <div class="cal-slot-label cal-row-dawn">
+              <strong data-i18n="meetings.calDawn">凌晨</strong>
+              <span>00:00–06:00</span>
+            </div>
+            <div class="cal-cell cal-row-dawn" data-cal-day="0"></div>
+            <div class="cal-cell cal-row-dawn" data-cal-day="1"></div>
+            <div class="cal-cell cal-row-dawn" data-cal-day="2">
+              <a class="cal-event is-zephyr-up" href="./zephyr/#arch-wg">
+                <span class="cal-event-time" data-i18n="meetings.calWedDawnTime">冬 00:00–01:00</span>
+                <span class="cal-event-title" data-i18n="meetings.calWedDawnTitle">Zephyr Arch WG（冬令时）</span>
+                <span class="cal-event-sub" data-i18n="meetings.calWedDawnSub">对应 UTC 周二 16:00 · LFX Zoom</span>
+              </a>
+            </div>
+            <div class="cal-cell cal-row-dawn" data-cal-day="3"></div>
+            <div class="cal-cell cal-row-dawn" data-cal-day="4"></div>
+            <div class="cal-cell cal-row-dawn is-weekend" data-cal-day="5"></div>
+            <div class="cal-cell cal-row-dawn is-weekend" data-cal-day="6"></div>
+
+            <div class="cal-slot-label cal-row-morning">
+              <strong data-i18n="meetings.calMorning">上午</strong>
+              <span>06:00–12:00</span>
+            </div>
+            <div class="cal-cell cal-row-morning" data-cal-day="0"></div>
+            <div class="cal-cell cal-row-morning" data-cal-day="1"></div>
+            <div class="cal-cell cal-row-morning" data-cal-day="2"></div>
+            <div class="cal-cell cal-row-morning" data-cal-day="3"></div>
+            <div class="cal-cell cal-row-morning" data-cal-day="4"></div>
+            <div class="cal-cell cal-row-morning is-weekend" data-cal-day="5"></div>
+            <div class="cal-cell cal-row-morning is-weekend" data-cal-day="6"></div>
+
+            <div class="cal-slot-label cal-row-afternoon">
+              <strong data-i18n="meetings.calAfternoon">下午</strong>
+              <span>12:00–18:00</span>
+            </div>
+            <div class="cal-cell cal-row-afternoon" data-cal-day="0"></div>
+            <div class="cal-cell cal-row-afternoon" data-cal-day="1"></div>
+            <div class="cal-cell cal-row-afternoon" data-cal-day="2"></div>
+            <div class="cal-cell cal-row-afternoon" data-cal-day="3"></div>
+            <div class="cal-cell cal-row-afternoon" data-cal-day="4">
+              <a class="cal-event is-zephyr-mh" href="./mfcp/#office-hours">
+                <span class="cal-event-time" data-i18n="meetings.calFriTime1">14:00–15:00</span>
+                <span class="cal-event-title" data-i18n="meetings.calFriTitle1">MFCP 进展答疑周会</span>
+                <span class="cal-event-sub" data-i18n="meetings.calFriSub1">全方向任务进展与导师答疑 · 飞书公开</span>
+              </a>
+            </div>
+            <div class="cal-cell cal-row-afternoon is-weekend" data-cal-day="5"></div>
+            <div class="cal-cell cal-row-afternoon is-weekend" data-cal-day="6"></div>
+
+            <div class="cal-slot-label cal-row-evening">
+              <strong data-i18n="meetings.calEvening">晚上</strong>
+              <span>18:00–24:00</span>
+            </div>
+            <div class="cal-cell cal-row-evening" data-cal-day="0"></div>
+            <div class="cal-cell cal-row-evening" data-cal-day="1">
+              <a class="cal-event is-zephyr-up" href="./zephyr/#arch-wg">
+                <span class="cal-event-time" data-i18n="meetings.calTueTime">夏 23:00–24:00</span>
+                <span class="cal-event-title" data-i18n="meetings.calTueTitle">Zephyr Arch WG（夏令时）</span>
+                <span class="cal-event-sub" data-i18n="meetings.calTueSub">对应 UTC 周二 15:00 · LFX Zoom</span>
+              </a>
+            </div>
+            <div class="cal-cell cal-row-evening" data-cal-day="2"></div>
+            <div class="cal-cell cal-row-evening" data-cal-day="3">
+              <a class="cal-event is-mfcp" href="./mfcp/#meetup">
+                <span class="cal-event-time" data-i18n="meetings.calThuTime1">20:00–21:00</span>
+                <span class="cal-event-title" data-i18n="meetings.calThuTitle1">MFCP Meetup</span>
+                <span class="cal-event-sub" data-i18n="meetings.calThuSub1">开源实践分享会 · 专题分享与回放</span>
+              </a>
+              <a class="cal-event is-zephyr-up" href="./zephyr/#arch-wg">
+                <span class="cal-event-time" data-i18n="meetings.calThuTime2">夏 20:00–21:00
+冬 21:00–22:00</span>
+                <span class="cal-event-title" data-i18n="meetings.calThuTitle2">Zephyr Arch WG（周四场）</span>
+                <span class="cal-event-sub" data-i18n="meetings.calThuSub2">LFX Zoom · RFC 与深度议题</span>
+              </a>
+            </div>
+            <div class="cal-cell cal-row-evening" data-cal-day="4"></div>
+            <div class="cal-cell cal-row-evening is-weekend" data-cal-day="5"></div>
+            <div class="cal-cell cal-row-evening is-weekend" data-cal-day="6"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section band-dark" id="guide" aria-labelledby="meetings-guide-title">
+      <div class="shell">
+        <div class="section-head-simple">
+          <h2 class="section-title highlight-title one-line" id="meetings-guide-title"><span data-i18n="meetings.guideTitle">开放交流、聚焦上游真实工程问题</span></h2>
+        </div>
+
+        <div class="guide-grid reveal">
+          <div class="guide-card">
+            <h3 data-i18n="meetings.g1t">聚焦上游议题</h3>
+            <p data-i18n="meetings.g1d">围绕 Zephyr 上游 PR 评审、硬件板卡适配、驱动调试与设备树问题开展务实交流。</p>
+          </div>
+          <div class="guide-card">
+            <h3 data-i18n="meetings.g2t">无需提前报名</h3>
+            <p data-i18n="meetings.g2d">通过飞书日程即可直接订阅每周例会提醒，欢迎所有开源开发者随时旁听或分享演示。</p>
+          </div>
+          <div class="guide-card">
+            <h3 data-i18n="meetings.g3t">提前同步议题</h3>
+            <p data-i18n="meetings.g3d">如需重点讨论特定补丁、板卡移植或故障排查，欢迎提前在飞书社群留言以便安排讨论顺序。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+{% endblock %}

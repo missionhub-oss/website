@@ -1,0 +1,65 @@
+{% extends "base.njk" %}
+
+{% block content %}
+{% include "partials/meetings-subnav.njk" %}
+
+    <section class="news-main">
+      <div class="shell">
+        <article class="news-post">
+          <nav class="news-breadcrumb" aria-label="当前位置" data-i18n-aria-label="news.breadcrumb">
+            <a href="../../" data-i18n="nav.meetings">会议</a>
+            <span aria-hidden="true">/</span>
+            <a href="../" data-i18n="meetings.tabZephyr">Zephyr 会议</a>
+            <span aria-hidden="true">/</span>
+            <span>{{ digest.date }}</span>
+          </nav>
+
+          <header class="news-post-heading">
+            <p class="news-kicker">Zephyr Architecture WG · {{ digest.sessionZh }}整理</p>
+            <h1 lang="zh-CN">{{ digest.date }} 会议整理：{{ digest.titleZh }}</h1>
+            <dl class="news-post-meta">
+              <div>
+                <dt>会议时间</dt>
+                <dd><time datetime="{{ digest.date }}">{{ digest.dateZh }}</time> · {{ digest.timeZh }}</dd>
+              </div>
+              {% if digest.agendaUrl %}
+              <div>
+                <dt>官方议程</dt>
+                <dd><a class="text-link" href="{{ digest.agendaUrl }}" target="_blank" rel="noopener noreferrer">{{ digest.agendaLabel or 'Groups.io' }} ↗</a></dd>
+              </div>
+              {% endif %}
+              {% if digest.recordingUrl %}
+              <div>
+                <dt>会议录屏</dt>
+                <dd><a class="text-link" href="{{ digest.recordingUrl }}" target="_blank" rel="noopener noreferrer">Zoom Recording ↗</a></dd>
+              </div>
+              {% endif %}
+              <div>
+                <dt>官方英文纪要</dt>
+                <dd><a class="text-link" href="{{ digest.docsUrl }}" target="_blank" rel="noopener noreferrer">Google Docs ↗</a></dd>
+              </div>
+            </dl>
+          </header>
+
+          {% if digest.highlights.length %}
+          <section class="digest-summary-box" aria-labelledby="digest-tldr">
+            <h2 id="digest-tldr">本期核心结论速览</h2>
+            <ul>
+              {% for item in digest.highlights %}
+              <li><strong>{{ item.label }}</strong>：{{ item.textHtml | safe }}</li>
+              {% endfor %}
+            </ul>
+          </section>
+          {% endif %}
+
+          <div class="news-body digest-body" lang="zh-CN">
+{{ digest.bodyHtml | safe }}
+          </div>
+
+          <footer class="news-post-footer">
+            <a class="news-read-link" href="../">← <span data-i18n="zephyr.digestBack">返回 Zephyr 会议页</span></a>
+          </footer>
+        </article>
+      </div>
+    </section>
+{% endblock %}

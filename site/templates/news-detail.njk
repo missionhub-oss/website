@@ -1,0 +1,43 @@
+{% extends "base.njk" %}
+{% block content %}
+    <section class="news-main">
+      <div class="shell">
+        <article class="news-post">
+          <nav class="news-breadcrumb" aria-label="当前位置" data-i18n-aria-label="news.breadcrumb">
+            <a href="{{ root }}" data-i18n="news.home">首页</a>
+            <span aria-hidden="true">/</span>
+            <a href="{{ root }}news/" data-i18n="nav.news">新闻</a>
+          </nav>
+
+          <header class="news-post-heading">
+            <p class="news-kicker" data-i18n="news.category.{{ article.category }}">{% if article.category == 'partner' %}合作伙伴{% else %}社区活动{% endif %}</p>
+            <h1 lang="zh-CN">{{ article.title }}</h1>
+            <dl class="news-post-meta">
+              <div>
+                <dt data-i18n="{{ article.dateLabelKey }}">{{ article.dateLabelZh }}</dt>
+                <dd><time datetime="{{ article.dateAttr }}">{{ article.metaDateDisplay }}</time></dd>
+              </div>
+              <div>
+                <dt data-i18n="news.published">发布日期</dt>
+                <dd><time datetime="{{ article.published_at }}">{{ article.publishedDisplay }}</time></dd>
+              </div>
+            </dl>
+          </header>
+
+          {% if article.category == 'partner' %}
+          <div class="news-post-brand partner-{{ article.partner }}">
+            <img src="{{ root }}{{ article.cover.rel }}" alt="{{ article.cover.alt }}" width="{{ article.cover.width }}" height="{{ article.cover.height }}" decoding="async">
+          </div>
+          {% endif %}
+
+          <div class="news-body" lang="zh-CN">
+{{ article.html | safe }}
+          </div>
+
+          <footer class="news-post-footer">
+            <a class="news-read-link" href="{{ root }}news/">← <span data-i18n="news.back">返回新闻列表</span></a>
+          </footer>
+        </article>
+      </div>
+    </section>
+{% endblock %}

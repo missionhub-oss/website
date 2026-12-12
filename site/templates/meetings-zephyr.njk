@@ -1,0 +1,174 @@
+{% extends "base.njk" %}
+
+{% block content %}
+{% include "partials/meetings-subnav.njk" %}
+
+    <section class="meetings-hero" id="arch-wg" aria-labelledby="zephyr-page-title">
+      <div class="shell">
+        <div class="archwg-head-bar">
+          <div>
+            <div class="meeting-badges">
+              <span class="meeting-pill is-live"><i></i><span data-i18n="zephyr.archBadge">上游官方工作组</span></span>
+              <span class="meeting-pill">Zephyr Upstream</span>
+            </div>
+            <h1 id="zephyr-page-title" style="margin-top:12px;">
+              <span data-i18n="zephyr.title1">Zephyr 会议</span>
+              <span class="accent" data-i18n="zephyr.title2">上游架构工作组与中文整理</span>
+            </h1>
+          </div>
+          <div class="meeting-actions">
+            <a class="btn btn-primary" href="{{ links.zephyrCalendar }}" target="_blank" rel="noopener noreferrer">
+              <span data-i18n="zephyr.openOfficialCal">官方日历订阅</span>
+              <span class="btn-arrow" aria-hidden="true">↗</span>
+            </a>
+            <button type="button" class="btn btn-outline" id="archwg-ics-btn">
+              <span data-i18n="zephyr.downloadArchIcs">下载双场 .ics</span>
+              <span class="btn-arrow" aria-hidden="true">↓</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="archwg-sessions">
+          <article class="archwg-session-card">
+            <div class="meeting-badges">
+              <span class="meeting-pill is-live"><i></i><span data-i18n="zephyr.tueBadge">每周二 · 第一期</span></span>
+              <span class="meeting-pill">LFX Zoom</span>
+            </div>
+            <h3 data-i18n="zephyr.tueTitle">Architecture WG 周二例会</h3>
+            <dl class="meeting-meta">
+              <div>
+                <dt data-i18n="zephyr.metaUtc">UTC 时间</dt>
+                <dd data-i18n="zephyr.tueUtc">UTC 15:00 - 16:00（夏令时）/ 16:00 - 17:00（冬令时）</dd>
+              </div>
+              <div>
+                <dt data-i18n="zephyr.metaCst">北京时间</dt>
+                <dd data-i18n="zephyr.tueCst">北京时间 23:00 - 24:00（夏令时）/ 次日 00:00 - 01:00（冬令时）</dd>
+              </div>
+              <div>
+                <dt data-i18n="zephyr.metaMeetingId">LFX 会议号</dt>
+                <dd><code>94658931419</code></dd>
+              </div>
+            </dl>
+            <div class="meeting-actions">
+              <a class="btn btn-primary" href="{{ links.zephyrZoomTue }}" target="_blank" rel="noopener noreferrer">
+                <span data-i18n="zephyr.joinZoom">加入 LFX Zoom 会议</span>
+                <span class="btn-arrow" aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </article>
+
+          <article class="archwg-session-card">
+            <div class="meeting-badges">
+              <span class="meeting-pill is-live"><i></i><span data-i18n="zephyr.thuBadge">每周四 · 第二期</span></span>
+              <span class="meeting-pill">LFX Zoom</span>
+            </div>
+            <h3 data-i18n="zephyr.thuTitle">Architecture WG 周四例会</h3>
+            <dl class="meeting-meta">
+              <div>
+                <dt data-i18n="zephyr.metaUtc">UTC 时间</dt>
+                <dd data-i18n="zephyr.thuUtc">UTC 12:00 - 13:00（夏令时）/ 13:00 - 14:00（冬令时）</dd>
+              </div>
+              <div>
+                <dt data-i18n="zephyr.metaCst">北京时间</dt>
+                <dd data-i18n="zephyr.thuCst">北京时间 20:00 - 21:00（夏令时）/ 21:00 - 22:00（冬令时）</dd>
+              </div>
+              <div>
+                <dt data-i18n="zephyr.metaMeetingId">LFX 会议号</dt>
+                <dd><code>94694009417</code></dd>
+              </div>
+            </dl>
+            <div class="meeting-actions">
+              <a class="btn btn-primary" href="{{ links.zephyrZoomThu }}" target="_blank" rel="noopener noreferrer">
+                <span data-i18n="zephyr.joinZoom">加入 LFX Zoom 会议</span>
+                <span class="btn-arrow" aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </article>
+        </div>
+
+        <div class="archwg-digest-panel" id="arch-wg-digests">
+          <div class="archwg-digest-head">
+            <h3 data-i18n="zephyr.minutesTitle">Arch WG 会议纪要</h3>
+            <div class="digest-controls">
+              <label class="digest-search-wrap">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+                </svg>
+                <input type="search" id="digest-search" class="digest-search" placeholder="搜索日期、议题或 PR 编号..." aria-label="搜索会议纪要">
+              </label>
+              <div class="digest-tabs" role="tablist" aria-label="会议纪要语言">
+                <button type="button" class="digest-tab is-active" role="tab" aria-selected="true" aria-controls="digest-panel-zh" data-digest-tab="zh" data-i18n="zephyr.tabZh">中文纪要</button>
+                <button type="button" class="digest-tab" role="tab" aria-selected="false" aria-controls="digest-panel-en" data-digest-tab="en" data-i18n="zephyr.tabEn">英文纪要</button>
+              </div>
+            </div>
+          </div>
+
+          <div id="digest-panel-zh" role="tabpanel" data-digest-panel="zh">
+            <ul class="digest-rows">
+              {% for digest in digests %}
+              <li data-search="{{ digest.searchZh }}">
+                <time datetime="{{ digest.date }}">{{ digest.date }}</time>
+                <a class="digest-row-title" href="./{{ digest.date }}/">{{ digest.titleZh }}</a>
+                <div class="digest-row-links">
+                  <a href="./{{ digest.date }}/" data-i18n="zephyr.digestReadShort">纪要 →</a>
+                  {% if digest.agendaUrl %}<a href="{{ digest.agendaUrl }}" target="_blank" rel="noopener noreferrer" data-i18n="zephyr.digestAgendaShort">议程 ↗</a>{% endif %}
+                  {% if digest.recordingUrl %}<a href="{{ digest.recordingUrl }}" target="_blank" rel="noopener noreferrer" data-i18n="zephyr.digestRecording">录屏 ↗</a>{% endif %}
+                </div>
+              </li>
+              {% endfor %}
+            </ul>
+          </div>
+
+          <div id="digest-panel-en" role="tabpanel" data-digest-panel="en" hidden>
+            <ul class="digest-rows">
+              {% for digest in digests %}
+              <li data-search="{{ digest.searchEn }}">
+                <time datetime="{{ digest.date }}">{{ digest.date }}</time>
+                <a class="digest-row-title" href="{{ digest.docsUrl }}" target="_blank" rel="noopener noreferrer">{{ digest.titleEn }}</a>
+                <div class="digest-row-links">
+                  {% if digest.agendaUrl %}<a href="{{ digest.agendaUrl }}" target="_blank" rel="noopener noreferrer">Agenda ↗</a>{% endif %}
+                  {% if digest.recordingUrl %}<a href="{{ digest.recordingUrl }}" target="_blank" rel="noopener noreferrer">Recording ↗</a>{% endif %}
+                  <a href="{{ digest.docsUrl }}" target="_blank" rel="noopener noreferrer">Docs ↗</a>
+                </div>
+              </li>
+              {% endfor %}
+            </ul>
+          </div>
+
+          <p class="digest-empty" id="digest-empty" hidden data-i18n="zephyr.digestEmpty">未找到匹配的会议纪要</p>
+
+          <nav class="digest-pager" id="digest-pager" aria-label="会议纪要分页" hidden>
+            <span class="digest-pager-count" id="digest-count"></span>
+            <div class="digest-pager-actions">
+              <button type="button" class="digest-pager-btn" id="digest-prev" data-i18n="replays.prev">上一页</button>
+              <span class="digest-pager-page" id="digest-page">1 / 1</span>
+              <button type="button" class="digest-pager-btn" id="digest-next" data-i18n="replays.next">下一页</button>
+            </div>
+          </nav>
+        </div>
+      </div>
+    </section>
+
+    <section class="section band-dark" id="guide" aria-labelledby="meetings-guide-title">
+      <div class="shell">
+        <div class="section-head-simple">
+          <h2 class="section-title highlight-title one-line" id="meetings-guide-title"><span data-i18n="meetings.guideTitle">开放交流、聚焦上游真实工程问题</span></h2>
+        </div>
+
+        <div class="guide-grid reveal">
+          <div class="guide-card">
+            <h3 data-i18n="meetings.g1t">聚焦上游议题</h3>
+            <p data-i18n="meetings.g1d">围绕 Zephyr 上游 PR 评审、硬件板卡适配、驱动调试与设备树问题开展务实交流。</p>
+          </div>
+          <div class="guide-card">
+            <h3 data-i18n="meetings.g2t">无需提前报名</h3>
+            <p data-i18n="meetings.g2d">通过飞书日程即可直接订阅每周例会提醒，欢迎所有开源开发者随时旁听或分享演示。</p>
+          </div>
+          <div class="guide-card">
+            <h3 data-i18n="meetings.g3t">提前同步议题</h3>
+            <p data-i18n="meetings.g3d">如需重点讨论特定补丁、板卡移植或故障排查，欢迎提前在飞书社群留言以便安排讨论顺序。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+{% endblock %}
