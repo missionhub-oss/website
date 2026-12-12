@@ -1,0 +1,112 @@
+{% extends "base.njk" %}
+
+{% block content %}
+{% include "partials/meetings-subnav.njk" %}
+
+    <section class="meetings-hero" aria-labelledby="linux-page-title">
+      <div class="shell meetings-hero-grid">
+        <div class="meetings-copy">
+          <h1 id="linux-page-title">
+            <span data-i18n="linux.title1">Linux 会议</span>
+            <span class="accent" data-i18n="linux.title2">内核上游交流与补丁实践</span>
+          </h1>
+
+          <div class="btn-row">
+            <a class="btn btn-primary" href="{{ links.communityFeishu }}" target="_blank" rel="noopener noreferrer">
+              <span data-i18n="meetings.ctaGroup">加入飞书交流群</span>
+              <span class="btn-arrow" aria-hidden="true">↗</span>
+            </a>
+            <a class="btn btn-outline" href="{{ links.mfcpLinuxRoadmap }}" target="_blank" rel="noopener noreferrer">
+              <span data-i18n="linux.ctaRoadmap">Linux 贡献路线图</span>
+              <span class="btn-arrow" aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </div>
+
+        <article class="meeting-spotlight" aria-labelledby="linux-sync-title">
+          <div class="meeting-badges">
+            <span class="meeting-pill is-live"><i></i><span data-i18n="linux.badgeSync">社区专题交流</span></span>
+            <span class="meeting-pill">Linux Kernel</span>
+          </div>
+
+          <h2 id="linux-sync-title" data-i18n="linux.spotlightTitle">MissionHub Linux 上游技术交流会</h2>
+
+          <dl class="meeting-meta">
+            <div>
+              <dt data-i18n="linux.metaCadence">交流节奏</dt>
+              <dd data-i18n="linux.cadenceVal">按社区议题定期组织 · 飞书群提前同步日程</dd>
+            </div>
+            <div>
+              <dt data-i18n="linux.metaTopics">核心方向</dt>
+              <dd data-i18n="linux.topicsVal">设备驱动、ARM64 / RISC-V 平台适配、邮件列表补丁评审与回归测试</dd>
+            </div>
+            <div>
+              <dt data-i18n="linux.metaChannel">议题与报名</dt>
+              <dd data-i18n="linux.channelVal">在 MissionHub 飞书总群留言即可发起专题讨论或预约补丁评审</dd>
+            </div>
+          </dl>
+
+          <div class="meeting-actions">
+            <a class="btn btn-primary" href="{{ links.mfcpLinuxTasks }}" target="_blank" rel="noopener noreferrer">
+              <span data-i18n="linux.ctaTasks">浏览 Linux 任务</span>
+              <span class="btn-arrow" aria-hidden="true">↗</span>
+            </a>
+            <a class="btn btn-outline" href="{{ links.mfcpLinuxRoadmap }}" target="_blank" rel="noopener noreferrer">
+              <span data-i18n="linux.ctaRoadmap">Linux 贡献路线图</span>
+              <span class="btn-arrow" aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section band-stone" id="upstream-portals" aria-labelledby="linux-upstream-title">
+      <div class="shell">
+        <div class="section-head-simple">
+          <h2 id="linux-upstream-title" class="section-title" data-i18n="linux.upstreamTitle">Linux 上游核心协作入口</h2>
+        </div>
+
+        <div class="meeting-resources-grid">
+          <article class="meeting-resource-card">
+            <h3 data-i18n="linux.res1Title">lore.kernel.org 邮件列表归档</h3>
+            <p data-i18n="linux.res1Desc">检索 LKML 及各子系统邮件列表的补丁系列（Patch Series）、审阅意见与上游讨论。</p>
+            <a class="text-link" href="https://lore.kernel.org/" target="_blank" rel="noopener noreferrer" data-i18n="linux.openLink">访问官方入口 ↗</a>
+          </article>
+          <article class="meeting-resource-card">
+            <h3 data-i18n="linux.res2Title">Linux 内核补丁提交规范</h3>
+            <p data-i18n="linux.res2Desc">官方提交格式、DCO 签名、git send-email 与 b4 工具协作完整指南。</p>
+            <a class="text-link" href="https://www.kernel.org/doc/html/latest/process/submitting-patches.html" target="_blank" rel="noopener noreferrer" data-i18n="linux.openLink">访问官方入口 ↗</a>
+          </article>
+          <article class="meeting-resource-card">
+            <h3 data-i18n="linux.res3Title">kernel.org 与维护者树</h3>
+            <p data-i18n="linux.res3Desc">获取主线内核（Linus tree）、linux-next 及各子系统维护者 Git 仓库。</p>
+            <a class="text-link" href="https://www.kernel.org/" target="_blank" rel="noopener noreferrer" data-i18n="linux.openLink">访问官方入口 ↗</a>
+          </article>
+          <article class="meeting-resource-card">
+            <h3 data-i18n="linux.res4Title">Linux Plumbers Conference</h3>
+            <p data-i18n="linux.res4Desc">Linux 底层核心开发者年度大会，涵盖内核微会议（Microconferences）议题与录播资料。</p>
+            <a class="text-link" href="https://lpc.events/" target="_blank" rel="noopener noreferrer" data-i18n="linux.openLink">访问官方入口 ↗</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="linux-replays" aria-labelledby="linux-replays-title">
+      <div class="shell">
+        <div class="section-head-simple">
+          <h2 id="linux-replays-title" class="section-title" data-i18n="linux.replaysTitle">Linux 相关分享回放与文章</h2>
+        </div>
+
+        <ul class="meeting-replays">
+          <li>
+            <time datetime="2026-10-30">2026-10-30</time>
+            <h3><a href="https://www.bilibili.com/video/BV15Zxi68Ecg/" target="_blank" rel="noopener noreferrer" data-i18n="replays.linux">Linux 开源贡献流程分享</a></h3>
+            <div class="replay-links">
+              <a href="https://www.bilibili.com/video/BV15Zxi68Ecg/" target="_blank" rel="noopener noreferrer"><span data-i18n="replays.video">回放</span> · 48:54</a>
+              <a href="https://missionhub-oss.github.io/mfcp/blogs/linux-contribution-workflow/" target="_blank" rel="noopener noreferrer" data-i18n="replays.blog">博客</a>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+{% endblock %}

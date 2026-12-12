@@ -1,0 +1,54 @@
+{% extends "base.njk" %}
+{% block content %}
+    <!-- Courses Visual Card Grid -->
+    <section class="courses-hero" aria-labelledby="courses-page-title">
+      <div class="shell">
+        <div class="courses-intro">
+          <h1 id="courses-page-title">
+            <span data-i18n="courses.title1">社区公开课程</span>
+            <span class="accent" data-i18n="courses.title2">系统底层与 Agent 实践</span>
+          </h1>
+        </div>
+
+        <div class="course-grid">
+          {% for course in courses %}
+          <article class="course-card">
+            <a class="course-cover" href="{{ course.href }}" target="_blank" rel="noopener noreferrer">
+              <img src="{{ root }}{{ course.cover }}" width="720" height="405" alt="{{ course.alt }}">
+              <span class="course-badge"{% if course.badgeKey %} data-i18n="{{ course.badgeKey }}"{% endif %}>{{ course.badge }}</span>
+            </a>
+            <div class="course-body">
+              <span class="course-source" data-i18n="{{ course.metaKey }}">{{ course.meta }}</span>
+              <h2><a href="{{ course.href }}" target="_blank" rel="noopener noreferrer" data-i18n="{{ course.titleKey }}">{{ course.title }}</a></h2>
+              <div class="course-foot">
+                <a class="course-action" href="{{ course.href }}" target="_blank" rel="noopener noreferrer" data-i18n="courses.watchVideo">观看视频 ↗</a>
+                {% if course.sublink %}
+                <a class="course-sublink" href="{{ course.sublink.href }}" target="_blank" rel="noopener noreferrer"{% if course.sublink.i18n %} data-i18n="{{ course.sublink.i18n }}"{% endif %}>{{ course.sublink.label }}</a>
+                {% endif %}
+              </div>
+            </div>
+          </article>
+          {% endfor %}
+        </div>
+      </div>
+    </section>
+
+    <!-- Obsidian Dark Band — MFCP Weekly Sharing Replays -->
+    <section class="section band-dark" id="replays" aria-labelledby="replays-title">
+      <div class="shell">
+        <div class="section-head-simple">
+          <h2 class="section-title highlight-title one-line" id="replays-title"><span data-i18n="courses.replaysTitle">开源实践专题分享回放</span></h2>
+        </div>
+
+        <div class="guide-grid reveal">
+          {% for replay in courseReplays %}
+          <a class="guide-card" href="{{ replay.href }}" target="_blank" rel="noopener noreferrer">
+            <span class="replay-tag">{{ replay.tag }}</span>
+            <h3 data-i18n="{{ replay.titleKey }}">{{ replay.title }}</h3>
+            <span class="guide-link" data-i18n="courses.watchReplay">B 站回放 ↗</span>
+          </a>
+          {% endfor %}
+        </div>
+      </div>
+    </section>
+{% endblock %}

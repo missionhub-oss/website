@@ -1,0 +1,53 @@
+{% extends "base.njk" %}
+{% block content %}
+    <section class="news-hero">
+      <div class="shell">
+        <p class="eyebrow"><span class="eyebrow-rule" aria-hidden="true"></span>MissionHub · MFCP</p>
+        <h1 data-i18n="news.title">社区新闻</h1>
+        <p data-i18n="news.description">记录 MissionHub 开源社区与 MFCP 计划的社区活动、高校讲座与生态伙伴动态。</p>
+      </div>
+    </section>
+
+    <section class="news-main">
+      <div class="shell">
+        {% if featured %}
+        <article class="news-feature" lang="zh-CN">
+          <a class="news-feature-image" href="{{ featured.slug }}/" tabindex="-1" aria-hidden="true">
+            <img src="{{ root }}{{ featured.cover.rel }}" alt="" width="{{ featured.cover.width }}" height="{{ featured.cover.height }}" decoding="async">
+          </a>
+          <div class="news-feature-copy">
+            <p class="news-kicker">
+              <span data-i18n="news.category.{{ featured.category }}">{% if featured.category == 'partner' %}合作伙伴{% else %}社区活动{% endif %}</span>
+              <span aria-hidden="true">·</span>
+              <time datetime="{{ featured.date }}">{{ featured.dateDisplay }}</time>
+            </p>
+            <h2><a href="{{ featured.slug }}/">{{ featured.title }}</a></h2>
+            <p>{{ featured.summary }}</p>
+            <a class="news-read-link" href="{{ featured.slug }}/"><span data-i18n="news.read">阅读全文</span> <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+        {% endif %}
+
+        <h2 class="news-section-title" data-i18n="news.more">更多新闻</h2>
+        <div class="news-grid">
+          {% for post in rest %}
+          <article class="news-card" lang="zh-CN">
+            <a class="news-card-cover {% if post.category == 'partner' %}news-card-logo partner-{{ post.partner }}{% endif %}" href="{{ post.slug }}/" tabindex="-1" aria-hidden="true">
+              <img src="{{ root }}{{ post.cover.rel }}" alt="" width="{{ post.cover.width }}" height="{{ post.cover.height }}" loading="lazy" decoding="async">
+            </a>
+            <div class="news-card-copy">
+              <p class="news-kicker">
+                <span data-i18n="news.category.{{ post.category }}">{% if post.category == 'partner' %}合作伙伴{% else %}社区活动{% endif %}</span>
+                <span aria-hidden="true">·</span>
+                <time datetime="{{ post.date }}">{{ post.dateDisplay }}</time>
+              </p>
+              <h3><a href="{{ post.slug }}/">{{ post.title }}</a></h3>
+              <p>{{ post.summary }}</p>
+              <a class="news-read-link" href="{{ post.slug }}/"><span data-i18n="news.read">阅读全文</span> <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+          {% endfor %}
+        </div>
+      </div>
+    </section>
+{% endblock %}

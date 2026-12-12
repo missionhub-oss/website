@@ -1,0 +1,8 @@
+    <div class="meetings-subnav-wrap">
+      <nav class="shell meetings-subnav" aria-label="会议分区导航" data-i18n-aria-label="meetings.subnavAria">
+        <a href="{{ root }}meetings/"{% if subnavActive == 'all' %} aria-current="page"{% endif %}><span class="subnav-dot" aria-hidden="true"></span><span data-i18n="meetings.tabAll">全部会议</span></a>
+        <a href="{{ root }}meetings/mfcp/"{% if subnavActive == 'mfcp' %} aria-current="page"{% endif %}><span class="subnav-dot" aria-hidden="true"></span><span data-i18n="meetings.tabMfcp">MFCP 会议</span></a>
+        <a href="{{ root }}meetings/zephyr/"{% if subnavActive == 'zephyr' %} aria-current="page"{% endif %}><span class="subnav-dot" aria-hidden="true"></span><span data-i18n="meetings.tabZephyr">Zephyr 会议</span></a>
+        <a href="{{ root }}meetings/linux/"{% if subnavActive == 'linux' %} aria-current="page"{% endif %}><span class="subnav-dot" aria-hidden="true"></span><span data-i18n="meetings.tabLinux">Linux 会议</span></a>
+      </nav>
+    </div>

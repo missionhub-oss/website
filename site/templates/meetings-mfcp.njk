@@ -1,0 +1,153 @@
+{% extends "base.njk" %}
+
+{% block content %}
+{% include "partials/meetings-subnav.njk" %}
+
+    <section class="meetings-hero" aria-labelledby="mfcp-page-title">
+      <div class="shell">
+        <div class="meetings-hub-intro" style="margin-bottom: clamp(24px, 3vw, 34px);">
+          <h1 id="mfcp-page-title">
+            <span data-i18n="mfcp.title1">MFCP 会议</span>
+            <span class="accent" data-i18n="mfcp.title2">实践分享与进展答疑</span>
+          </h1>
+          <div class="btn-row" style="margin-top: 18px;">
+            <a class="btn btn-primary" href="{{ links.feishuCalendar }}" target="_blank" rel="noopener noreferrer">
+              <span data-i18n="meetings.ctaCalendar">加入飞书日程</span>
+              <span class="btn-arrow" aria-hidden="true">↗</span>
+            </a>
+            <a class="btn btn-outline" href="{{ links.mfcpPortal }}" target="_blank" rel="noopener noreferrer">
+              <span data-i18n="mfcp.ctaPortal">访问 MFCP 官网</span>
+              <span class="btn-arrow" aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="archwg-sessions" style="margin-bottom: 0;">
+          <article class="archwg-session-card" id="office-hours" aria-labelledby="office-hours-title">
+            <div class="meeting-badges">
+              <span class="meeting-pill is-live"><i></i><span data-i18n="mfcp.qaBadge">每周五 14:00</span></span>
+              <span class="meeting-pill" data-i18n="mfcp.qaTag">进展答疑</span>
+            </div>
+
+            <h2 id="office-hours-title" data-i18n="meetings.calFriTitle1">MFCP 进展答疑周会</h2>
+
+            <dl class="meeting-meta">
+              <div>
+                <dt data-i18n="meetings.metaTime">会议时间</dt>
+                <dd id="meeting-next-time" data-i18n="meetings.zephyrTime">2026年12月11日（周五） 14:00 - 15:00 (GMT+8)</dd>
+              </div>
+              <div>
+                <dt data-i18n="meetings.metaRepeat">重复规则</dt>
+                <dd data-i18n="meetings.zephyrRepeat">每周五重复</dd>
+              </div>
+              <div>
+                <dt data-i18n="linux.metaTopics">核心方向</dt>
+                <dd data-i18n="mfcp.qaScopeVal">MFCP 全方向任务（Zephyr / Linux / QEMU 等）进展同步、上游 PR 评审与导师答疑</dd>
+              </div>
+              <div>
+                <dt data-i18n="meetings.metaFormat">参会方式</dt>
+                <dd data-i18n="mfcp.qaFormatVal">飞书日程 · 线上公开会议（组织者：刘超（泽文））</dd>
+              </div>
+              <div>
+                <dt data-i18n="mfcp.metaMaterials">会议资料</dt>
+                <dd>
+                  <a class="text-link" href="{{ links.feishuNotes }}" target="_blank" rel="noopener noreferrer" data-i18n="meetings.zephyrNotes">查看飞书周会纪要 ↗</a>
+                </dd>
+              </div>
+            </dl>
+
+            <div class="meeting-actions">
+              <a class="btn btn-primary" href="{{ links.feishuCalendar }}" target="_blank" rel="noopener noreferrer">
+                <span data-i18n="meetings.ctaCalendar">加入飞书日程</span>
+                <span class="btn-arrow" aria-hidden="true">↗</span>
+              </a>
+              <a class="btn btn-outline" href="{{ links.feishuNotes }}" target="_blank" rel="noopener noreferrer">
+                <span data-i18n="meetings.ctaNotes">周会纪要</span>
+                <span class="btn-arrow" aria-hidden="true">↗</span>
+              </a>
+              <button type="button" class="btn btn-outline" id="meeting-ics-btn">
+                <span data-i18n="mfcp.ctaIcsShort">下载 .ics</span>
+                <span class="btn-arrow" aria-hidden="true">↓</span>
+              </button>
+            </div>
+          </article>
+
+          <article class="archwg-session-card" id="meetup" aria-labelledby="mfcp-spotlight-title">
+            <div class="meeting-badges">
+              <span class="meeting-pill is-live"><i></i><span data-i18n="mfcp.meetupBadge">每周四 20:00</span></span>
+              <span class="meeting-pill" data-i18n="mfcp.meetupTag">实践分享</span>
+            </div>
+
+            <h2 id="mfcp-spotlight-title" data-i18n="mfcp.spotlightTitle">MFCP Meetup · 开源实践分享会</h2>
+
+            <dl class="meeting-meta">
+              <div>
+                <dt data-i18n="meetings.metaTime">会议时间</dt>
+                <dd id="meetup-next-time" data-i18n="mfcp.timeVal">每周四 20:00 - 21:00 (GMT+8)</dd>
+              </div>
+              <div>
+                <dt data-i18n="meetings.metaRepeat">重复规则</dt>
+                <dd data-i18n="mfcp.meetupRepeat">每周四重复</dd>
+              </div>
+              <div>
+                <dt data-i18n="linux.metaTopics">核心方向</dt>
+                <dd data-i18n="mfcp.scopeVal">真实开源项目实战复盘、底层架构剖析与上游贡献经验分享</dd>
+              </div>
+              <div>
+                <dt data-i18n="meetings.metaFormat">参会方式</dt>
+                <dd data-i18n="mfcp.meetupFormat">飞书交流群通知 · 线上公开会议</dd>
+              </div>
+              <div>
+                <dt data-i18n="mfcp.metaMaterials">会议资料</dt>
+                <dd>
+                  <a class="text-link" href="{{ links.bilibiliCollection }}" target="_blank" rel="noopener noreferrer" data-i18n="mfcp.watchCollection">查看 B 站往期回放合集 ↗</a>
+                </dd>
+              </div>
+            </dl>
+
+            <div class="meeting-actions">
+              <a class="btn btn-primary" href="{{ links.mfcpFeishu }}" target="_blank" rel="noopener noreferrer">
+                <span data-i18n="mfcp.ctaGroupShort">加入交流群</span>
+                <span class="btn-arrow" aria-hidden="true">↗</span>
+              </a>
+              <a class="btn btn-outline" href="{{ links.bilibiliCollection }}" target="_blank" rel="noopener noreferrer">
+                <span data-i18n="mfcp.ctaReplaysShort">B 站回放</span>
+                <span class="btn-arrow" aria-hidden="true">↗</span>
+              </a>
+              <button type="button" class="btn btn-outline" id="meetup-ics-btn">
+                <span data-i18n="mfcp.ctaIcsShort">下载 .ics</span>
+                <span class="btn-arrow" aria-hidden="true">↓</span>
+              </button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section band-stone" id="mfcp" aria-labelledby="mfcp-archive-title">
+      <div class="shell">
+        <div class="section-head-simple">
+          <h2 id="mfcp-archive-title" class="section-title" data-i18n="mfcp.archiveTitle">往期分享回放、博客与幻灯片</h2>
+        </div>
+
+        <ul class="meeting-replays" id="mfcp-replays">
+          {% for item in mfcpReplays %}
+          <li>
+            <time datetime="{{ item.date }}">{{ item.date }}</time>
+            <h3><a href="{{ item.videoUrl }}" target="_blank" rel="noopener noreferrer" data-i18n="{{ item.titleKey }}">{{ item.title }}</a></h3>
+            <div class="replay-links">
+              <a href="{{ item.videoUrl }}" target="_blank" rel="noopener noreferrer"><span data-i18n="replays.video">回放</span> · {{ item.duration }}</a>
+              {% if item.blogUrl %}<a href="{{ item.blogUrl }}" target="_blank" rel="noopener noreferrer" data-i18n="replays.blog">博客</a>{% endif %}
+              {% if item.slidesUrl %}<a href="{{ item.slidesUrl }}" target="_blank" rel="noopener noreferrer" data-i18n="replays.slides">幻灯片</a>{% endif %}
+            </div>
+          </li>
+          {% endfor %}
+        </ul>
+        <div class="replay-pages" id="replay-pages" hidden>
+          <button class="btn btn-outline" type="button" id="replay-prev" aria-controls="mfcp-replays" data-i18n="replays.prev">上一页</button>
+          <span id="replay-page" role="status"></span>
+          <button class="btn btn-outline" type="button" id="replay-next" aria-controls="mfcp-replays" data-i18n="replays.next">下一页</button>
+        </div>
+      </div>
+    </section>
+{% endblock %}
