@@ -1,78 +1,82 @@
-# MissionHub Open Source Community Website
+<div align="center">
 
-MissionHub 开源社区官方门户网站源码仓库，聚焦 Linux、Yocto Project 与 Zephyr 开源实践。站点采用 Markdown 内容源 + Nunjucks 模板静态构建，构建产物输出至 `dist/`，部署后的站点路径保持不变（`/website/`、`/website/meetings/...`、`/website/courses/`、`/website/news/...`、`/website/mascot/`）。
+<a href="https://missionhub-oss.github.io/website/">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/missionhub-oss/.github/main/profile/missionhub-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/missionhub-oss/.github/main/profile/missionhub-light.svg">
+    <img src="https://raw.githubusercontent.com/missionhub-oss/.github/main/profile/missionhub-light.svg" width="100%" alt="MissionHub 开源社区：汇聚开源力量，共建关键任务系统软件底座">
+  </picture>
+</a>
 
-## 本地开发与预览
+<p>
+  <a href="https://missionhub-oss.github.io/website/"><img src="https://img.shields.io/badge/Website-MissionHub-E00818?style=flat-square" alt="MissionHub 官网"></a>
+  <a href="https://missionhub-oss.github.io/mfcp/"><img src="https://img.shields.io/badge/Program-MFCP-141414?style=flat-square" alt="MFCP 开源人才培养计划"></a>
+  <a href="https://www.kernel.org/"><img src="https://img.shields.io/badge/Linux-315879?style=flat-square&amp;logo=linux&amp;logoColor=white" alt="Linux"></a>
+  <a href="https://www.yoctoproject.org/"><img src="https://img.shields.io/badge/Yocto%20Project-168681?style=flat-square" alt="Yocto Project"></a>
+  <a href="https://zephyrproject.org/"><img src="https://img.shields.io/badge/Zephyr-7A51C2?style=flat-square" alt="Zephyr"></a>
+</p>
 
-环境要求：Node.js >= 22。
+<p>
+  <a href="https://missionhub-oss.github.io/website/">官网首页</a> ·
+  <a href="https://missionhub-oss.github.io/website/meetings/">社区会议</a> ·
+  <a href="https://missionhub-oss.github.io/website/courses/">社区课程</a> ·
+  <a href="https://missionhub-oss.github.io/website/news/">社区新闻</a> ·
+  <a href="https://missionhub-oss.github.io/website/mascot/">官方吉祥物</a> ·
+  <a href="https://missionhub-oss.github.io/mfcp/">MFCP 计划</a>
+</p>
 
-```bash
-npm ci
-npm run preview
-```
+</div>
 
-默认在 `http://127.0.0.1:4173/website/` 启动本地预览服务。
+---
 
-常用命令：
+## 关于 MissionHub
 
-```bash
-npm run build        # 构建静态站点至 dist/
-npm run check        # 校验 Markdown、源码语法、构建产物与内部链接
-npm test             # 运行构建与同步脚本回归测试
-npm run sync:zephyr  # 同步 Zephyr Arch WG 会议纪要（输出 Markdown）
-```
+**MissionHub 开源社区**致力于汇聚开源力量，围绕 **Linux**、**Yocto Project** 与 **Zephyr** 三大上游方向开展工程协作，共建面向关键任务领域与 Physical AI 的混合关键性操作系统开源底座。
 
-## 目录结构
+我们连接底层系统开发者、高校开源社团、芯片与硬件生态伙伴，鼓励开发者直接参与国际上游开源项目的代码贡献、补丁评审与架构演进。
 
-- `site/`：前端模板、样式、脚本与站点静态数据
-  - `site/templates/`：Nunjucks 页面模板（`base.njk`、`home.njk`、`meetings-*.njk`、`courses.njk`、`news-*.njk`、`mascot.njk`）
-  - `site/styles/`：样式文件（`tokens.css`、`main.css`、`news.css`）
-  - `site/scripts/`：浏览器端交互脚本（`i18n.mjs`、`hero-field.mjs`、`mascot-buddy.mjs`、`main.mjs`）
-  - `site/data/site.mjs`：合作伙伴、课程、回放、吉祥物表情包及公共外链配置
-- `news/`：社区新闻 Markdown 源文件（`YYYY-MM-DD-<slug>.md`），规范见 [news/README.md](news/README.md)
-- `meetings/zephyr/`：Zephyr Arch WG 会议纪要 Markdown 源文件（`YYYY-MM-DD.md`），规范见 [meetings/zephyr/README.md](meetings/zephyr/README.md)
-- `assets/`：MissionHub Logo、合作伙伴徽标、新闻配图、飞书社群二维码、吉祥物表情包与宠物图集
-- `scripts/`：静态站点构建、校验、本地预览与自动化同步脚本
-  - `scripts/build.mjs`：将 Markdown 与 Nunjucks 模板构建至 `dist/`
-  - `scripts/check.mjs`：校验源码树无手写 HTML、JS 模块语法、Markdown front matter 与内部资源链接
-  - `scripts/preview.mjs`：构建并在 `/website/` 路径下提供本地预览服务
-  - `scripts/lib/news.mjs`、`scripts/lib/zephyr-digests.mjs`：新闻与会议纪要 Markdown 解析与校验模块
-  - `scripts/sync-zephyr-arch-wg.mjs`：优先解析 Zoom 录屏语音转写与聊天记录（并交叉参考官方 Google Docs 纪要与 GitHub PR 元数据），生成 `meetings/zephyr/YYYY-MM-DD.md`
-- `tests/`：构建流水线与同步脚本测试（`tests/build-site.test.mjs`、`tests/sync-zephyr-arch-wg.test.mjs`）
-- `.github/workflows/`：
-  - `ci.yml`：Pull Request 与主干分支自动执行测试、校验与构建
-  - `pages.yml`：主干分支变更时构建 `dist/` 并发布至 GitHub Pages
-  - `sync-zephyr-arch-wg.yml`：每周五定时汇总 Zephyr Arch WG 纪要为 Markdown 并发起 PR
-- `CONTRIBUTE.md`：原子化提交与 DCO 贡献规范
+## 核心技术方向
 
-## 新增内容说明
+| 方向 | 聚焦领域 | 上游社区 |
+| --- | --- | --- |
+| **Linux** | 设备驱动、ARM64 / RISC-V 平台适配、邮件列表补丁评审与回归验证 | [kernel.org](https://www.kernel.org/) |
+| **Yocto Project** | 嵌入式 Linux 发行版构建、配方与软件层维护、目标平台镜像验证 | [yoctoproject.org](https://www.yoctoproject.org/) |
+| **Zephyr** | 实时操作系统、板级与芯片支持、外设驱动、设备树与架构工作组跟进 | [zephyrproject.org](https://zephyrproject.org/) |
 
-所有新增新闻或会议纪要均以纯 Markdown 编写，仓库不提交构建生成的 HTML 文件：
+## 社区版块
 
-- 新增社区新闻：在 `news/` 下新增 `YYYY-MM-DD-<slug>.md`，配图放入 `assets/news/` 或 `assets/partners/`。
-- 新增 Zephyr 会议纪要：在 `meetings/zephyr/` 下新增 `YYYY-MM-DD.md`（或由机器人自动同步生成）。
-- 修改后执行 `npm test && npm run check` 验证，GitHub Pages 部署时会自动将 `dist/` 发布到线上。
+| 版块 | 内容概览 | 入口 |
+| --- | --- | --- |
+| **MFCP 开源人才培养计划** | 真实上游任务广场、导师带教、开源贡献指南与公开贡献者档案 | [missionhub-oss.github.io/mfcp](https://missionhub-oss.github.io/mfcp/) |
+| **社区开放会议** | MFCP Meetup 开源实践分享会、MFCP 进展答疑周会、Zephyr Arch WG 中文纪要与 Linux 上游交流 | [社区会议中心](https://missionhub-oss.github.io/website/meetings/) |
+| **社区公开课程** | QEMU、Zephyr RTOS、开源软件通识与 AI Agent 工程实战公开课程与回放 | [社区课程](https://missionhub-oss.github.io/website/courses/) |
+| **社区新闻** | 高校开源讲座、线下交流活动与生态伙伴加入动态 | [社区新闻](https://missionhub-oss.github.io/website/news/) |
+| **官方吉祥物** | MissionHub 娘官方形象设定与 Apache-2.0 开放的开发者表情包合集 | [官方吉祥物](https://missionhub-oss.github.io/website/mascot/) |
 
-## Zephyr Arch WG 会议纪要自动同步
+## 加入社群
 
-`.github/workflows/sync-zephyr-arch-wg.yml` 每周五北京时间 10:17（UTC 02:17）自动运行，也支持在 GitHub Actions 中手动触发（可指定 `dates`、`lookback_days`、`max_meetings`、`force` 与 `dry_run`）。每次同步会优先读取 Zoom 云端录屏的公开语音转写（Transcript）与会议室聊天记录（Chat），结合官方 Google Docs 纪要与 GitHub PR 信息生成 `meetings/zephyr/YYYY-MM-DD.md`，并自动提交包含核心结论摘要（TL;DR）的 Pull Request。
+欢迎通过飞书群或 QQ 区域交流群加入讨论，参与每周社区会议与上游开源协作：
 
-启用前需在仓库 **Settings -> Secrets and variables -> Actions** 完成配置：
+<div align="center">
 
-1. **Secrets**（任选其一）：配置 `DEEPSEEK_API_KEY`（或 `LLM_API_KEY` / `OPENAI_API_KEY`）。
-2. **Variables**（可选）：
-   - `LLM_API_BASE`：默认 `https://api.deepseek.com/v1`（支持任意 OpenAI 兼容接口）
-   - `LLM_MODEL`：默认 `deepseek-chat`
-3. **Workflow permissions**：开启 `Allow GitHub Actions to create and approve pull requests`。
+| [MissionHub 开源社区飞书总群 ↗](https://applink.feishu.cn/client/chat/chatter/add_by_link?link_token=d5cqd95c-407b-4c87-8bb0-fd7293fa0193) | [MFCP 开源人才培养计划飞书总群 ↗](https://applink.feishu.cn/client/chat/chatter/add_by_link?link_token=527me045-a711-4288-adf2-c3d677f04e4f) |
+| :---: | :---: |
+| <a href="https://applink.feishu.cn/client/chat/chatter/add_by_link?link_token=d5cqd95c-407b-4c87-8bb0-fd7293fa0193"><img src="assets/mfcp-feishu-group.png" width="180" alt="MissionHub 开源社区飞书总群二维码"></a> | <a href="https://applink.feishu.cn/client/chat/chatter/add_by_link?link_token=527me045-a711-4288-adf2-c3d677f04e4f"><img src="assets/mfcp-program-feishu-group.png" width="180" alt="MFCP 开源人才培养计划飞书总群二维码"></a> |
 
-本地调试与校验命令：
+<p>
+  <strong>QQ 区域交流群：</strong>
+  <a href="https://qm.qq.com/cgi-bin/qm/qr?k=DpS5erdc25CDHmeMSxemwEwOamfLgsrz&amp;jump_from=webapi&amp;authKey=arTIey5FWXOjObYDrJ8FkuXv52/ayr9y1vBY9cgYJDSACAUcsMVzrU2rVgBEz0X8">华中群 ↗</a> ·
+  <a href="https://qm.qq.com/cgi-bin/qm/qr?k=p383JbGseaJN-qWQGw4dKzHKdX5qCqI0&amp;jump_from=webapi&amp;authKey=NeNfolNH6fvygzs5mfVKJO/a0HYEXeFpgHVaaf8QXzhfIfEnRNvSEk+EeZdsCcvk">华南群 ↗</a> ·
+  <a href="https://qm.qq.com/cgi-bin/qm/qr?k=mg_2JkSrmyY6ln25R0dKMd-_ajJeOsoQ&amp;jump_from=webapi&amp;authKey=wqyDrb7cP/vRTHkRsJuTyilaxbNNqZU6O71IJaFs8H4dpgr6nJj9vsHyTNV6hGmW">华北群 ↗</a>
+</p>
 
-```bash
-npm test
-node scripts/sync-zephyr-arch-wg.mjs --verify
-node scripts/sync-zephyr-arch-wg.mjs --dry-run
-```
+</div>
 
-## 许可说明
+---
 
-网站代码采用 [MIT License](LICENSE)；`assets/mascot/` 中的 MissionHub 娘官方形象资源源自 [missionhub-oss/mascot](https://github.com/missionhub-oss/mascot)，遵循 Apache License 2.0，详见 [NOTICE](NOTICE)。
+<p align="center">
+  <a href="https://github.com/missionhub-oss">GitHub 组织</a> ·
+  <a href="CONTRIBUTE.md">参与贡献</a> ·
+  <a href="LICENSE">MIT License</a> ·
+  <a href="NOTICE">NOTICE</a>
+</p>
