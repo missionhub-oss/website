@@ -156,9 +156,9 @@ jobs:
             COMMIT_SUBJECT="meetings: sync weekly Zephyr Arch WG digests"
           fi
 
-          git commit -m "$COMMIT_SUBJECT" -m "Fetch recent Zephyr Architecture Working Group minutes from the
-          official Google Docs archive and update Markdown digest entries under
-          meetings/zephyr/.
+          git commit -m "$COMMIT_SUBJECT" -m "Fetch recent Zephyr Architecture Working Group Zoom recording
+          transcripts, in-meeting chat logs, and official minutes, and update
+          Markdown digest entries under meetings/zephyr/.
 
           Synced dates: ${DATES_CHANGED}
 
@@ -169,12 +169,11 @@ jobs:
           PR_BODY="$(cat <<'EOF'
           ## Summary
 
-          Automated weekly sync of Zephyr Architecture Working Group meeting digests (Markdown sources under `meetings/zephyr/*.md`).
-
+          Automated weekly sync of Zephyr Architecture Working Group meeting digests (parsed from Zoom cloud recording transcripts, chat logs, and official minutes into `meetings/zephyr/*.md`).
           EOF
           )"
           if [ -f "$SUMMARY_FILE" ]; then
-            PR_BODY="${PR_BODY}"$'\n'"$(cat "$SUMMARY_FILE")"
+            PR_BODY="${PR_BODY}"$'\n\n'"$(cat "$SUMMARY_FILE")"
           fi
           PR_BODY="${PR_BODY}"$'\n\n'"### Verification"$'\n'"- \`node scripts/sync-zephyr-arch-wg.mjs --verify\` passed."$'\n'"- \`npm test && npm run check && npm run build\` passed."
 

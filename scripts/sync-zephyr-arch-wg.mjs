@@ -14,6 +14,9 @@ export const ARCH_WG_DOCS_EXPORT_URL = `https://docs.google.com/document/d/${ARC
 const DEFAULT_LLM_API_BASE = 'https://api.deepseek.com/v1';
 const DEFAULT_LLM_MODEL = 'deepseek-chat';
 const MIN_SUBSTANTIVE_CHARS = 80;
+const MAX_TRANSCRIPT_CHARS = 65000;
+const ZOOM_USER_AGENT =
+  'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36';
 
 const MONTHS = new Map([
   ['january', 1],
@@ -64,7 +67,7 @@ export function normalizeInlineMarkdown(text) {
   });
 
   out = out.replace(
-    /(^|[\s（(「《、，。；：:！？!?\/])(@[A-Za-z0-9](?:[A-Za-z0-9-]{0,38}))(?=$|[\s）)」》、，。；：:！？.,!?\/])/g,
+    /(^|[\s（(「《、，。；：:！？!?\/])(@[A-Za-z0-9](?:[A-Za-z0-9-]{0,38}))(?=$|[\s（()）」》、，。；：:！？.,!?\/])/g,
     (_, prefix, handle) => `${prefix}\`${handle}\``,
   );
 
@@ -225,6 +228,7 @@ export function parseArchWgMinutes(rawText) {
       bodyText,
       rawBlock: blockLines.join('\n').trim(),
       hasSubstantiveNotes,
+      hasSyncableSource: hasSubstantiveNotes || Boolean(recordingUrl),
       session: getSessionMeta(current.isoDate),
     });
   }
@@ -269,8 +273,261 @@ async function fetchText(url, headers = {}, timeoutMs = 25000) {
   return resp.text();
 }
 
-export async function fetchGitHubContext(meeting, githubToken = '') {
-  const refs = extractGitHubRefs(meeting.rawBlock);
+function mergeCookiesFromResponse(resp, cookieJar) {
+  const setCookies =
+    typeof resp.headers.getSetCookie === 'function' ? resp.headers.getSetCookie() : [];
+  for (const raw of setCookies) {
+    const pair = raw.split(';', 1)[0];
+    const eq = pair.indexOf('=');
+    if (eq <= 0) continue;
+    const name = pair.slice(0, eq).trim();
+    const value = pair.slice(eq + 1).trim();
+    if (!value) cookieJar.delete(name);
+    else cookieJar.set(name, value);
+  }
+}
+
+function serializeCookies(cookieJar) {
+  return [...cookieJar.entries()].map(([k, v]) => `${k}=${v}`).join('; ');
+}
+
+function timestampToSeconds(ts) {
+  const m = /^(\d{1,2}):(\d{2}):(\d{2})/.exec(String(ts || '').trim());
+  if (!m) return 0;
+  return Number(m[1]) * 3600 + Number(m[2]) * 60 + Number(m[3]);
+}
+
+/**
+ * Parse a Zoom WebVTT transcript fallback into structured utterances.
+ */
+export function parseWebVtt(vttText) {
+  const normalized = String(vttText ?? '')
+    .replace(/^\uFEFF/, '')
+    .replace(/\r\n?/g, '\n');
+  const blocks = normalized.split(/\n{2,}/);
+  const utterances = [];
+
+  for (const block of blocks) {
+    const lines = block
+      .split('\n')
+      .map((l) => l.trim())
+      .filter(Boolean);
+    const timeIdx = lines.findIndex((l) => l.includes('-->'));
+    if (timeIdx === -1) continue;
+    const [startRaw, endRaw] = lines[timeIdx].split('-->').map((s) => s.trim());
+    const textLines = lines.slice(timeIdx + 1).join(' ').trim();
+    if (!textLines) continue;
+
+    const speakerMatch = /^([^:]{1,80}):\s+([\s\S]+)$/.exec(textLines);
+    utterances.push({
+      ts: startRaw || '',
+      end_ts: endRaw || '',
+      username: speakerMatch ? speakerMatch[1].trim() : 'Speaker',
+      text: speakerMatch ? speakerMatch[2].trim() : textLines,
+    });
+  }
+
+  return utterances;
+}
+
+/**
+ * Format Zoom transcript utterances and chat messages into a compact,
+ * speaker-merged, timestamped Markdown block suitable for LLM consumption.
+ */
+export function formatZoomTranscript(recordingData, maxChars = MAX_TRANSCRIPT_CHARS) {
+  const utterances = Array.isArray(recordingData?.utterances) ? recordingData.utterances : [];
+  const chatMessages = Array.isArray(recordingData?.chatMessages) ? recordingData.chatMessages : [];
+
+  const mergedTurns = [];
+  for (const u of utterances) {
+    const text = String(u?.text ?? '').trim();
+    if (!text) continue;
+    const speaker = String(u?.username ?? 'Unknown').trim() || 'Unknown';
+    const ts = String(u?.ts ?? '').split('.')[0];
+    const sec = timestampToSeconds(ts);
+
+    const prev = mergedTurns[mergedTurns.length - 1];
+    if (prev && prev.speaker === speaker && sec - prev.lastSec <= 45) {
+      prev.parts.push(text);
+      prev.lastSec = sec;
+    } else {
+      mergedTurns.push({ speaker, startTs: ts, lastSec: sec, parts: [text] });
+    }
+  }
+
+  const headerLines = [];
+  if (recordingData?.topic) headerLines.push(`- 录屏标题：${recordingData.topic}`);
+  if (recordingData?.startTime) headerLines.push(`- 录制开始时间：${recordingData.startTime}`);
+  if (recordingData?.durationSec) {
+    const mins = Math.round(recordingData.durationSec / 60);
+    headerLines.push(
+      `- 录屏总时长：约 ${mins} 分钟（共 ${utterances.length} 条语音片段，${chatMessages.length} 条聊天记录）`,
+    );
+  }
+
+  const chatSection = chatMessages.length
+    ? [
+        '### 会议室聊天记录（Zoom Chat）',
+        ...chatMessages.map(
+          (c) =>
+            `- [${c.time || ''}] ${c.sender || 'Unknown'}: ${String(c.content || '').replace(/\s+/g, ' ').trim()}`,
+        ),
+        '',
+      ].join('\n')
+    : '';
+
+  const transcriptLines = mergedTurns.map(
+    (t) => `[${t.startTs}] ${t.speaker}: ${t.parts.join(' ')}`,
+  );
+  let transcriptBody = transcriptLines.join('\n');
+
+  if (transcriptBody.length > maxChars) {
+    const headLen = Math.floor(maxChars * 0.65);
+    const tailLen = maxChars - headLen - 80;
+    transcriptBody = `${transcriptBody.slice(0, headLen)}\n\n[... 中间部分过长已截断 ...]\n\n${transcriptBody.slice(-tailLen)}`;
+  }
+
+  const sections = [];
+  if (headerLines.length) sections.push(headerLines.join('\n'));
+  if (chatSection) sections.push(chatSection);
+  if (transcriptBody) {
+    sections.push(`### 完整语音转写（按发言人与时间戳归并）\n${transcriptBody}`);
+  }
+
+  return sections.join('\n\n').trim();
+}
+
+/**
+ * Fetch public Zoom cloud recording transcript and in-meeting chat log
+ * directly from a Zoom share URL (https://zoom.us/rec/share/...).
+ */
+export async function fetchZoomRecordingTranscript(recordingUrl) {
+  const safeUrl = sanitizeHttpUrl(recordingUrl);
+  if (!safeUrl || !/zoom\.us\/rec\//i.test(safeUrl)) {
+    return null;
+  }
+
+  const cookieJar = new Map();
+  const baseHeaders = {
+    'User-Agent': ZOOM_USER_AGENT,
+    'Accept-Language': 'en-US,en;q=0.9',
+  };
+
+  const shareResp = await fetch(safeUrl, {
+    headers: baseHeaders,
+    redirect: 'follow',
+    signal: AbortSignal.timeout(30000),
+  });
+  mergeCookiesFromResponse(shareResp, cookieJar);
+  if (!shareResp.ok) {
+    throw new Error(`Zoom share page HTTP ${shareResp.status}`);
+  }
+  const shareHtml = await shareResp.text();
+
+  let fileId = '';
+  let playReferer = safeUrl;
+  const playPathMatch = /\/rec\/play\/([^?&#"' ]+)/.exec(shareResp.url);
+  if (playPathMatch) {
+    fileId = playPathMatch[1];
+    playReferer = shareResp.url;
+  } else {
+    const meetingIdMatch = /meetingId\s*:\s*'([^']+)'/.exec(shareHtml);
+    if (!meetingIdMatch) {
+      throw new Error(
+        'Zoom share page did not expose recording meetingId (may require login or passcode)',
+      );
+    }
+    const meetingId = meetingIdMatch[1];
+
+    const shareInfoUrl = `https://zoom.us/nws/recording/1.0/play/share-info/${encodeURIComponent(meetingId)}?canPlayFromShare=true`;
+    const shareInfoResp = await fetch(shareInfoUrl, {
+      headers: {
+        ...baseHeaders,
+        Accept: 'application/json',
+        Referer: safeUrl,
+        Cookie: serializeCookies(cookieJar),
+      },
+      signal: AbortSignal.timeout(25000),
+    });
+    mergeCookiesFromResponse(shareInfoResp, cookieJar);
+    if (!shareInfoResp.ok) {
+      throw new Error(`Zoom share-info HTTP ${shareInfoResp.status}`);
+    }
+    const shareInfo = await shareInfoResp.json();
+    const redirectUrl = shareInfo?.result?.redirectUrl;
+    if (!shareInfo?.status || !redirectUrl) {
+      throw new Error(`Zoom share-info failed: ${shareInfo?.errorMessage || 'missing redirectUrl'}`);
+    }
+    fileId = redirectUrl.replace(/^\/rec\/play\//, '').split('?')[0];
+    playReferer = `https://zoom.us${redirectUrl}`;
+  }
+
+  const playInfoUrl = `https://zoom.us/nws/recording/1.0/play/info/${encodeURIComponent(fileId)}?canPlayFromShare=true&from=share_recording_detail&continueMode=true&componentName=rec-play`;
+  const playInfoResp = await fetch(playInfoUrl, {
+    headers: {
+      ...baseHeaders,
+      Accept: 'application/json',
+      Referer: playReferer,
+      Cookie: serializeCookies(cookieJar),
+    },
+    signal: AbortSignal.timeout(30000),
+  });
+  mergeCookiesFromResponse(playInfoResp, cookieJar);
+  if (!playInfoResp.ok) {
+    throw new Error(`Zoom play/info HTTP ${playInfoResp.status}`);
+  }
+  const playInfo = await playInfoResp.json();
+  if (!playInfo?.status || !playInfo?.result) {
+    throw new Error(`Zoom play/info failed: ${playInfo?.errorMessage || 'empty result'}`);
+  }
+
+  const res = playInfo.result;
+  let utterances = Array.isArray(res.transcriptList) ? res.transcriptList : [];
+
+  if (!utterances.length && res.transcriptUrl) {
+    const vttUrl = res.transcriptUrl.startsWith('http')
+      ? res.transcriptUrl
+      : `https://zoom.us${res.transcriptUrl}`;
+    const vttResp = await fetch(vttUrl, {
+      headers: {
+        ...baseHeaders,
+        Referer: playReferer,
+        Cookie: serializeCookies(cookieJar),
+      },
+      signal: AbortSignal.timeout(25000),
+    });
+    if (vttResp.ok) {
+      utterances = parseWebVtt(await vttResp.text());
+    }
+  }
+
+  const chatMessages = (Array.isArray(res.xmppList) ? res.xmppList : [])
+    .filter((c) => c && !c.deleted && String(c.content || '').trim())
+    .map((c) => ({
+      time: String(c.timeFromMeetingStart || '').trim(),
+      sender: String(c.senderName || 'Unknown').trim(),
+      content: String(c.content || '').trim(),
+    }));
+
+  const data = {
+    topic: String(res.meet?.topic || '').trim(),
+    startTime: String(res.meet?.meetingStartTimeStr || '').trim(),
+    durationSec: Number(res.duration || 0),
+    utteranceCount: utterances.length,
+    chatCount: chatMessages.length,
+    utterances,
+    chatMessages,
+    screenShareRanges: Array.isArray(res.vttRanges?.share) ? res.vttRanges.share : [],
+  };
+
+  return {
+    ...data,
+    formattedText: formatZoomTranscript(data),
+  };
+}
+
+export async function fetchGitHubContext(meeting, githubToken = '', extraText = '') {
+  const refs = extractGitHubRefs(`${meeting.rawBlock}\n${extraText}`);
   if (!refs.length) return [];
 
   const headers = {
@@ -307,16 +564,19 @@ export async function fetchGitHubContext(meeting, githubToken = '') {
   return results;
 }
 
-function buildLlmPrompts(meeting, ghContext) {
+function buildLlmPrompts(meeting, ghContext, zoomData = null) {
+  const hasZoom = Boolean(zoomData && zoomData.utteranceCount > 0 && zoomData.formattedText);
+
   const systemPrompt = [
-    '你是 MissionHub 开源社区的技术编辑，负责将 Zephyr Project 上游 Architecture Working Group（Arch WG）的英文原始会议纪要整理为高质量、客观准确、工程化的中文会议整理，同时提供英文列表页标题与中英文检索关键词。',
+    '你是 MissionHub 开源社区的技术编辑，负责将 Zephyr Project 上游 Architecture Working Group（Arch WG）的会议录音录屏转写、会议室聊天记录与官方英文纪要整理为高质量、深入详实、工程化的中文会议整理，同时提供英文列表页标题与中英文检索关键词。',
     '',
     '严格要求：',
     '1. 只输出一个合法的 JSON 对象，不要包含 Markdown 代码块围栏或任何额外解释文本。',
-    '2. 忠实于原始会议纪要与 GitHub PR/Issue 元数据，绝不编造未提及的投票结果、人名、PR 编号或结论。',
-    '3. 不要在 JSON 字段值中写入原始 HTML 标签（如 <strong>、<a>、<ul>）；如需行内代码请使用反引号 `code`，如需外链请使用 Markdown 语法 [文字](https://...)，人物统一保留 @handle 形式。',
-    '4. 中文表述采用专业嵌入式/RTOS 工程术语（如设备树、驱动维护者、技术升级仲裁、表决/投票、法定人数、弃权、返回码、抽象层等），风格与 MissionHub Zephyr 会议纪要保持一致。',
-    '5. 如果会议包含投票结果，必须清晰列出法定人数（Quorum）、赞成/反对/弃权票数、每位投票成员的表决态度及最终是否通过。',
+    '2. 优先依据 Zoom 录屏完整语音转写与会议室聊天记录（第一手实录）深入提炼技术演示内容、架构分层、争论焦点、投票过程与具体发言人观点，并结合官方英文纪要和 GitHub PR/Issue 元数据交叉校对专有名词、GitHub `@handle` 与 PR/Issue 编号。',
+    '3. 自动纠正语音转写（ASR）中的常见专有名词谐音误差（例如 Atmel/Admiral、I2C/ISQC、SMBus/SMS、Abstain/Epstein、Linumiz/LenMS、PMBus/PMBAS 等），绝不编造未提及的票数、人名、PR 编号或结论。',
+    '4. 不要在 JSON 字段值中写入原始 HTML 标签（如 <strong>、<a>、<ul>）；如需行内代码请使用反引号 `code`，如需外链请使用 Markdown 语法 [文字](https://...)，人物优先使用 GitHub `@handle`（无明确 handle 时写全名或全名加公司）。',
+    '5. 中文表述采用专业嵌入式/RTOS 工程术语，对于关键技术演示、投票和核心交锋，建议在适当位置保留录屏时间戳（如 `00:48:30`）方便读者回看。',
+    '6. 如果会议包含投票结果，必须清晰列出法定人数（Quorum）、赞成/反对/弃权票数、每位投票成员的表决态度与理由（如提及）、以及最终是否通过与后续治理边界。',
   ].join('\n');
 
   const ghBlock = ghContext.length
@@ -326,21 +586,33 @@ function buildLlmPrompts(meeting, ghContext) {
             `- ${item.repo} ${item.kind} #${item.number} (${item.state}, ${item.author}): ${item.title} — ${item.url}`,
         )
         .join('\n')
-    : '（无额外 GitHub 元数据，请直接依据原始纪要中的链接与编号整理）';
+    : '（无额外 GitHub 元数据，请直接依据会议实录与纪要中的链接与编号整理）';
 
-  const userPrompt = `请整理以下 Zephyr Architecture Working Group 会议纪要并输出 JSON：
+  const zoomBlock = hasZoom
+    ? zoomData.formattedText
+    : '（本场次未能获取 Zoom 录屏语音转写，请仅依据官方英文纪要与 GitHub 元数据整理）';
+
+  const docsBlock = meeting.bodyText
+    ? meeting.bodyText
+    : '（本场次 Google Docs 暂无文字纪要，请完全基于 Zoom 录屏语音转写与聊天记录整理）';
+
+  const userPrompt = `请整理以下 Zephyr Architecture Working Group 会议实录并输出 JSON：
 
 ## 会议基本信息
 - 日期：${meeting.date}（${meeting.session.dateZh}，${meeting.session.weekdayZh}，${meeting.session.sessionLabelZh}）
 - 会议时间：${meeting.session.timeSlotZh}
 - 官方议程：${meeting.agendaUrl || '无'}
 - 会议录屏：${meeting.recordingUrl || '无'}
+- 主数据源：${hasZoom ? 'Zoom 录屏语音转写 + 会议室聊天记录（交叉参考 Google Docs 纪要与 GitHub PR）' : 'Google Docs 官方英文纪要 + GitHub PR'}
 
 ## 关联 GitHub PR / Issue 元数据
 ${ghBlock}
 
-## 官方英文原始纪要
-${meeting.bodyText}
+## Zoom 录屏语音转写与会议室聊天记录（第一手实录）
+${zoomBlock}
+
+## 官方英文文字纪要（参考校对）
+${docsBlock}
 
 ## 要求输出的 JSON 结构
 {
@@ -435,14 +707,14 @@ export function validateDigestSchema(digest, expectedDate) {
   };
 }
 
-export async function generateDigestWithLlm(meeting, ghContext, llmConfig) {
+export async function generateDigestWithLlm(meeting, ghContext, llmConfig, zoomData = null) {
   const { apiBase, apiKey, model } = llmConfig;
   if (!apiKey) {
     throw new Error('Missing LLM API key (set LLM_API_KEY, DEEPSEEK_API_KEY, or OPENAI_API_KEY)');
   }
 
   const endpoint = `${apiBase.replace(/\/+$/, '')}/chat/completions`;
-  const { systemPrompt, userPrompt } = buildLlmPrompts(meeting, ghContext);
+  const { systemPrompt, userPrompt } = buildLlmPrompts(meeting, ghContext, zoomData);
 
   const requestBody = {
     model,
@@ -634,6 +906,8 @@ function parseArgs(argv) {
     dryRun: false,
     verify: false,
     skipGithub: false,
+    skipZoom: false,
+    requireZoom: false,
     fromJson: '',
     minutesFile: '',
     summaryOutput: '',
@@ -653,6 +927,8 @@ function parseArgs(argv) {
     else if (arg === '--dry-run') opts.dryRun = true;
     else if (arg === '--verify') opts.verify = true;
     else if (arg === '--skip-github') opts.skipGithub = true;
+    else if (arg === '--skip-zoom') opts.skipZoom = true;
+    else if (arg === '--require-zoom') opts.requireZoom = true;
     else if (arg === '--from-json') opts.fromJson = path.resolve(argv[++i]);
     else if (arg === '--minutes-file') opts.minutesFile = path.resolve(argv[++i]);
     else if (arg === '--summary-output') opts.summaryOutput = path.resolve(argv[++i]);
@@ -669,6 +945,8 @@ Options:
   --from-json <path>       Render from a structured JSON digest (object or array) without calling LLM
   --minutes-file <path>    Read raw Google Docs plain text from a local file
   --skip-github            Skip GitHub PR/Issue metadata enrichment
+  --skip-zoom              Skip fetching Zoom cloud recording transcripts and chat logs
+  --require-zoom           Fail if a meeting's Zoom recording transcript cannot be fetched
   --verify                 Validate all meetings/zephyr/*.md Markdown digests
   --summary-output <path>  Write Markdown summary of synced meetings to <path>
 `);
@@ -737,7 +1015,7 @@ async function runCli(argv) {
     });
   } else {
     candidates = allMeetings
-      .filter((m) => m.hasSubstantiveNotes)
+      .filter((m) => m.hasSyncableSource)
       .filter((m) => isWithinLookback(m.date, opts.lookbackDays))
       .filter((m) => opts.force || !existingDates.has(m.date))
       .slice(0, opts.maxMeetings);
@@ -778,17 +1056,59 @@ async function runCli(argv) {
   for (const meeting of candidates) {
     console.log(`Syncing ${meeting.date} (${meeting.session.sessionLabelZh})...`);
     let digest;
+    let zoomData = null;
+
     if (prebuiltByDate?.has(meeting.date)) {
       digest = prebuiltByDate.get(meeting.date);
     } else {
-      const ghContext = opts.skipGithub ? [] : await fetchGitHubContext(meeting, githubToken);
-      digest = await generateDigestWithLlm(meeting, ghContext, llmConfig);
+      if (!opts.skipZoom && meeting.recordingUrl) {
+        try {
+          zoomData = await fetchZoomRecordingTranscript(meeting.recordingUrl);
+          if (zoomData?.utteranceCount) {
+            console.log(
+              `  Fetched Zoom recording transcript: ${zoomData.utteranceCount} utterances, ${zoomData.chatCount} chat messages.`,
+            );
+          } else {
+            console.warn(`  Zoom recording ${meeting.date} returned 0 transcript utterances.`);
+          }
+        } catch (err) {
+          if (opts.requireZoom) throw err;
+          console.warn(
+            `  Warning: failed to fetch Zoom recording for ${meeting.date}: ${err.message}`,
+          );
+        }
+      }
+
+      if (!zoomData?.utteranceCount && !meeting.hasSubstantiveNotes) {
+        console.warn(
+          `  Skipping ${meeting.date}: neither Zoom transcript nor written minutes are available yet.`,
+        );
+        continue;
+      }
+
+      const extraChatText = (zoomData?.chatMessages || []).map((c) => c.content).join('\n');
+      const ghContext = opts.skipGithub
+        ? []
+        : await fetchGitHubContext(meeting, githubToken, extraChatText);
+      digest = await generateDigestWithLlm(meeting, ghContext, llmConfig, zoomData);
     }
 
     const mdContent = renderDigestMarkdownFile(digest, meeting);
     const outPath = path.join(opts.repoRoot, 'meetings', 'zephyr', `${meeting.date}.md`);
     await fs.writeFile(outPath, mdContent, 'utf8');
-    synced.push({ meeting, digest });
+    synced.push({ meeting, digest, zoomData });
+  }
+
+  if (!synced.length) {
+    console.log('No meetings had ready transcripts or minutes to publish.');
+    if (opts.summaryOutput) {
+      await fs.writeFile(
+        opts.summaryOutput,
+        'No Zephyr Arch WG meetings had ready Zoom transcripts or minutes to publish.\n',
+        'utf8',
+      );
+    }
+    return;
   }
 
   const verifyReport = verifyDigests(opts.repoRoot);
@@ -799,14 +1119,25 @@ async function runCli(argv) {
   const summaryLines = [
     '### Synced Zephyr Architecture WG Meetings',
     '',
-    ...synced.map(({ meeting, digest }) => {
+    ...synced.flatMap(({ meeting, digest, zoomData }) => {
       const links = [
         meeting.agendaUrl ? `[Agenda](${meeting.agendaUrl})` : null,
         meeting.recordingUrl ? `[Zoom Recording](${meeting.recordingUrl})` : null,
       ]
         .filter(Boolean)
         .join(' · ');
-      return `- **${meeting.date}（${meeting.session.sessionLabelZh}）**：${digest.title_zh}${links ? `（${links}）` : ''}`;
+      const sourceNote = zoomData?.utteranceCount
+        ? `（数据源：Zoom 录屏语音转写 ${zoomData.utteranceCount} 条 + 聊天 ${zoomData.chatCount} 条）`
+        : '';
+      const tldrBullets = (digest.tldr || []).map((item) => {
+        const lead = typeof item === 'string' ? '' : String(item.lead ?? '').trim();
+        const body = typeof item === 'string' ? item : String(item.body ?? '').trim();
+        return lead ? `  - **${lead}**：${body}` : `  - ${body}`;
+      });
+      return [
+        `- **${meeting.date}（${meeting.session.sessionLabelZh}）**：${digest.title_zh}${links ? `（${links}）` : ''}${sourceNote}`,
+        ...tldrBullets,
+      ];
     }),
     '',
   ];
