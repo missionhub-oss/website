@@ -281,6 +281,7 @@ export const COPY = {
   },
   'join.btnOrg': { zh: '访问 GitHub', en: 'View GitHub' },
   'join.btnFeishu': { zh: '加入飞书总群', en: 'Join Feishu Main Group' },
+  'join.btnDiscord': { zh: '加入 Discord 群', en: 'Join Discord' },
   'join.cardTitle': { zh: 'MissionHub 开源社区', en: 'MissionHub Community' },
   'join.communityDesc': { zh: '社区飞书总群', en: 'Community Feishu Group' },
   'join.communityQrAria': { zh: '加入 MissionHub 开源社区飞书总群', en: 'Join MissionHub Feishu Main Group' },
@@ -294,6 +295,8 @@ export const COPY = {
   'join.qqCentral': { zh: '华中群', en: 'Central China' },
   'join.qqSouth': { zh: '华南群', en: 'South China' },
   'join.qqNorth': { zh: '华北群', en: 'North China' },
+  'join.discordTitle': { zh: 'Discord 社区', en: 'Discord Community' },
+  'join.discordJoin': { zh: '加入 Discord 群', en: 'Join Discord' },
 
   'footer.tagline': {
     zh: '聚焦 Linux、Yocto 与 Zephyr，共建关键任务开源底座。',
@@ -309,6 +312,7 @@ export const COPY = {
   'footer.mascot': { zh: '官方吉祥物', en: 'Mascot' },
   'footer.website': { zh: '官网源码', en: 'Website' },
   'footer.feishu': { zh: '飞书总群', en: 'Feishu Main Group' },
+  'footer.discord': { zh: 'Discord 群', en: 'Discord' },
   'footer.qqCentral': { zh: 'QQ 华中群', en: 'QQ · Central China' },
   'footer.qqSouth': { zh: 'QQ 华南群', en: 'QQ · South China' },
   'footer.qqNorth': { zh: 'QQ 华北群', en: 'QQ · North China' },

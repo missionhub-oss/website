@@ -55,7 +55,7 @@
 
 ## 加入社群
 
-欢迎通过飞书群或 QQ 区域交流群加入讨论，参与每周社区会议与上游开源协作：
+欢迎通过飞书群、QQ 区域交流群或 Discord 加入讨论，参与每周社区会议与上游开源协作：
 
 <div align="center">
 
@@ -68,6 +68,11 @@
   <a href="https://qm.qq.com/cgi-bin/qm/qr?k=DpS5erdc25CDHmeMSxemwEwOamfLgsrz&amp;jump_from=webapi&amp;authKey=arTIey5FWXOjObYDrJ8FkuXv52/ayr9y1vBY9cgYJDSACAUcsMVzrU2rVgBEz0X8">华中群 ↗</a> ·
   <a href="https://qm.qq.com/cgi-bin/qm/qr?k=p383JbGseaJN-qWQGw4dKzHKdX5qCqI0&amp;jump_from=webapi&amp;authKey=NeNfolNH6fvygzs5mfVKJO/a0HYEXeFpgHVaaf8QXzhfIfEnRNvSEk+EeZdsCcvk">华南群 ↗</a> ·
   <a href="https://qm.qq.com/cgi-bin/qm/qr?k=mg_2JkSrmyY6ln25R0dKMd-_ajJeOsoQ&amp;jump_from=webapi&amp;authKey=wqyDrb7cP/vRTHkRsJuTyilaxbNNqZU6O71IJaFs8H4dpgr6nJj9vsHyTNV6hGmW">华北群 ↗</a>
+</p>
+
+<p>
+  <strong>Discord 社区：</strong>
+  <a href="https://discord.gg/xVs3eKXfKc">加入 MissionHub Discord ↗</a>
 </p>
 
 </div>
