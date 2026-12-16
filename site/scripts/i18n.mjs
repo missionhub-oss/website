@@ -273,6 +273,7 @@ export const COPY = {
   'partners.asterinas': { zh: '星绽', en: 'Asterinas' },
   'partners.sipeed': { zh: '矽速科技', en: 'Sipeed' },
   'partners.whulug': { zh: '武汉大学珞珈极客协会', en: 'WHULUG' },
+  'partners.fdu': { zh: '复旦大学开放原子开源社团', en: 'FDU OpenAtom Open Source Club' },
 
   'join.title': { zh: '加入 MissionHub，一起参与开源共建', en: 'Join MissionHub and build in the open' },
   'join.body': {

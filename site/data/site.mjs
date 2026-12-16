@@ -47,6 +47,7 @@ export const PARTNERS = [
   {slug: 'asterinas', href: 'https://asterinas.github.io/', logo: 'assets/partners/asterinas.svg', width: 430, height: 112, i18n: 'partners.asterinas', name: '星绽'},
   {slug: 'sipeed', href: 'https://sipeed.com/', logo: 'assets/partners/sipeed.svg', width: 3000, height: 538, i18n: 'partners.sipeed', name: '矽速科技'},
   {slug: 'whulug', href: 'https://whulug.github.io/whulug-website/', logo: 'assets/partners/whulug.png', width: 399, height: 400, i18n: 'partners.whulug', name: '武汉大学珞珈极客协会'},
+  {slug: 'fdu', href: 'https://github.com/FudanOpenSourceClub', logo: 'assets/partners/fdu-openatom.png', width: 400, height: 400, i18n: 'partners.fdu', name: '复旦大学开放原子开源社团'},
 ];
 
 export const COURSES = [
