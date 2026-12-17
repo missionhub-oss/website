@@ -18,6 +18,7 @@ import {
   PARTNERS,
   SITE_URL,
 } from '../site/data/site.mjs';
+import { COPY } from '../site/scripts/i18n.mjs';
 import { loadNewsArticles } from './lib/news.mjs';
 import { loadZephyrDigests } from './lib/zephyr-digests.mjs';
 
@@ -93,17 +94,40 @@ export function buildSite({ repoRoot = REPO_ROOT, outDir = path.join(repoRoot, '
   });
 
   // 2. Courses page: /website/courses/
-  const courseSections = COURSE_CATEGORIES.map(category => ({
-    ...category,
-    items: COURSES.filter(course => course.category === category.id),
-  })).filter(section => section.items.length > 0);
-  const tagCounts = new Map();
-  for (const course of COURSES) {
-    for (const tag of course.tags || []) {
-      tagCounts.set(tag, (tagCounts.get(tag) || 0) + 1);
-    }
-  }
-  const courseTags = [...tagCounts.entries()].map(([name, count]) => ({name, count}));
+  const courseSections = COURSE_CATEGORIES.map(category => {
+    const catTitleEntry = COPY[category.titleKey];
+    const catDescEntry = COPY[category.descKey];
+    const items = COURSES.filter(course => course.category === category.id).map(course => {
+      const titleEntry = COPY[course.titleKey];
+      const metaEntry = COPY[course.metaKey];
+      const badgeEntry = course.badgeKey ? COPY[course.badgeKey] : null;
+      const searchParts = [
+        course.title,
+        titleEntry?.zh,
+        titleEntry?.en,
+        course.meta,
+        metaEntry?.zh,
+        metaEntry?.en,
+        course.badge,
+        badgeEntry?.zh,
+        badgeEntry?.en,
+        category.title,
+        catTitleEntry?.zh,
+        catTitleEntry?.en,
+        catDescEntry?.zh,
+        catDescEntry?.en,
+        ...(course.tags || []),
+      ];
+      return {
+        ...course,
+        searchText: searchParts.filter(Boolean).join(' ').toLowerCase(),
+      };
+    });
+    return {
+      ...category,
+      items,
+    };
+  }).filter(section => section.items.length > 0);
   const replayTopics = [...new Set(COURSE_REPLAYS.map(item => item.topic).filter(Boolean))];
 
   renderPage('courses.njk', 'courses/index.html', {
@@ -112,13 +136,12 @@ export function buildSite({ repoRoot = REPO_ROOT, outDir = path.join(repoRoot, '
     dataPage: 'courses',
     pageTitle: '社区课程｜MissionHub 开源社区',
     pageDescription:
-      'MissionHub 开源社区精选课程：QEMU、Zephyr RTOS、开源软件通识、Humanize Agent 工作流与 DeepSeek Harness 实战系列。',
+      'MissionHub 开源社区精选课程：Zephyr RTOS、Yocto Project、ELISA 功能安全、QEMU、开源软件通识与 Agent 实践系列。',
     pageUrl: `${SITE_URL}courses/`,
     ogImage: `${SITE_URL}assets/missionhub-logo-web.png`,
     bilibiliSpaceUrl: BILIBILI_SPACE_URL,
     courses: COURSES,
     courseSections,
-    courseTags,
     courseReplays: COURSE_REPLAYS,
     replayTopics,
   });

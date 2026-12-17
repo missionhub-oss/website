@@ -12,7 +12,35 @@
             <a class="courses-bilibili-btn" href="{{ bilibiliSpaceUrl }}" target="_blank" rel="noopener noreferrer" data-i18n="courses.bilibiliSpace">MissionHub B 站主页 ↗</a>
           </div>
 
-          <div class="courses-filter-bar" id="courses-filter-bar" role="region" aria-label="课程分类与标签筛选">
+          <div class="courses-filter-bar" id="courses-filter-bar" role="region" aria-label="课程搜索与分类筛选" data-i18n-aria-label="courses.filterAria">
+            <div class="courses-search-row">
+              <div class="courses-search-wrap">
+                <svg class="courses-search-icon" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true">
+                  <path fill="currentColor" d="M8.75 3a5.75 5.75 0 1 0 3.57 10.26l3.71 3.71a.75.75 0 1 0 1.06-1.06l-3.71-3.71A5.75 5.75 0 0 0 8.75 3m-4.25 5.75a4.25 4.25 0 1 1 8.5 0 4.25 4.25 0 0 1-8.5 0"/>
+                </svg>
+                <input
+                  type="search"
+                  id="courses-search"
+                  class="courses-search-input"
+                  placeholder="搜索课程名称、技术方向或关键词（如 Zephyr、Yocto、ELISA、QEMU）…"
+                  aria-label="搜索课程"
+                  data-i18n-placeholder="courses.searchPlaceholder"
+                  data-i18n-aria-label="courses.searchAria"
+                  autocomplete="off"
+                  spellcheck="false"
+                >
+                <button
+                  type="button"
+                  id="courses-search-clear"
+                  class="courses-search-clear"
+                  aria-label="清空搜索"
+                  data-i18n-aria-label="courses.searchClear"
+                  hidden
+                >×</button>
+              </div>
+              <button type="button" class="course-filter-reset" id="courses-filter-reset" hidden data-i18n="courses.resetFilter">重置筛选</button>
+            </div>
+
             <div class="courses-filter-row">
               <span class="courses-filter-label" data-i18n="courses.filterCategory">分类分区</span>
               <div class="courses-cat-tabs" role="tablist">
@@ -26,20 +54,6 @@
                   <span class="course-chip-count">{{ section.items.length }}</span>
                 </button>
                 {% endfor %}
-              </div>
-            </div>
-
-            <div class="courses-filter-row">
-              <span class="courses-filter-label" data-i18n="courses.filterTag">技术标签</span>
-              <div class="courses-tag-row">
-                <button type="button" class="course-tag-chip is-active" data-course-tag="all" aria-pressed="true" data-i18n="courses.allTags">全部标签</button>
-                {% for tag in courseTags %}
-                <button type="button" class="course-tag-chip" data-course-tag="{{ tag.name }}" aria-pressed="false">
-                  <span>{{ tag.name }}</span>
-                  <span class="course-chip-count">{{ tag.count }}</span>
-                </button>
-                {% endfor %}
-                <button type="button" class="course-filter-reset" id="courses-filter-reset" hidden data-i18n="courses.resetFilter">重置筛选</button>
               </div>
             </div>
           </div>
@@ -63,6 +77,7 @@
                 data-course-card
                 data-category="{{ course.category }}"
                 data-tags="{{ course.tags | join(',') }}"
+                data-search="{{ course.searchText }}"
               >
                 <a class="course-cover" href="{{ course.href }}" target="_blank" rel="noopener noreferrer">
                   <img src="{{ root }}{{ course.cover }}" width="720" height="405" alt="{{ course.alt }}" loading="lazy" decoding="async">
@@ -104,7 +119,7 @@
         </div>
 
         <div class="course-empty" id="courses-empty" hidden>
-          <p data-i18n="courses.emptyHint">当前分类与标签组合下暂无课程，点击下方按钮可查看全部课程。</p>
+          <p data-i18n="courses.emptyHint">未找到匹配的课程，可尝试更换关键词或重置筛选查看全部课程。</p>
           <button type="button" class="course-empty-btn" id="courses-empty-reset" data-i18n="courses.resetFilter">重置筛选</button>
         </div>
       </div>

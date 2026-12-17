@@ -1,9 +1,9 @@
 // SPDX-FileCopyrightText: Copyright (c) 2026 MissionHub Open Source Community
 // SPDX-License-Identifier: MIT
 
-import { COPY, META } from './i18n.mjs?v=20261212a';
-import { initHeroField } from './hero-field.mjs?v=20261212a';
-import { initMascotPet } from './mascot-buddy.mjs?v=20261212a';
+import { COPY, META } from './i18n.mjs?v=20261217a';
+import { initHeroField } from './hero-field.mjs?v=20261217a';
+import { initMascotPet } from './mascot-buddy.mjs?v=20261217a';
 
 const root = document.documentElement;
 root.classList.add('js');
@@ -37,7 +37,7 @@ function applyLanguage(next) {
     }
   });
 
-  for (const attr of ['aria-label', 'alt']) {
+  for (const attr of ['aria-label', 'alt', 'placeholder']) {
     document.querySelectorAll(`[data-i18n-${attr}]`).forEach(el => {
       const key = el.getAttribute(`data-i18n-${attr}`);
       const entry = COPY[key];
@@ -511,11 +511,12 @@ if (replayPages) {
   }
 }
 
-// Courses page: category tabs, tag chips, card tag clicks, URL sync, and replay topic filter
+// Courses page: keyword search, category filter, card tag quick-search, URL sync, and replay topic filter
 const coursesFilterBar = document.getElementById('courses-filter-bar');
 if (coursesFilterBar) {
   const catButtons = Array.from(coursesFilterBar.querySelectorAll('[data-course-cat]'));
-  const tagButtons = Array.from(coursesFilterBar.querySelectorAll('[data-course-tag]'));
+  const searchInput = document.getElementById('courses-search');
+  const searchClearBtn = document.getElementById('courses-search-clear');
   const resetBtn = document.getElementById('courses-filter-reset');
   const emptyResetBtn = document.getElementById('courses-empty-reset');
   const emptyBox = document.getElementById('courses-empty');
@@ -524,10 +525,10 @@ if (coursesFilterBar) {
 
   const params = new URLSearchParams(window.location.search);
   let activeCat = params.get('category') || 'all';
-  let activeTag = params.get('tag') || 'all';
+  let searchQuery = (params.get('q') || '').trim();
 
   if (!catButtons.some(btn => btn.dataset.courseCat === activeCat)) activeCat = 'all';
-  if (!tagButtons.some(btn => btn.dataset.courseTag === activeTag)) activeTag = 'all';
+  if (searchInput && searchQuery) searchInput.value = searchQuery;
 
   const applyCourseFilters = (syncUrl = false) => {
     catButtons.forEach(btn => {
@@ -535,11 +536,11 @@ if (coursesFilterBar) {
       btn.classList.toggle('is-active', selected);
       btn.setAttribute('aria-pressed', String(selected));
     });
-    tagButtons.forEach(btn => {
-      const selected = btn.dataset.courseTag === activeTag;
-      btn.classList.toggle('is-active', selected);
-      btn.setAttribute('aria-pressed', String(selected));
-    });
+
+    const terms = searchQuery
+      .toLowerCase()
+      .split(/\s+/)
+      .filter(Boolean);
 
     let visibleTotal = 0;
     sections.forEach(section => {
@@ -547,10 +548,10 @@ if (coursesFilterBar) {
       let sectionVisible = 0;
       sectionCards.forEach(card => {
         const cardCat = card.dataset.category || '';
-        const cardTags = (card.dataset.tags || '').split(',').filter(Boolean);
         const matchCat = activeCat === 'all' || cardCat === activeCat;
-        const matchTag = activeTag === 'all' || cardTags.includes(activeTag);
-        const show = matchCat && matchTag;
+        const haystack = `${card.dataset.search || ''} ${card.textContent || ''}`.toLowerCase();
+        const matchQuery = terms.length === 0 || terms.every(term => haystack.includes(term));
+        const show = matchCat && matchQuery;
         card.hidden = !show;
         if (show) {
           sectionVisible += 1;
@@ -562,14 +563,15 @@ if (coursesFilterBar) {
       if (countEl) countEl.textContent = String(sectionVisible);
     });
 
-    const isFiltered = activeCat !== 'all' || activeTag !== 'all';
+    if (searchClearBtn) searchClearBtn.hidden = searchQuery.length === 0;
+    const isFiltered = activeCat !== 'all' || searchQuery.length > 0;
     if (resetBtn) resetBtn.hidden = !isFiltered;
     if (emptyBox) emptyBox.hidden = visibleTotal > 0;
 
     if (syncUrl && window.history?.replaceState) {
       const next = new URLSearchParams();
       if (activeCat !== 'all') next.set('category', activeCat);
-      if (activeTag !== 'all') next.set('tag', activeTag);
+      if (searchQuery) next.set('q', searchQuery);
       const query = next.toString();
       const target = query ? `${window.location.pathname}?${query}` : window.location.pathname;
       window.history.replaceState(null, '', target);
@@ -583,19 +585,53 @@ if (coursesFilterBar) {
     });
   });
 
-  tagButtons.forEach(btn => {
-    btn.addEventListener('click', () => {
-      const nextTag = btn.dataset.courseTag || 'all';
-      activeTag = activeTag === nextTag && nextTag !== 'all' ? 'all' : nextTag;
-      applyCourseFilters(true);
-    });
+  searchInput?.addEventListener('input', () => {
+    searchQuery = searchInput.value.trim();
+    applyCourseFilters(true);
+  });
+
+  searchInput?.addEventListener('keydown', event => {
+    if (event.key === 'Escape') {
+      if (searchInput.value) {
+        searchInput.value = '';
+        searchQuery = '';
+        applyCourseFilters(true);
+      } else {
+        searchInput.blur();
+      }
+    }
+  });
+
+  searchClearBtn?.addEventListener('click', () => {
+    if (searchInput) {
+      searchInput.value = '';
+      searchInput.focus();
+    }
+    searchQuery = '';
+    applyCourseFilters(true);
+  });
+
+  document.addEventListener('keydown', event => {
+    if (
+      event.key === '/' &&
+      !event.ctrlKey &&
+      !event.metaKey &&
+      !event.altKey &&
+      searchInput &&
+      document.activeElement !== searchInput &&
+      !/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName || '')
+    ) {
+      event.preventDefault();
+      searchInput.focus();
+    }
   });
 
   cards.forEach(card => {
     card.querySelectorAll('[data-pick-tag]').forEach(tagBtn => {
       tagBtn.addEventListener('click', () => {
-        const nextTag = tagBtn.dataset.pickTag || 'all';
-        activeTag = activeTag === nextTag ? 'all' : nextTag;
+        const nextQuery = tagBtn.dataset.pickTag || '';
+        searchQuery = searchQuery.toLowerCase() === nextQuery.toLowerCase() ? '' : nextQuery;
+        if (searchInput) searchInput.value = searchQuery;
         applyCourseFilters(true);
       });
     });
@@ -603,7 +639,8 @@ if (coursesFilterBar) {
 
   const resetAll = () => {
     activeCat = 'all';
-    activeTag = 'all';
+    searchQuery = '';
+    if (searchInput) searchInput.value = '';
     applyCourseFilters(true);
   };
   resetBtn?.addEventListener('click', resetAll);
