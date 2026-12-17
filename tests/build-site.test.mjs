@@ -42,7 +42,7 @@ test('checkSite validates source tree, builds dist, and preserves all MissionHub
   assert.equal(mascot$('.sticker-static-grid .sticker-card').length, 8);
 
   const courses$ = cheerio.load(fs.readFileSync(path.join(distDir, 'courses/index.html'), 'utf8'));
-  assert.equal(courses$('.course-card').length, 7);
+  assert.equal(courses$('.course-card').length, 15);
   assert.equal(courses$('#replays .guide-card').length, 6);
 });
 
