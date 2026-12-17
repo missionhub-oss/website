@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: MIT
 
 export const SITE_URL = 'https://missionhub-oss.github.io/website/';
-export const ASSET_VERSION = '20261212a';
+export const ASSET_VERSION = '20261217a';
 
 export const LINKS = {
   githubOrg: 'https://github.com/missionhub-oss',
