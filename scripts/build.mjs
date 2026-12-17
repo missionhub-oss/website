@@ -7,6 +7,8 @@ import { fileURLToPath } from 'node:url';
 import nunjucks from 'nunjucks';
 import {
   ASSET_VERSION,
+  BILIBILI_SPACE_URL,
+  COURSE_CATEGORIES,
   COURSES,
   COURSE_REPLAYS,
   LINKS,
@@ -91,6 +93,19 @@ export function buildSite({ repoRoot = REPO_ROOT, outDir = path.join(repoRoot, '
   });
 
   // 2. Courses page: /website/courses/
+  const courseSections = COURSE_CATEGORIES.map(category => ({
+    ...category,
+    items: COURSES.filter(course => course.category === category.id),
+  })).filter(section => section.items.length > 0);
+  const tagCounts = new Map();
+  for (const course of COURSES) {
+    for (const tag of course.tags || []) {
+      tagCounts.set(tag, (tagCounts.get(tag) || 0) + 1);
+    }
+  }
+  const courseTags = [...tagCounts.entries()].map(([name, count]) => ({name, count}));
+  const replayTopics = [...new Set(COURSE_REPLAYS.map(item => item.topic).filter(Boolean))];
+
   renderPage('courses.njk', 'courses/index.html', {
     root: '../',
     navActive: 'courses',
@@ -100,8 +115,12 @@ export function buildSite({ repoRoot = REPO_ROOT, outDir = path.join(repoRoot, '
       'MissionHub 开源社区精选课程：QEMU、Zephyr RTOS、开源软件通识、Humanize Agent 工作流与 DeepSeek Harness 实战系列。',
     pageUrl: `${SITE_URL}courses/`,
     ogImage: `${SITE_URL}assets/missionhub-logo-web.png`,
+    bilibiliSpaceUrl: BILIBILI_SPACE_URL,
     courses: COURSES,
+    courseSections,
+    courseTags,
     courseReplays: COURSE_REPLAYS,
+    replayTopics,
   });
 
   // 3. Mascot page: /website/mascot/

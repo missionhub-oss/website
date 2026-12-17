@@ -608,6 +608,37 @@ export const COPY = {
 
   'courses.title1': { zh: '社区公开课程', en: 'Open Community Courses' },
   'courses.title2': { zh: '系统底层与 Agent 实践', en: 'Systems & Agent Engineering' },
+  'courses.bilibiliSpace': { zh: 'MissionHub B 站主页 ↗', en: 'MissionHub on Bilibili ↗' },
+  'courses.filterCategory': { zh: '分类分区', en: 'Category' },
+  'courses.filterTag': { zh: '技术标签', en: 'Tags' },
+  'courses.allCategories': { zh: '全部分类', en: 'All Categories' },
+  'courses.allTags': { zh: '全部标签', en: 'All Tags' },
+  'courses.allReplays': { zh: '全部回放', en: 'All Replays' },
+  'courses.resetFilter': { zh: '重置筛选', en: 'Reset' },
+  'courses.emptyHint': {
+    zh: '当前分类与标签组合下暂无课程，点击下方按钮可查看全部课程。',
+    en: 'No courses match this category and tag combination. Reset filters to view all courses.',
+  },
+  'courses.cat.systems': { zh: '系统底层与虚拟化', en: 'Systems & Virtualization' },
+  'courses.cat.systemsDesc': {
+    zh: '围绕 QEMU 虚拟化、Zephyr RTOS 与嵌入式系统底层的实战教程。',
+    en: 'Hands-on tutorials covering QEMU virtualization, Zephyr RTOS and embedded systems.',
+  },
+  'courses.cat.aiAgent': { zh: 'AI Agent 与工程工作流', en: 'AI Agent & Workflows' },
+  'courses.cat.aiAgentDesc': {
+    zh: '探索 AI Agent 原生协作、Harness 架构与插件化工程实践。',
+    en: 'AI-native engineering workflows, harness architecture and plugin development.',
+  },
+  'courses.cat.languages': { zh: '编程语言与工程基础', en: 'Languages & Foundations' },
+  'courses.cat.languagesDesc': {
+    zh: '面向系统软件与现代工程的 Rust、C++ 核心范式与编程实战。',
+    en: 'Core Rust and C++ paradigms for systems programming and modern software engineering.',
+  },
+  'courses.cat.community': { zh: '开源通识与社区实践', en: 'Open Source & Community' },
+  'courses.cat.communityDesc': {
+    zh: '开源协作规范、高校开源通识与上游社区入门指南。',
+    en: 'Open-source fundamentals, campus club programs and upstream collaboration guides.',
+  },
   'courses.watchVideo': { zh: '观看视频 ↗', en: 'Watch Videos ↗' },
   'courses.readDocs': { zh: '官方讲义 ↗', en: 'Tutorials ↗' },
   'courses.clubSite': { zh: '俱乐部 ↗', en: 'Club ↗' },
