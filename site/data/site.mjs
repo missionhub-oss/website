@@ -50,12 +50,47 @@ export const PARTNERS = [
   {slug: 'fdu', href: 'https://github.com/FudanOpenSourceClub', logo: 'assets/partners/fdu-openatom.png', width: 400, height: 400, i18n: 'partners.fdu', name: '复旦大学开放原子开源社团'},
 ];
 
+export const BILIBILI_SPACE_URL = 'https://space.bilibili.com/483048140';
+
+export const COURSE_CATEGORIES = [
+  {
+    id: 'systems',
+    titleKey: 'courses.cat.systems',
+    title: '系统底层与虚拟化',
+    descKey: 'courses.cat.systemsDesc',
+    desc: '围绕 QEMU 虚拟化、Zephyr RTOS 与嵌入式系统底层的实战教程。',
+  },
+  {
+    id: 'ai-agent',
+    titleKey: 'courses.cat.aiAgent',
+    title: 'AI Agent 与工程工作流',
+    descKey: 'courses.cat.aiAgentDesc',
+    desc: '探索 AI Agent 原生协作、Harness 架构与插件化工程实践。',
+  },
+  {
+    id: 'languages',
+    titleKey: 'courses.cat.languages',
+    title: '编程语言与工程基础',
+    descKey: 'courses.cat.languagesDesc',
+    desc: '面向系统软件与现代工程的 Rust、C++ 核心范式与编程实战。',
+  },
+  {
+    id: 'community',
+    titleKey: 'courses.cat.community',
+    title: '开源通识与社区实践',
+    descKey: 'courses.cat.communityDesc',
+    desc: '开源协作规范、高校开源通识与上游社区入门指南。',
+  },
+];
+
 export const COURSES = [
   {
     href: 'https://space.bilibili.com/483048140/lists/6542936?type=season',
     cover: 'assets/courses/qemu.webp',
     alt: 'QEMU 训练营 2026',
     badge: 'QEMU',
+    category: 'systems',
+    tags: ['QEMU', '虚拟化', 'RISC-V'],
     metaKey: 'courses.c1Meta',
     meta: '格维开源社区',
     titleKey: 'courses.c1Title',
@@ -63,22 +98,12 @@ export const COURSES = [
     sublink: {href: 'https://qemu.gevico.online/tutorial/2026/', i18n: 'courses.readDocs', label: '官方讲义 ↗'},
   },
   {
-    href: 'https://www.bilibili.com/video/BV1fDkCzLEeu/',
-    cover: 'assets/courses/oss-fundamentals.webp',
-    alt: '开源软件通识',
-    badge: '开源通识',
-    badgeKey: 'courses.c5Tag',
-    metaKey: 'courses.c5Meta',
-    meta: '华科开放原子开源俱乐部',
-    titleKey: 'courses.c5Title',
-    title: '开源软件通识',
-    sublink: {href: 'https://hust.openatom.club/', i18n: 'courses.clubSite', label: '俱乐部 ↗'},
-  },
-  {
     href: 'https://www.bilibili.com/video/BV1khpe6bErD/',
     cover: 'assets/courses/zephyr.webp',
     alt: 'Zephyr RTOS：AI Agent 原生开发教程',
     badge: 'Zephyr',
+    category: 'systems',
+    tags: ['Zephyr', 'RTOS', 'AI Agent'],
     metaKey: 'courses.c2Meta',
     meta: 'MissionHub 开源社区',
     titleKey: 'courses.c2Title',
@@ -90,6 +115,8 @@ export const COURSES = [
     cover: 'assets/courses/humanize.webp',
     alt: 'Humanize Agent 工作流实践',
     badge: 'Humanize',
+    category: 'ai-agent',
+    tags: ['Humanize', 'AI Agent', '工作流'],
     metaKey: 'courses.c3Meta',
     meta: 'Humanfia 社区',
     titleKey: 'courses.c3Title',
@@ -101,6 +128,8 @@ export const COURSES = [
     cover: 'assets/courses/deepseek-harness.webp',
     alt: 'DeepSeek Harness 原理与插件实战',
     badge: 'DeepSeek Harness',
+    category: 'ai-agent',
+    tags: ['AI Agent', 'DeepSeek', 'Go'],
     metaKey: 'courses.c4Meta',
     meta: 'DSH Go 社区',
     titleKey: 'courses.c4Title',
@@ -112,6 +141,8 @@ export const COURSES = [
     cover: 'assets/courses/cpp-fp.webp',
     alt: 'C++ 函数式编程教程',
     badge: 'C++',
+    category: 'languages',
+    tags: ['C++', '函数式编程'],
     metaKey: 'courses.c6Meta',
     meta: '社区成员 · 王子鑫',
     titleKey: 'courses.c6Title',
@@ -123,20 +154,36 @@ export const COURSES = [
     cover: 'assets/courses/rust.webp',
     alt: '最后一次入门 Rust',
     badge: 'Rust',
+    category: 'languages',
+    tags: ['Rust', '系统编程'],
     metaKey: 'courses.c7Meta',
     meta: '社区成员 · 盒马',
     titleKey: 'courses.c7Title',
     title: '最后一次入门 Rust',
   },
+  {
+    href: 'https://www.bilibili.com/video/BV1fDkCzLEeu/',
+    cover: 'assets/courses/oss-fundamentals.webp',
+    alt: '开源软件通识',
+    badge: '开源通识',
+    badgeKey: 'courses.c5Tag',
+    category: 'community',
+    tags: ['开源通识', '社区协作'],
+    metaKey: 'courses.c5Meta',
+    meta: '华科开放原子开源俱乐部',
+    titleKey: 'courses.c5Title',
+    title: '开源软件通识',
+    sublink: {href: 'https://hust.openatom.club/', i18n: 'courses.clubSite', label: '俱乐部 ↗'},
+  },
 ];
 
 export const COURSE_REPLAYS = [
-  {tag: 'Zephyr · 2026-11-26', href: 'https://www.bilibili.com/video/BV1Pj17zsEk4/', titleKey: 'courses.r1Title', title: 'Zephyr ivshmem-flat 驱动开发实践'},
-  {tag: 'Humanize · 2026-11-13', href: 'https://www.bilibili.com/video/BV1eyWB6FEkn/', titleKey: 'courses.r2Title', title: 'Humanize：从单次任务走向复杂工程协作'},
-  {tag: 'QEMU · 2026-11-06', href: 'https://www.bilibili.com/video/BV1224z6tE4s/', titleKey: 'courses.r3Title', title: 'QEMU RISC-V 性能优化经验分享'},
-  {tag: 'RustSBI · 2026-11-20', href: 'https://www.bilibili.com/video/BV1X1ysz9EkE/', titleKey: 'courses.r4Title', title: 'RustSBI 开源安全固件速报（2026）'},
-  {tag: 'Linux · 2026-10-30', href: 'https://www.bilibili.com/video/BV15Zxi68Ecg/', titleKey: 'courses.r5Title', title: 'Linux 开源贡献流程分享'},
-  {tag: 'Zephyr · 2026-10-23', href: 'https://www.bilibili.com/video/BV1kmn865EBQ/', titleKey: 'courses.r6Title', title: 'Zephyr 开源贡献流程介绍'},
+  {tag: 'Zephyr · 2026-11-26', topic: 'Zephyr', href: 'https://www.bilibili.com/video/BV1Pj17zsEk4/', titleKey: 'courses.r1Title', title: 'Zephyr ivshmem-flat 驱动开发实践'},
+  {tag: 'Humanize · 2026-11-13', topic: 'Humanize', href: 'https://www.bilibili.com/video/BV1eyWB6FEkn/', titleKey: 'courses.r2Title', title: 'Humanize：从单次任务走向复杂工程协作'},
+  {tag: 'QEMU · 2026-11-06', topic: 'QEMU', href: 'https://www.bilibili.com/video/BV1224z6tE4s/', titleKey: 'courses.r3Title', title: 'QEMU RISC-V 性能优化经验分享'},
+  {tag: 'RustSBI · 2026-11-20', topic: 'RustSBI', href: 'https://www.bilibili.com/video/BV1X1ysz9EkE/', titleKey: 'courses.r4Title', title: 'RustSBI 开源安全固件速报（2026）'},
+  {tag: 'Linux · 2026-10-30', topic: 'Linux', href: 'https://www.bilibili.com/video/BV15Zxi68Ecg/', titleKey: 'courses.r5Title', title: 'Linux 开源贡献流程分享'},
+  {tag: 'Zephyr · 2026-10-23', topic: 'Zephyr', href: 'https://www.bilibili.com/video/BV1kmn865EBQ/', titleKey: 'courses.r6Title', title: 'Zephyr 开源贡献流程介绍'},
 ];
 
 export const MFCP_REPLAYS = [

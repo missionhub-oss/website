@@ -511,6 +511,126 @@ if (replayPages) {
   }
 }
 
+// Courses page: category tabs, tag chips, card tag clicks, URL sync, and replay topic filter
+const coursesFilterBar = document.getElementById('courses-filter-bar');
+if (coursesFilterBar) {
+  const catButtons = Array.from(coursesFilterBar.querySelectorAll('[data-course-cat]'));
+  const tagButtons = Array.from(coursesFilterBar.querySelectorAll('[data-course-tag]'));
+  const resetBtn = document.getElementById('courses-filter-reset');
+  const emptyResetBtn = document.getElementById('courses-empty-reset');
+  const emptyBox = document.getElementById('courses-empty');
+  const sections = Array.from(document.querySelectorAll('[data-course-section]'));
+  const cards = Array.from(document.querySelectorAll('[data-course-card]'));
+
+  const params = new URLSearchParams(window.location.search);
+  let activeCat = params.get('category') || 'all';
+  let activeTag = params.get('tag') || 'all';
+
+  if (!catButtons.some(btn => btn.dataset.courseCat === activeCat)) activeCat = 'all';
+  if (!tagButtons.some(btn => btn.dataset.courseTag === activeTag)) activeTag = 'all';
+
+  const applyCourseFilters = (syncUrl = false) => {
+    catButtons.forEach(btn => {
+      const selected = btn.dataset.courseCat === activeCat;
+      btn.classList.toggle('is-active', selected);
+      btn.setAttribute('aria-pressed', String(selected));
+    });
+    tagButtons.forEach(btn => {
+      const selected = btn.dataset.courseTag === activeTag;
+      btn.classList.toggle('is-active', selected);
+      btn.setAttribute('aria-pressed', String(selected));
+    });
+
+    let visibleTotal = 0;
+    sections.forEach(section => {
+      const sectionCards = Array.from(section.querySelectorAll('[data-course-card]'));
+      let sectionVisible = 0;
+      sectionCards.forEach(card => {
+        const cardCat = card.dataset.category || '';
+        const cardTags = (card.dataset.tags || '').split(',').filter(Boolean);
+        const matchCat = activeCat === 'all' || cardCat === activeCat;
+        const matchTag = activeTag === 'all' || cardTags.includes(activeTag);
+        const show = matchCat && matchTag;
+        card.hidden = !show;
+        if (show) {
+          sectionVisible += 1;
+          visibleTotal += 1;
+        }
+      });
+      section.hidden = sectionVisible === 0;
+      const countEl = section.querySelector('[data-section-count]');
+      if (countEl) countEl.textContent = String(sectionVisible);
+    });
+
+    const isFiltered = activeCat !== 'all' || activeTag !== 'all';
+    if (resetBtn) resetBtn.hidden = !isFiltered;
+    if (emptyBox) emptyBox.hidden = visibleTotal > 0;
+
+    if (syncUrl && window.history?.replaceState) {
+      const next = new URLSearchParams();
+      if (activeCat !== 'all') next.set('category', activeCat);
+      if (activeTag !== 'all') next.set('tag', activeTag);
+      const query = next.toString();
+      const target = query ? `${window.location.pathname}?${query}` : window.location.pathname;
+      window.history.replaceState(null, '', target);
+    }
+  };
+
+  catButtons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      activeCat = btn.dataset.courseCat || 'all';
+      applyCourseFilters(true);
+    });
+  });
+
+  tagButtons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const nextTag = btn.dataset.courseTag || 'all';
+      activeTag = activeTag === nextTag && nextTag !== 'all' ? 'all' : nextTag;
+      applyCourseFilters(true);
+    });
+  });
+
+  cards.forEach(card => {
+    card.querySelectorAll('[data-pick-tag]').forEach(tagBtn => {
+      tagBtn.addEventListener('click', () => {
+        const nextTag = tagBtn.dataset.pickTag || 'all';
+        activeTag = activeTag === nextTag ? 'all' : nextTag;
+        applyCourseFilters(true);
+      });
+    });
+  });
+
+  const resetAll = () => {
+    activeCat = 'all';
+    activeTag = 'all';
+    applyCourseFilters(true);
+  };
+  resetBtn?.addEventListener('click', resetAll);
+  emptyResetBtn?.addEventListener('click', resetAll);
+
+  applyCourseFilters(false);
+}
+
+const replaysFilter = document.getElementById('replays-filter');
+if (replaysFilter) {
+  const topicButtons = Array.from(replaysFilter.querySelectorAll('[data-replay-topic]'));
+  const replayCards = Array.from(document.querySelectorAll('[data-replay-card]'));
+  topicButtons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const topic = btn.dataset.replayTopic || 'all';
+      topicButtons.forEach(item => {
+        const selected = item === btn;
+        item.classList.toggle('is-active', selected);
+        item.setAttribute('aria-pressed', String(selected));
+      });
+      replayCards.forEach(card => {
+        card.hidden = topic !== 'all' && card.dataset.topic !== topic;
+      });
+    });
+  });
+}
+
 const heroCanvas = document.getElementById('hero-field');
 if (heroCanvas) {
   resizeHeroField = initHeroField(heroCanvas);
