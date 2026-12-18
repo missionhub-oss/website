@@ -639,10 +639,15 @@ export const COPY = {
     zh: 'ELISA 功能安全入门、软件需求与安全论证、以及 Linux + Zephyr 异构系统实践。',
     en: 'ELISA functional safety fundamentals, BASIL/SPDX safety cases and Linux + Zephyr AMP systems.',
   },
+  'courses.cat.openSource': { zh: '开源软件通识', en: 'Open Source Fundamentals' },
+  'courses.cat.openSourceDesc': {
+    zh: '系统介绍开源文化、许可证、社区协作流程与上游贡献方法，适合开源新人入门。',
+    en: 'Open-source culture, licensing, community collaboration workflows and upstream contribution basics.',
+  },
   'courses.cat.ecosystem': { zh: '虚拟化、AI Agent 与工程基础', en: 'Virtualization, AI Agent & Foundations' },
   'courses.cat.ecosystemDesc': {
-    zh: '社区伙伴与成员共建的 QEMU、AI Agent 工作流、开源通识、Rust 与 C++ 课程。',
-    en: 'Community-led courses on QEMU, AI Agent workflows, open-source fundamentals, Rust and C++.',
+    zh: '社区伙伴与成员共建的 QEMU、AI Agent 工作流、Rust 与 C++ 课程。',
+    en: 'Community-led courses on QEMU, AI Agent workflows, Rust and C++.',
   },
   'courses.episodesUnit': { zh: '集', en: 'eps' },
   'courses.collectionTag': { zh: '合集', en: 'Series' },

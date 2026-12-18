@@ -75,11 +75,18 @@ export const COURSE_CATEGORIES = [
     desc: 'ELISA 功能安全入门、软件需求与安全论证、以及 Linux + Zephyr 异构系统实践。',
   },
   {
+    id: 'open-source',
+    titleKey: 'courses.cat.openSource',
+    title: '开源软件通识',
+    descKey: 'courses.cat.openSourceDesc',
+    desc: '系统介绍开源文化、许可证、社区协作流程与上游贡献方法，适合开源新人入门。',
+  },
+  {
     id: 'ecosystem',
     titleKey: 'courses.cat.ecosystem',
     title: '虚拟化、AI Agent 与工程基础',
     descKey: 'courses.cat.ecosystemDesc',
-    desc: '社区伙伴与成员共建的 QEMU、AI Agent 工作流、开源通识、Rust 与 C++ 课程。',
+    desc: '社区伙伴与成员共建的 QEMU、AI Agent 工作流、Rust 与 C++ 课程。',
   },
 ];
 
@@ -274,7 +281,7 @@ export const COURSES = [
     alt: '开源软件通识',
     badge: '开源通识',
     badgeKey: 'courses.c5Tag',
-    category: 'ecosystem',
+    category: 'open-source',
     tags: ['开源通识'],
     metaKey: 'courses.c5Meta',
     meta: '华科开放原子开源俱乐部',
