@@ -1127,16 +1127,13 @@ async function runCli(argv) {
       ]
         .filter(Boolean)
         .join(' · ');
-      const sourceNote = zoomData?.utteranceCount
-        ? `（数据源：Zoom 录屏语音转写 ${zoomData.utteranceCount} 条 + 聊天 ${zoomData.chatCount} 条）`
-        : '';
       const tldrBullets = (digest.tldr || []).map((item) => {
         const lead = typeof item === 'string' ? '' : String(item.lead ?? '').trim();
         const body = typeof item === 'string' ? item : String(item.body ?? '').trim();
         return lead ? `  - **${lead}**：${body}` : `  - ${body}`;
       });
       return [
-        `- **${meeting.date}（${meeting.session.sessionLabelZh}）**：${digest.title_zh}${links ? `（${links}）` : ''}${sourceNote}`,
+        `- **${meeting.date}（${meeting.session.sessionLabelZh}）**：${digest.title_zh}${links ? `（${links}）` : ''}`,
         ...tldrBullets,
       ];
     }),
