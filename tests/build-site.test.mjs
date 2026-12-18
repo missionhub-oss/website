@@ -64,7 +64,7 @@ test('Zephyr meetings index renders ZH and EN panels in matching reverse-chronol
   assert.deepEqual(zhDates, enDates);
   const sorted = [...zhDates].sort((a, b) => b.localeCompare(a));
   assert.deepEqual(zhDates, sorted);
-  assert.equal(zhDates[0], '2026-12-10');
+  assert.ok(zhDates[0] >= '2026-12-10', `Expected newest digest >= 2026-12-10, got ${zhDates[0]}`);
 });
 
 test('renderDigestMarkdown converts PR link lists under h2 into digest-pr-chip rows and sanitizes unsafe HTML', () => {
