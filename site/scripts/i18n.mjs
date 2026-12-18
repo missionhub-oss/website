@@ -639,7 +639,7 @@ export const COPY = {
     zh: 'ELISA 功能安全入门、软件需求与安全论证、以及 Linux + Zephyr 异构系统实践。',
     en: 'ELISA functional safety fundamentals, BASIL/SPDX safety cases and Linux + Zephyr AMP systems.',
   },
-  'courses.cat.openSource': { zh: '开源软件通识', en: 'Open Source Fundamentals' },
+  'courses.cat.openSource': { zh: '开源文化', en: 'Open Source Culture' },
   'courses.cat.openSourceDesc': {
     zh: '系统介绍开源文化、许可证、社区协作流程与上游贡献方法，适合开源新人入门。',
     en: 'Open-source culture, licensing, community collaboration workflows and upstream contribution basics.',

@@ -77,7 +77,7 @@ export const COURSE_CATEGORIES = [
   {
     id: 'open-source',
     titleKey: 'courses.cat.openSource',
-    title: '开源软件通识',
+    title: '开源文化',
     descKey: 'courses.cat.openSourceDesc',
     desc: '系统介绍开源文化、许可证、社区协作流程与上游贡献方法，适合开源新人入门。',
   },
