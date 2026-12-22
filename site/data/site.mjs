@@ -12,6 +12,7 @@ export const LINKS = {
   mfcpLinuxTasks: 'https://missionhub-oss.github.io/mfcp/tasks/?tag=linux',
   communityFeishu: 'https://applink.feishu.cn/client/chat/chatter/add_by_link?link_token=d5cqd95c-407b-4c87-8bb0-fd7293fa0193',
   mfcpFeishu: 'https://applink.feishu.cn/client/chat/chatter/add_by_link?link_token=527me045-a711-4288-adf2-c3d677f04e4f',
+  mfcpMeetupCalendar: 'https://www.feishu.cn/calendar/share?token=6a260506127dc0041a99428d3cebcbed',
   discord: 'https://discord.gg/xVs3eKXfKc',
   feishuCalendar: 'https://www.feishu.cn/calendar/share?token=b772aad8c9d56fc79c076a0f2da9300a',
   feishuNotes: 'https://ocnqrcelbh67.feishu.cn/wiki/EXiNwN9jOidcNJk5TOycjX5unIh',
