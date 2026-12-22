@@ -599,7 +599,7 @@ export const COPY = {
   'mfcp.scopeVal': { zh: '真实开源项目实战复盘、底层架构剖析与上游贡献经验分享', en: 'Real-world open-source engineering talks, deep dives and upstream lessons' },
   'mfcp.meetupFormat': { zh: '飞书交流群通知 · 线上公开会议', en: 'Feishu group announcement · Open Online Call' },
   'mfcp.watchCollection': { zh: '查看 B 站往期回放合集 ↗', en: 'Watch Bilibili Replay Collection ↗' },
-  'mfcp.ctaGroupShort': { zh: '加入交流群', en: 'Join Group' },
+  'mfcp.ctaCalendarShort': { zh: '加入飞书日程', en: 'Join Feishu Calendar' },
   'mfcp.ctaReplaysShort': { zh: 'B 站回放', en: 'Replays' },
   'mfcp.ctaIcsShort': { zh: '下载 .ics', en: 'Get .ics' },
   'mfcp.ctaPortal': { zh: '访问 MFCP 官网', en: 'Visit MFCP Portal' },
